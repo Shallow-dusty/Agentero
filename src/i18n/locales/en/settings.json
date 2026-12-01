@@ -197,7 +197,11 @@
 			"label": "Zotero Connector compatibility",
 			"hint": "Quit local Zotero first",
 			"portLabel": "Connector port",
-			"invalidPort": "Port must be between 1 and 65535."
+			"invalidPort": "Port must be between 1 and 65535.",
+			"addressInUse": "Port {{port}} is in use by another application. Retrying automatically.",
+			"permissionDenied": "Permission to listen on port {{port}} was denied. Retrying automatically.",
+			"bindFailed": "Could not listen on port {{port}}. Retrying automatically.",
+			"retry": "Retry now"
 		},
 		"mcp": {
 			"exposeText": {

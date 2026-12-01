@@ -5,15 +5,39 @@ use crate::core::error::AppError;
 use serde::Serialize;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, Manager};
-use tokio::sync::{oneshot, Mutex as AsyncMutex};
+use tokio::sync::{oneshot, Mutex as AsyncMutex, Notify};
+use tokio_util::sync::CancellationToken;
+
+struct ServerRun {
+    cancel: CancellationToken,
+    retry: Arc<Notify>,
+    released: oneshot::Receiver<()>,
+}
 
 /// Default Zotero Connector port (must match official extension default).
 /// Canonical value lives in `features::system::settings` (persisted `connectorPort`
 /// default); the connector re-exports it for its bind default.
 pub use crate::features::system::settings::DEFAULT_CONNECTOR_PORT;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub enum ConnectorBindErrorKind {
+    AddressInUse,
+    PermissionDenied,
+    Other,
+}
+
+impl From<std::io::ErrorKind> for ConnectorBindErrorKind {
+    fn from(kind: std::io::ErrorKind) -> Self {
+        match kind {
+            std::io::ErrorKind::AddrInUse => Self::AddressInUse,
+            std::io::ErrorKind::PermissionDenied => Self::PermissionDenied,
+            _ => Self::Other,
+        }
+    }
+}
 
 const CONNECTOR_API_VERSION: &str = "2";
 const AGENTERO_CONNECTOR_VERSION: &str = "0.1.0-agentero";
@@ -26,6 +50,7 @@ pub struct ConnectorStatus {
     pub port: u16,
     pub bound_address: Option<String>,
     pub last_error: Option<String>,
+    pub last_error_kind: Option<ConnectorBindErrorKind>,
     pub vault_path: Option<String>,
     pub parent_dir: String,
 }
@@ -113,11 +138,13 @@ struct Inner {
     listening: bool,
     port: u16,
     last_error: Option<String>,
+    last_error_kind: Option<ConnectorBindErrorKind>,
     /// Local absolute path or `remote:<sessionId>` handle.
     vault_handle: Option<String>,
     parent_dir: String,
-    /// Cancels the accept loop when the server should stop.
-    shutdown_tx: Option<oneshot::Sender<()>>,
+    generation: u64,
+    stopped: bool,
+    run: Option<ServerRun>,
     sessions: HashMap<String, SaveSession>,
     app: Option<AppHandle>,
 }
@@ -125,8 +152,7 @@ struct Inner {
 /// Shared controller managed by Tauri (`app.manage`).
 pub struct ConnectorController {
     inner: Mutex<Inner>,
-    /// Fast path for handlers without locking the full struct for vault checks.
-    running: AtomicBool,
+    lifecycle: AsyncMutex<()>,
     /// Remote vault registry (injected at app start) for `remote:…` saves.
     remote_registry: Mutex<Option<Arc<crate::integration::remote::RemoteRegistry>>>,
 }
@@ -145,13 +171,16 @@ impl ConnectorController {
                 listening: false,
                 port: DEFAULT_CONNECTOR_PORT,
                 last_error: None,
+                last_error_kind: None,
                 vault_handle: None,
                 parent_dir: "papers".into(),
-                shutdown_tx: None,
+                generation: 0,
+                stopped: false,
+                run: None,
                 sessions: HashMap::new(),
                 app: None,
             }),
-            running: AtomicBool::new(false),
+            lifecycle: AsyncMutex::new(()),
             remote_registry: Mutex::new(None),
         }
     }
@@ -188,6 +217,7 @@ impl ConnectorController {
                 None
             },
             last_error: g.last_error.clone(),
+            last_error_kind: g.last_error_kind,
             vault_path: g.vault_handle.clone(),
             parent_dir: g.parent_dir.clone(),
         }
@@ -210,6 +240,7 @@ impl ConnectorController {
                     || e.contains("remote session not found")
             }) {
                 g.last_error = None;
+                g.last_error_kind = None;
             }
             log::debug!(
                 target: "agentero::connector",
@@ -232,27 +263,23 @@ impl ConnectorController {
     /// Change the loopback port. If the server is enabled, restart it so the
     /// status cannot claim a port that is not actually bound.
     pub async fn set_port(self: &Arc<Self>, port: u16) -> ConnectorStatus {
-        if port == 0 {
-            if let Ok(mut g) = self.inner.lock() {
-                g.last_error = Some("Connector port must be between 1 and 65535".into());
+        let _guard = self.lifecycle.lock().await;
+        {
+            let g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            if port == 0 || g.port == port || g.stopped {
+                return self.status_from(&g);
             }
-            return self.status();
         }
-        let enabled = self.inner.lock().map(|g| g.enabled).unwrap_or(false);
-        if enabled {
-            self.stop_server_internal();
-        }
-        if let Ok(mut g) = self.inner.lock() {
+        self.retire_server().await;
+        let enabled = {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
             g.port = port;
             g.last_error = None;
-        }
+            g.last_error_kind = None;
+            g.enabled && !g.stopped
+        };
         if enabled {
-            if let Err(e) = self.start_server().await {
-                if let Ok(mut g) = self.inner.lock() {
-                    g.last_error = Some(e.to_string());
-                    g.listening = false;
-                }
-            }
+            self.start_server().await;
         }
         self.emit_status();
         self.status()
@@ -277,40 +304,31 @@ impl ConnectorController {
             .is_some_and(|h| h.starts_with("remote:"))
     }
 
-    /// Enable or disable the HTTP server. Idempotent.
-    ///
-    /// Async: binding the listener is awaited on the runtime instead of
-    /// `block_on`, so command handlers never stall their calling thread.
+    /// Enable or disable the HTTP server; duplicate enables reuse the current run.
     pub async fn set_enabled(self: &Arc<Self>, enabled: bool) -> ConnectorStatus {
-        if !enabled {
-            self.stop_server();
-            if let Ok(mut g) = self.inner.lock() {
-                g.enabled = false;
-                g.last_error = None;
-            }
-            self.emit_status();
-            return self.status();
-        }
-
+        let _guard = self.lifecycle.lock().await;
         {
             let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
-            g.enabled = true;
-            g.last_error = None;
-            if g.listening {
+            if g.stopped {
                 return self.status_from(&g);
             }
-        }
-
-        match self.start_server().await {
-            Ok(()) => {}
-            Err(e) => {
-                if let Ok(mut g) = self.inner.lock() {
-                    g.enabled = true;
-                    g.listening = false;
-                    g.last_error = Some(e.to_string());
+            g.enabled = enabled;
+            if enabled {
+                if let Some(run) = &g.run {
+                    if !g.listening {
+                        run.retry.notify_one();
+                    }
+                    return self.status_from(&g);
                 }
-                self.running.store(false, Ordering::SeqCst);
             }
+        }
+        if enabled {
+            self.start_server().await;
+        } else {
+            self.retire_server().await;
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.last_error = None;
+            g.last_error_kind = None;
         }
         self.emit_status();
         self.status()
@@ -327,83 +345,136 @@ impl ConnectorController {
                 None
             },
             last_error: g.last_error.clone(),
+            last_error_kind: g.last_error_kind,
             vault_path: g.vault_handle.clone(),
             parent_dir: g.parent_dir.clone(),
         }
     }
 
-    async fn start_server(self: &Arc<Self>) -> Result<(), AppError> {
-        let port = {
-            let g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
-            g.port
+    /// Called with the lifecycle gate held. Await only the first bind attempt.
+    async fn start_server(self: &Arc<Self>) {
+        let cancel = CancellationToken::new();
+        let retry = Arc::new(Notify::new());
+        let (released_tx, released) = oneshot::channel();
+        let (first_tx, first_rx) = oneshot::channel();
+        let (generation, port) = {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            if g.stopped || !g.enabled {
+                return;
+            }
+            g.generation += 1;
+            g.run = Some(ServerRun {
+                cancel: cancel.clone(),
+                retry: Arc::clone(&retry),
+                released,
+            });
+            (g.generation, g.port)
         };
-
-        // Stop any previous listener first.
-        self.stop_server_internal();
-
-        let (shutdown_tx, shutdown_rx) = oneshot::channel::<()>();
         let ctrl = Arc::clone(self);
+        tauri::async_runtime::spawn(async move {
+            ctrl.bind_until_ready(generation, port, cancel, retry, first_tx)
+                .await;
+            let _ = released_tx.send(());
+        });
+        let _ = first_rx.await;
+    }
 
-        // Await the bind so EADDRINUSE fails before we claim success — without
-        // `block_on`, which would stall the calling thread.
-        let listener =
-            tokio::net::TcpListener::bind(std::net::SocketAddr::from(([127, 0, 0, 1], port)))
-                .await
-                .map_err(|e| {
-                    if e.kind() == std::io::ErrorKind::AddrInUse {
-                        AppError::message("Please quit the local Zotero app first".to_string())
-                    } else {
-                        AppError::message(format!("Failed to bind 127.0.0.1:{port}: {e}"))
+    async fn bind_until_ready(
+        self: &Arc<Self>,
+        generation: u64,
+        port: u16,
+        cancel: CancellationToken,
+        retry: Arc<Notify>,
+        first: oneshot::Sender<()>,
+    ) {
+        let mut first = Some(first);
+        loop {
+            let result = tokio::select! {
+                biased;
+                _ = cancel.cancelled() => return,
+                result = tokio::net::TcpListener::bind(
+                    std::net::SocketAddr::from(([127, 0, 0, 1], port))
+                ) => result,
+            };
+            let changed = {
+                let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+                if g.generation != generation || !g.enabled || cancel.is_cancelled() {
+                    return;
+                }
+                let error = result
+                    .as_ref()
+                    .err()
+                    .map(|e| format!("Failed to bind 127.0.0.1:{port}: {e}"));
+                let changed = g.last_error != error || g.listening != result.is_ok();
+                g.listening = result.is_ok();
+                g.last_error_kind = result.as_ref().err().map(|e| e.kind().into());
+                g.last_error = error;
+                changed
+            };
+            if changed {
+                self.emit_status();
+            }
+            if let Some(first) = first.take() {
+                let _ = first.send(());
+            }
+            match result {
+                Ok(listener) => {
+                    let (listener, released) = super::listener::ReleasingListener::new(listener);
+                    let (shutdown_tx, shutdown_rx) = oneshot::channel();
+                    let ctrl = Arc::clone(self);
+                    // The server owns in-flight requests. Cancellation stops accepts,
+                    // while draining may continue independently of a replacement run.
+                    tauri::async_runtime::spawn(async move {
+                        if let Err(error) = server::serve(listener, shutdown_rx, ctrl).await {
+                            log::error!(target: "agentero::connector", "{error}");
+                        }
+                    });
+                    cancel.cancelled().await;
+                    let _ = shutdown_tx.send(());
+                    let _ = released.await;
+                    return;
+                }
+                Err(_) => {
+                    tokio::select! {
+                        biased;
+                        _ = cancel.cancelled() => return,
+                        _ = retry.notified() => {},
+                        _ = tokio::time::sleep(std::time::Duration::from_secs(5)) => {},
                     }
-                })?;
+                }
+            }
+        }
+    }
 
+    /// Wait for the old socket to close, not for its in-flight requests to drain.
+    async fn retire_server(&self) {
+        let run = {
+            let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+            g.generation += 1;
+            g.listening = false;
+            g.run.take()
+        };
+        if let Some(run) = run {
+            run.cancel.cancel();
+            let _ = run.released.await;
+        }
+    }
+
+    /// Synchronous application-exit path: invalidate pending and queued starts.
+    pub fn stop(&self) {
         {
             let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
-            g.shutdown_tx = Some(shutdown_tx);
-            g.listening = true;
-            g.last_error = None;
-        }
-        self.running.store(true, Ordering::SeqCst);
-
-        let ctrl_serve = Arc::clone(&ctrl);
-        tauri::async_runtime::spawn(async move {
-            if let Err(e) = server::serve(listener, shutdown_rx, ctrl_serve).await {
-                if let Ok(mut g) = ctrl.inner.lock() {
-                    g.listening = false;
-                    g.last_error = Some(e.to_string());
-                }
-                ctrl.running.store(false, Ordering::SeqCst);
-                ctrl.emit_status();
-            }
-        });
-
-        Ok(())
-    }
-
-    pub fn stop(&self) {
-        self.stop_server();
-        if let Ok(mut g) = self.inner.lock() {
+            g.stopped = true;
             g.enabled = false;
+            g.listening = false;
+            g.last_error = None;
+            g.last_error_kind = None;
+            g.generation += 1;
+            if let Some(run) = &g.run {
+                run.cancel.cancel();
+            }
         }
         self.emit_status();
-    }
-
-    fn stop_server(&self) {
-        self.stop_server_internal();
-        if let Ok(mut g) = self.inner.lock() {
-            g.listening = false;
-        }
-        self.running.store(false, Ordering::SeqCst);
-    }
-
-    fn stop_server_internal(&self) {
-        if let Ok(mut g) = self.inner.lock() {
-            if let Some(tx) = g.shutdown_tx.take() {
-                let _ = tx.send(());
-            }
-            g.listening = false;
-        }
-        self.running.store(false, Ordering::SeqCst);
     }
 
     pub fn create_session(
@@ -1201,6 +1272,170 @@ fn emit_connector_error(app: &AppHandle, message: &str, session_id: Option<&str>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn connector_bind_errors_preserve_the_failure_category() {
+        use std::io::ErrorKind;
+        assert_eq!(
+            ConnectorBindErrorKind::from(ErrorKind::AddrInUse),
+            ConnectorBindErrorKind::AddressInUse
+        );
+        assert_eq!(
+            ConnectorBindErrorKind::from(ErrorKind::PermissionDenied),
+            ConnectorBindErrorKind::PermissionDenied
+        );
+        assert_eq!(
+            ConnectorBindErrorKind::from(ErrorKind::AddrNotAvailable),
+            ConnectorBindErrorKind::Other
+        );
+    }
+
+    #[tokio::test]
+    async fn connector_recovers_after_occupied_port_is_released() {
+        let occupied = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("reserve port");
+        let port = occupied.local_addr().unwrap().port();
+        let ctrl = Arc::new(ConnectorController::new());
+        ctrl.set_port(port).await;
+        let status = ctrl.set_enabled(true).await;
+        assert!(status.enabled);
+        assert!(!status.listening);
+        assert!(status.last_error.is_some());
+        assert_eq!(
+            status.last_error_kind,
+            Some(ConnectorBindErrorKind::AddressInUse)
+        );
+        drop(occupied);
+
+        let recovered = tokio::time::timeout(std::time::Duration::from_secs(8), async {
+            loop {
+                if ctrl.status().listening {
+                    let response = reqwest::get(format!("http://127.0.0.1:{port}/connector/ping"))
+                        .await
+                        .expect("recovered listener accepts HTTP");
+                    assert!(response.status().is_success());
+                    assert!(ctrl.status().last_error.is_none());
+                    break;
+                }
+                tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+            }
+        })
+        .await;
+        ctrl.stop();
+        recovered.expect("Connector did not recover after port release");
+    }
+
+    #[tokio::test]
+    async fn connector_disable_cancels_pending_recovery() {
+        let occupied = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("reserve port");
+        let port = occupied.local_addr().unwrap().port();
+        let ctrl = Arc::new(ConnectorController::new());
+        ctrl.set_port(port).await;
+        assert!(!ctrl.set_enabled(true).await.listening);
+        ctrl.set_enabled(false).await;
+        drop(occupied);
+        tokio::time::sleep(std::time::Duration::from_secs(6)).await;
+        let status = ctrl.status();
+        assert!(!status.enabled);
+        assert!(!status.listening);
+        let probe = tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port))
+            .await
+            .expect("disabled Connector must not reclaim port");
+        ctrl.stop();
+        drop(probe);
+    }
+
+    #[tokio::test]
+    async fn connector_switches_port_while_recovery_is_pending() {
+        let old = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let new = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let old_port = old.local_addr().unwrap().port();
+        let new_port = new.local_addr().unwrap().port();
+        let ctrl = Arc::new(ConnectorController::new());
+        ctrl.set_port(old_port).await;
+        assert!(!ctrl.set_enabled(true).await.listening);
+        drop(new);
+        let status = ctrl.set_port(new_port).await;
+        assert!(status.listening);
+        assert_eq!(status.bound_address, Some(format!("127.0.0.1:{new_port}")));
+        drop(old);
+        tokio::time::sleep(std::time::Duration::from_secs(6)).await;
+        let _old = tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, old_port))
+            .await
+            .expect("old recovery must not revive");
+        assert!(
+            reqwest::get(format!("http://127.0.0.1:{new_port}/connector/ping"))
+                .await
+                .unwrap()
+                .status()
+                .is_success()
+        );
+        ctrl.set_enabled(false).await;
+    }
+
+    #[tokio::test]
+    async fn connector_concurrent_enables_and_same_port_updates_are_idempotent() {
+        let reservation = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = reservation.local_addr().unwrap().port();
+        let ctrl = Arc::new(ConnectorController::new());
+        ctrl.set_port(port).await;
+        drop(reservation);
+        let (a, b, c) = tokio::join!(
+            ctrl.set_enabled(true),
+            ctrl.set_enabled(true),
+            ctrl.set_port(port)
+        );
+        assert!(a.listening && b.listening && c.listening);
+        assert!(a.last_error.is_none() && b.last_error.is_none() && c.last_error.is_none());
+        assert!(
+            reqwest::get(format!("http://127.0.0.1:{port}/connector/ping"))
+                .await
+                .unwrap()
+                .status()
+                .is_success()
+        );
+        ctrl.set_enabled(false).await;
+        let _probe = tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port))
+            .await
+            .expect("disable waits for socket release");
+    }
+
+    #[tokio::test]
+    async fn connector_manual_retry_does_not_wait_for_periodic_timer() {
+        let occupied = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = occupied.local_addr().unwrap().port();
+        let ctrl = Arc::new(ConnectorController::new());
+        ctrl.set_port(port).await;
+        assert!(!ctrl.set_enabled(true).await.listening);
+        drop(occupied);
+        ctrl.set_enabled(true).await;
+        let recovered = tokio::time::timeout(std::time::Duration::from_secs(2), async {
+            while !ctrl.status().listening {
+                tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+            }
+        })
+        .await;
+        ctrl.set_enabled(false).await;
+        recovered.expect("manual retry should bypass five-second timer");
+    }
+
+    #[tokio::test]
+    async fn connector_exit_prevents_queued_enable_from_restarting() {
+        let ctrl = Arc::new(ConnectorController::new());
+        let guard = ctrl.lifecycle.lock().await;
+        let queued = {
+            let ctrl = Arc::clone(&ctrl);
+            tokio::spawn(async move { ctrl.set_enabled(true).await })
+        };
+        ctrl.stop();
+        drop(guard);
+        let status = queued.await.unwrap();
+        assert!(!status.enabled);
+        assert!(!status.listening);
+    }
 
     fn saved(session_id: &str, path: &str) -> ConnectorItemSaved {
         ConnectorItemSaved {

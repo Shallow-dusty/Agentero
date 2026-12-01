@@ -6,6 +6,8 @@ Host 在 **`127.0.0.1:23119`** 模拟 Zotero 桌面 Connector HTTP，官方浏�
 
 - 设置 → 通用：**兼容 Zotero Connector**（`connectorEnabled`，**默认关**）。
 - 与 Zotero 桌面端端口互斥；端口可在设置中修改（默认 `23119`）。
+- 开启后绑定失败会每 5 秒自动重试；设置端口行显示本地化错误，可立即重试而不切换开关。端口占用提示不假定占用者一定是 Zotero。
+- 禁用、改端口或退出会取消旧重试；相同端口设置与重复开启不会重启健康监听。切换端口等待旧监听释放，但允许已接受的附件请求继续完成。
 - 支持 `saveItems`、目标文件夹选择、**`saveAttachment`**（浏览器上传 PDF）。
 - 支持 **`saveStandaloneAttachment`**（在 PDF 标签页直接保存，无父书目条目）。
 - 支持 **`hasAttachmentResolvers`** / **`saveAttachmentFromResolver`**：浏览器直连 PDF
@@ -43,8 +45,8 @@ Host 在 **`127.0.0.1:23119`** 模拟 Zotero 桌面 Connector HTTP，官方浏�
 
 ## 命令 / 事件
 
-- `connector_get_status`：获取监听状态、端口、绑定地址、当前 Vault。
-- `connector_set_enabled`：开启或关闭 Connector HTTP 服务。
+- `connector_get_status`：获取监听状态、端口、绑定地址、当前 Vault；`lastErrorKind` 区分端口占用、权限和其它绑定错误，`lastError` 保留技术详情。
+- `connector_set_enabled`：开启或关闭 Connector HTTP 服务；已开启但绑定失败时再次传入 `true` 可立即重试。
 - `connector_set_vault`：绑定当前目标 Vault。
 - `connector_set_parent_dir`：设置默认保存父目录（如 `papers` 或 `papers/子目录`）。
 - `connector_set_port`：修改监听端口（默认 `23119`）。
@@ -52,5 +54,6 @@ Host 在 **`127.0.0.1:23119`** 模拟 Zotero 桌面 Connector HTTP，官方浏�
 
 ## 代码
 
-`src-tauri/src/features/connector/`  
+`src-tauri/src/integration/connector/`
+
 用户教程：[../usage/zotero.md](../usage/zotero.md)

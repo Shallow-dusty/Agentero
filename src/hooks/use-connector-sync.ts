@@ -6,6 +6,7 @@
  */
 
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	useLibraryStore,
 	useSettings,
@@ -21,12 +22,14 @@ import {
 	connectorSetParentDir,
 	connectorSetVault,
 } from "@/lib/paper/import/connector";
+import { connectorErrorKey } from "@/lib/paper/import/connector-status";
 import { scheduleLibraryRefresh } from "@/lib/paper/library-store";
 import { joinVaultPath } from "@/lib/vault";
 import { getVaultPath, scheduleTreeRefresh } from "@/lib/vault/store";
 import { openPaper } from "@/lib/workspace/actions";
 
 export function useConnectorSync(): void {
+	const { t } = useTranslation("settings");
 	const vaultPath = useVaultStore((s) => s.vaultPath);
 	const libraryScopePath = useLibraryStore((s) => s.scopePath);
 	const connectorEnabled = useSettings((s) => s.connectorEnabled);
@@ -60,7 +63,7 @@ export function useConnectorSync(): void {
 		void connectorSetEnabled(connectorEnabled)
 			.then(async (st) => {
 				if (connectorEnabled && st.lastError) {
-					notifyError(st.lastError);
+					notifyError(t(connectorErrorKey(st), { port: st.port }));
 				}
 				// After the HTTP server starts, re-bind vault (Host may be unbound).
 				if (connectorEnabled && getVaultPath()) {
@@ -74,7 +77,7 @@ export function useConnectorSync(): void {
 			.catch((e) => {
 				notifyError(errorText(e));
 			});
-	}, [connectorEnabled]);
+	}, [connectorEnabled, t]);
 
 	// Refresh tree/library when the Connector saves into the vault; open the
 	// paper tab (same as magic-wand import).

@@ -17,7 +17,6 @@ use axum::{Json, Router};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::sync::Arc;
-use tokio::net::TcpListener;
 use tokio::sync::oneshot;
 
 /// Max uploaded attachment (browser PDF). axum's default 2 MiB is too small.
@@ -29,7 +28,7 @@ struct AppState {
 }
 
 pub async fn serve(
-    listener: TcpListener,
+    listener: super::listener::ReleasingListener,
     shutdown_rx: oneshot::Receiver<()>,
     ctrl: Arc<ConnectorController>,
 ) -> Result<(), AppError> {

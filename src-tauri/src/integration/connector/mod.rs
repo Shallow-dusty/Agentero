@@ -4,6 +4,7 @@
 //! current Agentero Vault. See `docs/backend/connector.md`.
 
 mod import;
+mod listener;
 mod server;
 mod state;
 mod targets;

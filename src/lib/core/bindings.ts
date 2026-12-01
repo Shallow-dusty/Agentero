@@ -2565,6 +2565,8 @@ export type CompileLogEvent = {
 	line: string,
 };
 
+export type ConnectorBindErrorKind = "addressInUse" | "permissionDenied" | "other";
+
 /**
  *  Mirror of the inline `json!({ "message", "sessionId" })` in
  *  `integration::connector::state::emit_error`.
@@ -2620,6 +2622,7 @@ export type ConnectorStatus = {
 	port: number,
 	boundAddress: string | null,
 	lastError: string | null,
+	lastErrorKind: ConnectorBindErrorKind | null,
 	vaultPath: string | null,
 	parentDir: string,
 };

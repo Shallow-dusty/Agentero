@@ -197,7 +197,11 @@
 			"label": "兼容 Zotero Connector",
 			"hint": "请先退出本地Zotero",
 			"portLabel": "Connector 端口",
-			"invalidPort": "端口必须在 1 到 65535 之间。"
+			"invalidPort": "端口必须在 1 到 65535 之间。",
+			"addressInUse": "端口 {{port}} 已被其他程序占用，正在自动重试。",
+			"permissionDenied": "没有权限监听端口 {{port}}，正在自动重试。",
+			"bindFailed": "无法监听端口 {{port}}，正在自动重试。",
+			"retry": "立即重试"
 		},
 		"mcp": {
 			"exposeText": {

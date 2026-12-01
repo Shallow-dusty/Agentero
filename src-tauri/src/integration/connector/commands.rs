@@ -95,6 +95,9 @@ pub async fn connector_set_port(
     ctrl: State<'_, Arc<ConnectorController>>,
     args: ConnectorSetPortArgs,
 ) -> Result<ApiResult<ConnectorStatus>, String> {
+    if args.port == 0 {
+        return Err("Connector port must be between 1 and 65535".into());
+    }
     let ctrl = Arc::clone(&ctrl);
     Ok(ApiResult::ok(ctrl.set_port(args.port).await))
 }
