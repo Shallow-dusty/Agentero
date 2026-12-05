@@ -1924,6 +1924,22 @@ body.agentero-dockview-dragging * {
  * back behind a focus gate: focus/blur must not change block layout.
  */
 
+/*
+ * Agent transcript code blocks: no scroll-driven edge fade (#1316).
+ *
+ * shadcn `scroll-fade-x` animates registered custom properties on a
+ * `scroll(self inline)` timeline. WKWebView re-resolves those elements' styles
+ * on every rendering update, idle or not, so each code block a reply leaves
+ * behind adds per-frame style work to the whole window, which PDF scrolling
+ * then pays for. With 169 such animations in the transcript, forced style per
+ * frame measured 5.3ms while scrolling a PDF and 0.11ms with the animation off.
+ */
+[data-slot="message-scroller-viewport"]
+	:is(.scroll-fade, .scroll-fade-x, .scroll-fade-y) {
+	--scroll-fade-mask: none;
+	animation: none;
+}
+
 ::highlight(agentero-context-selection),
 ::highlight(agentero-annotation-selection),
 ::highlight(agentero-annotation-navigation) {
