@@ -435,7 +435,7 @@ export const FileTreeFolderRow = ({
 		<div
 			data-path={path}
 			data-cursor={cursorPath === path ? "true" : undefined}
-			draggable
+			draggable={Boolean(onRowDragStart)}
 			className={cn(
 				"group flex h-7 min-h-7 w-full cursor-pointer items-center gap-1 rounded-md pl-2.5 pr-4 text-left text-sm font-normal",
 				FILE_TREE_ROW_STATE,
@@ -468,8 +468,9 @@ export const FileTreeFolderRow = ({
 					return;
 				}
 				// Switching to another folder keeps its disclosure state as it was;
-				// a second click on the already-selected row toggles it.
-				if (isSelected) togglePath(path);
+				// a second click on the already-selected row toggles it. Trees
+				// without row selection toggle on every click.
+				if (isSelected || !onSelectRow) togglePath(path);
 				onSelectRow?.(path, {
 					meta: false,
 					ctrl: false,
@@ -642,7 +643,7 @@ export const FileTreeFile = ({
 			<div
 				data-path={path}
 				data-cursor={cursorPath === path ? "true" : undefined}
-				draggable
+				draggable={Boolean(onRowDragStart)}
 				className={cn(
 					"group flex h-7 min-h-7 w-full cursor-pointer items-center gap-1 rounded-md pl-2.5 pr-4 text-sm font-normal",
 					FILE_TREE_ROW_STATE,

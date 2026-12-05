@@ -122,7 +122,7 @@ export function sidebarPaperForPdf(
 		: null;
 }
 
-type SidebarFileResult = SidebarFileTarget & { label: string };
+export type SidebarFileResult = SidebarFileTarget & { label: string };
 
 export function sidebarPaperTitle(
 	vaultRelPath: string,
@@ -163,6 +163,64 @@ export function collectSidebarSearchFiles(
 	};
 	visit(tree);
 	return files;
+}
+
+export type SidebarTreeNode =
+	| {
+			kind: "directory";
+			path: string;
+			absPath: string;
+			name: string;
+			/** Lazy folder whose children are not listed yet. */
+			pending: boolean;
+			children: SidebarTreeNode[];
+	  }
+	| { kind: "file"; path: string; file: SidebarFileResult };
+
+/**
+ * The vault tree reduced to the files the launcher can open. Loaded folders
+ * without such files are dropped; lazy folders stay so they can be expanded.
+ * With a query, only matching files and their folders remain.
+ */
+export function buildSidebarFileTree(
+	tree: FileNode[],
+	vault: string,
+	files: readonly SidebarFileResult[],
+	query = "",
+): SidebarTreeNode[] {
+	const search = query.trim();
+	const byPath = new Map(files.map((file) => [file.vaultRelPath, file]));
+	const visit = (nodes: FileNode[]): SidebarTreeNode[] => {
+		const out: SidebarTreeNode[] = [];
+		for (const node of nodes) {
+			const path = sidebarVaultRelative(vault, node.path);
+			if (!path) continue;
+			if (node.kind === "file") {
+				const file = byPath.get(path);
+				if (
+					file &&
+					(!search ||
+						fuzzyScore(search, file.label) > 0 ||
+						fuzzyScore(search, path) > 0)
+				)
+					out.push({ kind: "file", path, file });
+				continue;
+			}
+			const pending = Boolean(node.childrenPending);
+			const children = visit(node.children ?? []);
+			if (children.length || (pending && !search))
+				out.push({
+					kind: "directory",
+					path,
+					absPath: node.path,
+					name: node.name,
+					pending,
+					children,
+				});
+		}
+		return out;
+	};
+	return visit(tree);
 }
 
 export function rankSidebarSearchFiles(

@@ -17,8 +17,8 @@
 		"open": "Open",
 		"searchFiles": "Search files or enter a URL",
 		"noMatchingFiles": "No matching files",
+		"noVaultFiles": "No files to open in this vault",
 		"unsupportedFile": "Choose a supported file inside the current vault.",
-		"previewableFiles": "Previewable files",
 		"retry": "Retry"
 	},
 	"sidebarBrowser": {
