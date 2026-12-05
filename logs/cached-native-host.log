@@ -1,0 +1,142 @@
+[2026-12-05][09:08:16][DEBUG][tauri_runtime_wry] web content process terminated
+[2026-12-05][09:08:17][DEBUG][agentero::agent] ACP process-tree wrapper unavailable; agents start unguarded
+[2026-12-05][09:08:17][INFO][agentero::layout::model_assets] layout model already present, skip startup download
+[2026-12-05][09:08:17][INFO][agentero::op] op start app_ready debug=true
+[2026-12-05][09:08:22][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start frontend_boot
+[2026-12-05][09:08:22][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=entry ms=4337
+[2026-12-05][09:08:22][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=settings ms=4370
+[2026-12-05][09:08:22][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=theme ms=4371
+[2026-12-05][09:08:22][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=i18n ms=4371
+[2026-12-05][09:08:22][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] logger: attachConsole ready
+[2026-12-05][09:08:25][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=app-module ms=8226
+[2026-12-05][09:08:25][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end frontend_boot ok=true duration_ms=8229 window=main
+[2026-12-05][09:08:26][INFO][agentero::op] op start vault_allow_fs_scope path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=7 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][DEBUG][agentero::connector] set_vault handle=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op start fs_watch_start path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op start mcp_set_enabled enabled=false
+[2026-12-05][09:08:26][INFO][agentero::op] op start vault_hold path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op start connector_set_enabled enabled=false
+[2026-12-05][09:08:26][INFO][agentero::op] op end mcp_set_enabled ok=true duration_ms=23 enabled=false listening=false port=8765
+[2026-12-05][09:08:26][INFO][agentero::op] op end connector_set_enabled ok=true duration_ms=24 enabled=false listening=false port=23119
+[2026-12-05][09:08:26][INFO][agentero::op] op end vault_hold ok=true duration_ms=27 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op start paper_list
+[2026-12-05][09:08:26][INFO][agentero::cli] vault mailboxes now ["/Users/devin/repos/vault-1332"]
+[2026-12-05][09:08:26][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op start vault_ensure path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start ensureVault path=/Users/devin/repos/vault-1332 locale=en
+[2026-12-05][09:08:26][INFO][agentero::op] op end paper_list ok=true duration_ms=194 count=1
+[2026-12-05][09:08:26][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=105 vault=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][agentero::op] op end vault_ensure ok=true duration_ms=116 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:08:26][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end ensureVault ok=true duration_ms=188 path=/Users/devin/repos/vault-1332 locale=en
+[2026-12-05][09:08:27][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:08:27][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:08:28][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf: system CJK font fallback ready path=/System/Library/Fonts/Supplemental/Arial Unicode.ttf bytes=23278008
+[2026-12-05][09:08:30][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:08:30][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:08:44][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.background.engine released
+[2026-12-05][09:10:00][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start frontend_boot
+[2026-12-05][09:10:00][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=entry ms=5530
+[2026-12-05][09:10:00][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=settings ms=5574
+[2026-12-05][09:10:00][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=theme ms=5575
+[2026-12-05][09:10:00][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=i18n ms=5575
+[2026-12-05][09:10:00][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] logger: attachConsole ready
+[2026-12-05][09:10:01][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=app-module ms=6829
+[2026-12-05][09:10:01][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end frontend_boot ok=true duration_ms=6830 window=main
+[2026-12-05][09:10:01][INFO][agentero::op] op start vault_allow_fs_scope path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=0 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][DEBUG][agentero::connector] set_vault handle=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][agentero::op] op start fs_watch_start path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][agentero::op] op start connector_set_enabled enabled=false
+[2026-12-05][09:10:01][INFO][agentero::op] op start mcp_set_enabled enabled=false
+[2026-12-05][09:10:01][INFO][agentero::op] op end connector_set_enabled ok=true duration_ms=0 enabled=false listening=false port=23119
+[2026-12-05][09:10:01][INFO][agentero::op] op end mcp_set_enabled ok=true duration_ms=0 enabled=false listening=false port=8765
+[2026-12-05][09:10:01][INFO][agentero::op] op start vault_hold path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][agentero::op] op end vault_hold ok=true duration_ms=1 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][agentero::op] op start paper_list
+[2026-12-05][09:10:01][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
+[2026-12-05][09:10:01][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start ensureVault path=/Users/devin/repos/vault-1332 locale=en
+[2026-12-05][09:10:01][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=3 vault=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:01][INFO][agentero::op] op start vault_ensure path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:02][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:10:02][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:10:02][INFO][agentero::op] op end vault_ensure ok=true duration_ms=554 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:10:02][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end ensureVault ok=true duration_ms=565 path=/Users/devin/repos/vault-1332 locale=en
+[2026-12-05][09:10:03][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf: system CJK font fallback ready path=/System/Library/Fonts/Supplemental/Arial Unicode.ttf bytes=23278008
+[2026-12-05][09:10:03][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:10:03][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:10:18][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.background.engine released
+[2026-12-05][09:12:46][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/repos/vault-1332/references/2024
+[2026-12-05][09:12:46][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/repos/vault-1332/references/2024
+[2026-12-05][09:12:50][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/repos/vault-1332/references/2024/translations
+[2026-12-05][09:12:50][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/repos/vault-1332/references/2024/translations
+/System/Library/CoreServices/Finder.app/Contents/Resources/Finder.icns
+  /private/var/folders/jj/fwmm45ns4dz80954vdr61l2w0000gn/T/.tmpC0Z817/icon.png
+/System/Applications/Utilities/Terminal.app/Contents/Resources/Terminal.icns
+  /private/var/folders/jj/fwmm45ns4dz80954vdr61l2w0000gn/T/.tmpxqFIsT/icon.png
+[2026-12-05][09:14:53][INFO][agentero::op] op start vault_allow_fs_scope path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=0 path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op start graph_rebuild
+[2026-12-05][09:14:53][INFO][agentero::op] op end graph_rebuild ok=true duration_ms=2
+[2026-12-05][09:14:53][DEBUG][agentero::connector] set_vault handle=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op start fs_watch_start path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op start vault_release path=/Users/devin/repos/vault-1332
+[2026-12-05][09:14:53][INFO][agentero::op] op end vault_release ok=true duration_ms=24 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:14:53][INFO][agentero::op] op start vault_hold path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op end vault_hold ok=true duration_ms=0 path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:14:53][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:14:53][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=0 vault=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][agentero::op] op start paper_list
+[2026-12-05][09:14:53][INFO][agentero::op] op end paper_list ok=true duration_ms=1 count=0
+[2026-12-05][09:14:53][INFO][agentero::op] op start vault_ensure path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start ensureVault path=/Users/devin/repos/vault-1332-empty locale=en
+[2026-12-05][09:14:53][INFO][agentero::op] op end vault_ensure ok=true duration_ms=32 path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:53][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end ensureVault ok=true duration_ms=40 path=/Users/devin/repos/vault-1332-empty locale=en
+[2026-12-05][09:14:53][INFO][agentero::cli] vault mailboxes now ["/Users/devin/repos/vault-1332-empty"]
+[2026-12-05][09:14:54][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:54][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=0 vault=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:14:54][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:14:54][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:14:54][INFO][agentero::op] op start graph_apply
+[2026-12-05][09:14:54][INFO][agentero::op] op end graph_apply ok=true duration_ms=0 fallback=rebuild
+[2026-12-05][09:14:54][INFO][agentero::op] op start graph_rebuild
+[2026-12-05][09:14:54][INFO][agentero::op] op end graph_rebuild ok=true duration_ms=8
+[2026-12-05][09:15:04][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:15:04][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=0 vault=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:15:05][INFO][agentero::op] op start graph_apply
+[2026-12-05][09:15:05][INFO][agentero::op] op end graph_apply ok=true duration_ms=4
+[2026-12-05][09:15:32][INFO][agentero::op] op start graph_rebuild
+[2026-12-05][09:15:32][INFO][agentero::op] op end graph_rebuild ok=true duration_ms=2
+[2026-12-05][09:15:32][DEBUG][agentero::connector] set_vault handle=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op start fs_watch_start path=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op start vault_release path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:15:32][INFO][agentero::op] op end vault_release ok=true duration_ms=0 path=/Users/devin/repos/vault-1332-empty
+[2026-12-05][09:15:32][INFO][agentero::cli] vault mailboxes now []
+[2026-12-05][09:15:32][INFO][agentero::op] op start vault_hold path=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op end vault_hold ok=true duration_ms=0 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op start paper_list
+[2026-12-05][09:15:32][INFO][agentero::op] op end paper_list ok=true duration_ms=3 count=1
+[2026-12-05][09:15:32][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=11 vault=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op start vault_ensure path=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start ensureVault path=/Users/devin/repos/vault-1332 locale=en
+[2026-12-05][09:15:32][INFO][agentero::op] op end vault_ensure ok=true duration_ms=75 path=/Users/devin/repos/vault-1332
+[2026-12-05][09:15:32][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:15:32][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:15:32][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end ensureVault ok=true duration_ms=101 path=/Users/devin/repos/vault-1332 locale=en
+[2026-12-05][09:15:32][INFO][agentero::cli] vault mailboxes now ["/Users/devin/repos/vault-1332"]
+[2026-12-05][09:15:33][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][09:15:33][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][09:15:48][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/repos/vault-1332/notes
+[2026-12-05][09:15:48][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/repos/vault-1332/references
+[2026-12-05][09:15:48][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/repos/vault-1332/notes
+[2026-12-05][09:15:48][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/repos/vault-1332/references
+[2026-12-05][09:15:48][INFO][agentero::op] op start graph_apply
+[2026-12-05][09:15:48][INFO][agentero::op] op end graph_apply ok=true duration_ms=2

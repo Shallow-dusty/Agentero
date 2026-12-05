@@ -1,0 +1,41 @@
+Already up to date
+Done in 502ms using pnpm v11.5.3
+$ tauri dev
+     Running BeforeDevCommand (`pnpm cli:bundle && pnpm dictionary:stage && pnpm pdfium:stage && pnpm adapters:stage && pnpm dev`)
+$ node scripts/prepare-bundled-cli.mjs
+[prepare-bundled-cli] cargo build -p agentero-cli
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.80s
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+[prepare-bundled-cli] /Users/devin/repos/Agentero/target/debug/agentero-cli → /Users/devin/repos/Agentero/src-tauri/sidecars/agentero-cli-aarch64-apple-darwin
+$ node scripts/prepare-dictionary.mjs
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+[dictionary] verified 770611 ECDICT entries + 149 AI terms (75.4 MB)
+$ node scripts/prepare-pdfium.mjs
+[prepare-pdfium] /Users/devin/.cache/agentero-pdfium/lib/libpdfium.dylib → /Users/devin/repos/Agentero/src-tauri/pdfium/libpdfium.dylib (6711520 bytes)
+$ node scripts/prepare-adapters.mjs
+[prepare-adapters] /Users/devin/repos/Agentero/src-tauri/adapters/manifest.json is current (pinned versions staged); use --force to restage
+$ vite
+
+  VITE v7.3.7  ready in 1544 ms
+
+  ➜  Local:   http://localhost:1420/
+  ➜  Network: http://172.16.5.2:1420/
+     Running DevCommand (`cargo  run --no-default-features --features desktop --color always --`)
+        Info Watching /Users/devin/repos/Agentero/src-tauri for changes...
+        Info Watching /Users/devin/repos/Agentero/crates/agentero-core for changes...
+        Info Watching /Users/devin/repos/Agentero/crates/agentero-mcp for changes...
+[1m[92m   Compiling[0m agentero v0.19.4 (/Users/devin/repos/Agentero/src-tauri)
+[1m[96m    Building[0m [=======================> ] 968/971: agentero(build)             [1m[96m    Building[0m [=======================> ] 969/971: agentero                    9:09:56 AM [vite] (client) hmr update /src/index.css, /src/components/shell/right-sidebar.tsx
+9:09:56 AM [vite] (client) hmr update /src/index.css, /src/components/sidebar/file-tree/file-tree-primitives.tsx
+9:09:56 AM [vite] (client) page reload src/i18n/locales/en/app.json
+9:09:56 AM [vite] (client) page reload src/i18n/locales/zh-CN/app.json
+9:09:56 AM [vite] (client) page reload src/lib/vault/pick.ts
+9:09:56 AM [vite] (client) page reload src/lib/vault/store.ts
+9:09:56 AM [vite] (client) page reload src/lib/vault/tree.ts
+9:09:56 AM [vite] (client) hmr update /src/index.css, /src/components/shell/right-sidebar.tsx, /src/App.tsx, /src/components/workspace/dock-workspace.tsx, /src/components/agent/zen/agent-session-panel.tsx, /src/components/agent/artifact-card.tsx, /src/components/shell/sidebar-file-panel.tsx
+[ELIFECYCLE] Command failed.
+[ELIFECYCLE] Command failed with exit code 143.
