@@ -1,0 +1,12 @@
+Already up to date
+Done in 366ms using pnpm v11.5.3
+
+ RUN  v4.1.12 C:/Users/Administrator/repos/Agentero
+
+
+ Test Files  18 passed (18)
+      Tests  161 passed (161)
+   Start at  17:04:58
+   Duration  11.12s (transform 20.06s, setup 0ms, import 32.07s, tests 1.64s, environment 6.06s)
+
+exit 0

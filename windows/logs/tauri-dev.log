@@ -1,0 +1,82 @@
+Already up to date
+Done in 379ms using pnpm v11.5.3
+$ tauri "dev"
+     Running BeforeDevCommand (`pnpm cli:bundle && pnpm dictionary:stage && pnpm pdfium:stage && pnpm adapters:stage && pnpm dev`)
+$ node scripts/prepare-bundled-cli.mjs
+[prepare-bundled-cli] cargo build -p agentero-cli
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.66s
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+[prepare-bundled-cli] C:\Users\Administrator\repos\Agentero\target\debug\agentero-cli.exe → C:\Users\Administrator\repos\Agentero\src-tauri\cli\agentero-cli.exe
+$ node scripts/prepare-dictionary.mjs
+[dictionary] verified 770611 ECDICT entries + 149 AI terms (75.4 MB)
+$ node scripts/prepare-pdfium.mjs
+[prepare-pdfium] C:\Users\Administrator\repos\Agentero\src-tauri\pdfium\pdfium.dll → C:\Users\Administrator\repos\Agentero\src-tauri\pdfium\pdfium.dll (7107072 bytes)
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+$ node scripts/prepare-adapters.mjs
+[prepare-adapters] C:\Users\Administrator\repos\Agentero\src-tauri\adapters\manifest.json is current (pinned versions staged); use --force to restage
+$ vite
+
+  [32m[1mVITE[22m v7.3.7[39m  [2mready in [0m[1m551[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m1420[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.16.255.2:[1m1420[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.29.192.1:[1m1420[22m/[39m
+     Running DevCommand (`cargo  run --no-default-features --features desktop --color always --`)
+        Info Watching C:\Users\Administrator\repos\Agentero\src-tauri for changes...
+        Info Watching C:\Users\Administrator\repos\Agentero\crates\agentero-core for changes...
+        Info Watching C:\Users\Administrator\repos\Agentero\crates\agentero-mcp for changes...
+[1m[92m   Compiling[0m agentero v0.19.4 (C:\Users\Administrator\repos\Agentero\src-tauri)
+[1m[96m    Building[0m [=======================> ] 947/950: agenter…[1m[96m    Building[0m [=======================> ] 948/950: agentero                                                            [1m[93mwarning[0m[1m[97m: function `remote_triple` is never used[0m
+   [1m[96m--> [0msrc-tauri\src\integration\remote\commands.rs:356:4
+    [1m[96m|[0m
+[1m[96m356[0m [1m[96m|[0m fn remote_triple(os: &str, arch: &str) -> Option<&'static str> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[96m    Building[0m [=======================> ] 948/950: agentero                                                            [1m[93mwarning[0m: `agentero` (lib) generated 1 warning
+[1m[96m    Building[0m [=======================> ] 949/950: agenter…                                                            [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 11m 29s
+[1m[92m     Running[0m `C:\Users\Administrator\repos\Agentero\target\debug\agentero.exe`
+[2026-12-05][17:29:42][INFO][agentero::agent] ACP process-tree wrapper: \\?\C:\Users\Administrator\repos\Agentero\target\debug\cli\agentero-cli.exe
+[2026-12-05][17:29:42][INFO][agentero::layout::model_assets] layout model already present, skip startup download
+[2026-12-05][17:29:42][INFO][agentero::op] op start app_ready debug=true
+[2026-12-05][17:29:48][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=entry ms=7753
+[2026-12-05][17:29:48][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op start frontend_boot
+[2026-12-05][17:29:48][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=settings ms=7796
+[2026-12-05][17:29:48][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=theme ms=7797
+[2026-12-05][17:29:48][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=i18n ms=7797
+[2026-12-05][17:29:48][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] logger: attachConsole ready
+[2026-12-05][17:29:54][INFO][agentero::op] op start vault_allow_fs_scope path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:54][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=0 path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:54][DEBUG][agentero::connector] set_vault handle=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:54][INFO][agentero::op] op start connector_set_enabled enabled=false
+[2026-12-05][17:29:54][INFO][agentero::op] op end connector_set_enabled ok=true duration_ms=0 enabled=false listening=false port=23119
+[2026-12-05][17:29:54][INFO][agentero::op] op start mcp_set_enabled enabled=false
+[2026-12-05][17:29:54][INFO][agentero::op] op end mcp_set_enabled ok=true duration_ms=0 enabled=false listening=false port=8765
+[2026-12-05][17:29:54][INFO][agentero::op] op start fs_watch_start path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:54][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:54][INFO][agentero::op] op start vault_hold path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:54][INFO][agentero::op] op end vault_hold ok=true duration_ms=0 path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:54][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=app-module ms=13414
+[2026-12-05][17:29:54][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op end frontend_boot ok=true duration_ms=13417 window=main
+[2026-12-05][17:29:55][INFO][agentero::cli] vault mailboxes now ["\\\\?\\C:\\Users\\Administrator\\Documents\\Vault 测试 1332"]
+[2026-12-05][17:29:55][INFO][agentero::op] op start vault_tree_build vault=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:55][INFO][agentero::op] op start paper_list
+[2026-12-05][17:29:55][INFO][agentero::op] op end paper_list ok=true duration_ms=11 count=1
+[2026-12-05][17:29:55][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=19 vault=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:55][INFO][agentero::op] op start vault_ensure path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:55][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op start ensureVault path=C:\Users\Administrator\Documents\Vault 测试 1332 locale=en
+[2026-12-05][17:29:55][INFO][agentero::op] op end vault_ensure ok=true duration_ms=62 path=C:\Users\Administrator\Documents\Vault 测试 1332
+[2026-12-05][17:29:55][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op end ensureVault ok=true duration_ms=164 path=C:\Users\Administrator\Documents\Vault 测试 1332 locale=en
+[2026-12-05][17:29:55][INFO][agentero::op] op start agent_list_sessions agent_id=builtin-zhihu
+[2026-12-05][17:29:55][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=0 agent_id=builtin-zhihu agent_id=builtin-zhihu builtin=true sessions=0
+[2026-12-05][17:29:56][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] pdf: system CJK font fallback ready path=C:\Windows\Fonts\msyh.ttc bytes=19704352
+[2026-12-05][17:30:12][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] pdf.background.engine released
+[2026-12-05][17:31:30][INFO][agentero::op] op start vault_tree_children dir=C:\Users\Administrator\Documents\Vault 测试 1332\case test\Docs
+[2026-12-05][17:31:30][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=1 dir=C:\Users\Administrator\Documents\Vault 测试 1332\case test\Docs
+[2026-12-05][17:31:35][INFO][agentero::op] op start vault_tree_children dir=C:\Users\Administrator\Documents\Vault 测试 1332\case test\docs
+[2026-12-05][17:31:35][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=C:\Users\Administrator\Documents\Vault 测试 1332\case test\docs
+[2026-12-05][17:32:48][INFO][agentero::op] op start vault_tree_children dir=C:\Users\Administrator\Documents\Vault 测试 1332\Notes 中文\子目录 深层
+[2026-12-05][17:32:48][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=C:\Users\Administrator\Documents\Vault 测试 1332\Notes 中文\子目录 深层
+[2026-12-05][17:32:53][INFO][agentero::op] op start vault_tree_children dir=C:\Users\Administrator\Documents\Vault 测试 1332\Notes 中文\子目录 深层\第三层
+[2026-12-05][17:32:53][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=C:\Users\Administrator\Documents\Vault 测试 1332\Notes 中文\子目录 深层\第三层

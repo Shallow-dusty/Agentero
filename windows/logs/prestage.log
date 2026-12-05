@@ -1,0 +1,19 @@
+Already up to date
+Done in 411ms using pnpm v11.5.3
+$ node scripts/prepare-bundled-cli.mjs
+[prepare-bundled-cli] cargo build -p agentero-cli
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.90s
+[prepare-bundled-cli] C:\Users\Administrator\repos\Agentero\target\debug\agentero-cli.exe → C:\Users\Administrator\repos\Agentero\src-tauri\cli\agentero-cli.exe
+Already up to date
+Done in 428ms using pnpm v11.5.3
+$ node scripts/prepare-dictionary.mjs
+[dictionary] verified 770611 ECDICT entries + 149 AI terms (75.4 MB)
+Already up to date
+Done in 499ms using pnpm v11.5.3
+$ node scripts/prepare-pdfium.mjs
+[prepare-pdfium] C:\Users\Administrator\repos\Agentero\src-tauri\pdfium\pdfium.dll → C:\Users\Administrator\repos\Agentero\src-tauri\pdfium\pdfium.dll (7107072 bytes)
+Already up to date
+Done in 357ms using pnpm v11.5.3
+$ node scripts/prepare-adapters.mjs
+[prepare-adapters] C:\Users\Administrator\repos\Agentero\src-tauri\adapters\manifest.json is current (pinned versions staged); use --force to restage
+exit 0
