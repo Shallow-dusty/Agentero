@@ -1222,6 +1222,66 @@
 			}
 		},
 		{
+			"name": "paper_export",
+			"title": "Export a bibliography",
+			"description": "Export catalog records as BibTeX, BibLaTeX or RIS through the configured citation translator. Without filters the whole catalog is exported; paper and tag filters intersect, and every tag must match. Returns the text; save it with file_write when a file is needed.",
+			"inputSchema": {
+				"type": "object",
+				"properties": {
+					"paper": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"description": "Paper ID or vault-relative paper folder."
+						},
+						"minItems": 1
+					},
+					"tag": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"description": "Nonempty text."
+						},
+						"minItems": 1
+					},
+					"format": {
+						"type": "string",
+						"enum": ["bibtex", "biblatex", "ris"],
+						"default": "bibtex"
+					},
+					"vault": {
+						"type": "string",
+						"description": "Authorized Vault ID. Omit to use the default Vault."
+					}
+				},
+				"required": [],
+				"additionalProperties": false
+			},
+			"outputSchema": {
+				"type": "object",
+				"properties": {
+					"format": {
+						"type": "string"
+					},
+					"content": {
+						"type": "string"
+					},
+					"count": {
+						"type": "integer"
+					}
+				},
+				"required": ["format", "content", "count"],
+				"additionalProperties": false
+			},
+			"annotations": {
+				"readOnlyHint": true,
+				"destructiveHint": false,
+				"openWorldHint": true
+			}
+		},
+		{
 			"name": "paper_regions",
 			"title": "List paper regions",
 			"description": "List figures, tables, formulas or text regions with one-based physical pages, coordinates and citations. Filter by kind and page. Missing analysis returns a layout error.",

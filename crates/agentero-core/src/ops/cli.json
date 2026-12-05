@@ -373,6 +373,7 @@
 		"sideEffects": "write",
 		"permission": "vault:write",
 		"stability": "internal",
+		"online": true,
 		"about": "从本地参考文献文件或 stdin 批量入库",
 		"example": "agentero paper import bib - < library.bib",
 		"result": "Import",
@@ -496,9 +497,11 @@
 		"path": "paper export",
 		"sideEffects": "read",
 		"permission": "vault:read",
-		"stability": "internal",
+		"stability": "stable",
+		"online": true,
 		"about": "将选中的题录导出为参考文献",
 		"example": "agentero paper export --tag survey --format bibtex > survey.bib",
+		"tool": "paper_export",
 		"result": "Export",
 		"args": [
 			{
@@ -522,6 +525,9 @@
 			},
 			{
 				"name": "output",
+				"binding": {
+					"decode": "omit"
+				},
 				"help": "导出目的地，- 表示标准输出",
 				"default": "-",
 				"help_en": "Output file, or - for stdout"

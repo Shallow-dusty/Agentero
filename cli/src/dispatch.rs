@@ -157,17 +157,22 @@ pub async fn run(op: &Operation, mut a: Value, g: &GlobalOpts) -> Result<Value, 
         } else {
             resolve_vault(g)?
         };
+        let output = string(&a, "output").map(str::to_owned);
         let mut normalized = normalize(op, a)?;
         if let Some(target) = string(&normalized, "to_vault") {
             normalized["to_vault"] = json!(crate::resolve::named_vault(Path::new(target))?);
         }
-        return Ok(agentero_core::ops::execute::run_local(
+        let result = agentero_core::ops::execute::run_local(
             &vault,
             tool,
             normalized,
             g.translator_base_url(),
         )
-        .await?);
+        .await?;
+        return match (tool, output) {
+            ("paper_export", Some(output)) => export::write_output(result, &output),
+            _ => Ok(result),
+        };
     }
     use crate::interface::NativeCommand;
     let p = || required(&a, "paper").map(str::to_owned);
@@ -254,7 +259,6 @@ pub async fn run(op: &Operation, mut a: Value, g: &GlobalOpts) -> Result<Value, 
             )
             .await
         }
-        NativeCommand::PaperExport => export::selected(&a, g).await,
         NativeCommand::PaperNoteFetch => paper::fetch_notes(g, &p()?).await,
         NativeCommand::PaperDownload => paper::download_selected(&a, g).await,
         NativeCommand::PaperExtract => paper::parse(g, &p()?, a["refresh"] == true).await,

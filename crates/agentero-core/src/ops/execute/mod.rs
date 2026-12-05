@@ -335,6 +335,7 @@ async fn dispatch(
     };
     let result = match op.id {
         PaperDiscover | PaperImport => catalog::network(host.as_ref(), &vault, name, &args).await?,
+        PaperExport => catalog::export(host.as_ref(), &vault, &args).await?,
         AnnotationList | AnnotationGet | AnnotationAdd | AnnotationUpdate | AnnotationRemove => {
             #[cfg(not(any(target_os = "ios", target_os = "android")))]
             {
@@ -390,8 +391,8 @@ async fn dispatch(
                 }
                 PaperList | PaperGet | PaperUpdate | PaperRegions | PaperTagList | PaperTagAdd
                 | PaperTagRemove | PaperTagSet => catalog::execute(&vault, name, &args),
-                PaperDiscover | PaperImport | AnnotationList | AnnotationGet | AnnotationAdd
-                | AnnotationUpdate | AnnotationRemove => {
+                PaperDiscover | PaperImport | PaperExport | AnnotationList | AnnotationGet
+                | AnnotationAdd | AnnotationUpdate | AnnotationRemove => {
                     unreachable!("asynchronous operation handled above")
                 }
             })

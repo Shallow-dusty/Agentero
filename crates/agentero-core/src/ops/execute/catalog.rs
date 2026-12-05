@@ -6,6 +6,7 @@ use crate::features::paper::{
     import::{self, LookupImportArgs, NoteShellMode},
 };
 use crate::features::pdf::layout_index;
+use crate::features::zotero;
 
 use evidence::{paper_brief as brief, paper_detail as detail};
 pub(super) fn execute(vault: &Path, name: &str, a: &Value) -> Result<Value> {
@@ -153,6 +154,33 @@ pub(super) fn execute(vault: &Path, name: &str, a: &Value) -> Result<Value> {
         }
         _ => Err(usage("Unknown paper operation")),
     }
+}
+pub(super) async fn export(host: &dyn OperationHost, vault: &Path, a: &Value) -> Result<Value> {
+    let sources = strings(a, "paper");
+    let mut rows: Vec<PaperRecord> = if sources.is_empty() {
+        papers::list_all(vault)?
+    } else {
+        let mut selected = Vec::new();
+        for source in sources {
+            let record = paper::resolve_paper(vault, &source)?;
+            if !selected.iter().any(|r: &PaperRecord| r.path == record.path) {
+                selected.push(record);
+            }
+        }
+        selected
+    };
+    let tags = strings(a, "tag");
+    rows.retain(|r| papers::paper_has_all_tags(r, &tags));
+    let format = a["format"].as_str().unwrap_or("bibtex");
+    let content = if rows.is_empty() {
+        String::new()
+    } else {
+        let translator = host.translator_url();
+        zotero::io::export_records(&rows, format, translator.as_deref())
+            .await?
+            .content
+    };
+    Ok(json!({"format":format,"count":rows.len(),"content":content}))
 }
 pub(super) async fn network(
     host: &dyn OperationHost,
