@@ -1,0 +1,6 @@
+Already up to date
+Done in 210ms using pnpm v11.5.3
+$ depcruise --config .dependency-cruiser.cjs src
+
+✔ no dependency violations found (1649 modules, 9706 dependencies cruised)
+

@@ -1,0 +1,13 @@
+Already up to date
+Done in 229ms using pnpm v11.5.3
+$ vitest run
+
+ RUN  v4.1.12 /Users/devin/repos/Agentero
+
+
+ Test Files  418 passed | 1 skipped (419)
+      Tests  3828 passed | 5 skipped (3833)
+   Start at  02:41:41
+   Duration  22.45s (transform 28.53s, setup 0ms, import 133.99s, tests 28.82s, environment 24.36s)
+
+EXIT=0

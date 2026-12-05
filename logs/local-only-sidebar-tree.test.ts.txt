@@ -1,0 +1,54 @@
+import { expect, it } from "vitest";
+import type { FileNode } from "@/lib/vault/types";
+import {
+	buildSidebarFileTree,
+	collectSidebarSearchFiles,
+} from "@/lib/workspace/sidebar-files";
+
+const f = (path: string): FileNode => ({ id: path, name: path.split("/").pop()!, path: `/v/${path}`, kind: "file" });
+const d = (path: string, children?: FileNode[], pending = false): FileNode => ({ id: path, name: path.split("/").pop()!, path: `/v/${path}`, kind: "directory", children, childrenPending: pending || undefined });
+
+const tree: FileNode[] = [
+	d("papers", [
+		d("papers/p1", [
+			f("papers/p1/paper.pdf"),
+			f("papers/p1/notes.md"),
+			d("papers/p1/translations", [f("papers/p1/translations/translated.pdf"), f("papers/p1/translations/bilingual.pdf")]),
+		]),
+	]),
+	d("empty", [f("empty/blob.bin")]),
+	d("lazy", undefined, true),
+	f("readme.md"),
+	f("page.html"),
+];
+const papers = new Map([["papers/p1", { title: "Attention Paper" }]]);
+const files = collectSidebarSearchFiles(tree, "/v", papers);
+
+it("keeps openable files, drops empty/translation dirs, keeps lazy dirs", () => {
+	const nodes = buildSidebarFileTree(tree, "/v", files);
+	expect(nodes.map((n) => n.path)).toEqual(["papers", "lazy", "readme.md", "page.html"]);
+	const p1 = (nodes[0] as any).children[0];
+	expect(p1.children.map((n: any) => [n.path, n.file.label])).toEqual([
+		["papers/p1/paper.pdf", "Attention Paper"],
+		["papers/p1/notes.md", "Attention Paper"],
+	]);
+	expect((nodes[1] as any).pending).toBe(true);
+	expect((nodes[1] as any).absPath).toBe("/v/lazy");
+});
+
+it("filters by label or path and hides lazy dirs while searching", () => {
+	expect(buildSidebarFileTree(tree, "/v", files, "attention").map((n) => n.path)).toEqual(["papers"]);
+	expect(buildSidebarFileTree(tree, "/v", files, "readme").map((n) => n.path)).toEqual(["readme.md"]);
+	expect(buildSidebarFileTree(tree, "/v", files, "zzzq")).toEqual([]);
+	expect(buildSidebarFileTree([], "/v", [])).toEqual([]);
+});
+
+it("adds ranked search hits inside unloaded folders", () => {
+	const hit = { kind: "pdf" as const, vaultRelPath: "lazy/2024/diffusion.pdf", label: "diffusion.pdf" };
+	const nodes = buildSidebarFileTree(tree, "/v", files, "diff", [hit, files[0]]);
+	expect(nodes.map((n) => n.path)).toEqual(["lazy", "papers"]);
+	const y = (nodes[0] as any).children[0];
+	expect([y.path, y.pending, y.children[0].path]).toEqual(["lazy/2024", false, "lazy/2024/diffusion.pdf"]);
+	expect(buildSidebarFileTree(tree, "/v", files, "", [hit]).map((n) => n.path)).toEqual(["papers", "lazy", "readme.md", "page.html"]);
+	expect(buildSidebarFileTree(tree, "/v", files, "readme", [files.find((f) => f.vaultRelPath === "readme.md")!]).map((n) => n.path)).toEqual(["readme.md"]);
+});
