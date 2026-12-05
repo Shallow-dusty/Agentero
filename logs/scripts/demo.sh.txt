@@ -1,0 +1,7 @@
+#!/bin/bash
+cd ~/repos/Agentero-1260-final
+echo "Agentero #1260 paper_export demo @ $(git rev-parse --short=12 HEAD)  (translator: translation-server.agentero.app)"
+echo
+python3 ~/repos/Agentero/tmp/final1260/e2e.py --bin ~/repos/Agentero/target/debug/agentero-cli --translator real --demo
+echo "exit=$?"
+sleep 4

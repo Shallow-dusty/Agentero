@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Black-box acceptance for #1260 against a built agentero-cli (CLI + MCP stdio)."""
+import json, os, sqlite3, subprocess, sys, tempfile, time, pathlib, argparse
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--bin", required=True)
+ap.add_argument("--translator", choices=["mock", "real"], default="mock")
+ap.add_argument("--mock-script")
+ap.add_argument("--demo", action="store_true")
+o = ap.parse_args()
+
+root = pathlib.Path(tempfile.mkdtemp(prefix="agentero-1260-"))
+home = root / ".home"; home.mkdir()
+vault = root / "vault"
+env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"))
+env.pop("AGENTERO_TRANSLATOR_URL", None)
+mock = None
+if o.translator == "mock":
+    port = 18790
+    mock = subprocess.Popen([sys.executable, o.mock_script, str(port), str(root / "translator.log")])
+    time.sleep(0.5)
+    env["AGENTERO_TRANSLATOR_URL"] = f"http://127.0.0.1:{port}"
+results = []
+
+def step(name, ok, detail=""):
+    results.append((name, ok))
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  {detail}" if detail else ""), flush=True)
+    if o.demo:
+        time.sleep(1.6)
+
+def show(text, n=6):
+    lines = text.strip("\n").splitlines()
+    for l in lines[: (4 if o.demo else n)]:
+        print("    | " + l)
+    if len(lines) > (4 if o.demo else n):
+        print(f"    | ... ({len(lines)} lines)")
+
+def cli(*args, check=None):
+    cmd = [o.bin, "--json", "--no-input", "--vault", str(vault), *args]
+    print(f"$ agentero {' '.join(args)}", flush=True)
+    p = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    out = p.stdout if p.returncode == 0 else p.stderr
+    print(f"  exit={p.returncode}")
+    try:
+        return p.returncode, json.loads(out)
+    except Exception:
+        return p.returncode, {"raw": out}
+
+subprocess.run([o.bin, "vault", "create", str(vault), "--json"], env=env, check=True, capture_output=True)
+db = sqlite3.connect(vault / ".agentero" / "catalog.sqlite")
+now = "2020-01-01T00:00:00.000Z"
+for path, pid, title, authors, year, doi, tags in [
+    ("papers/vaswani2017", "vaswani2017", "Attention Is All You Need",
+     ["Ashish Vaswani", "Noam Shazeer"], 2017, "10.48550/arXiv.1706.03762", ["survey", "transformer"]),
+    ("papers/he2016", "he2016", "Deep Residual Learning for Image Recognition",
+     ["Kaiming He"], 2016, "10.1109/CVPR.2016.90", ["survey"]),
+    ("papers/misc", "misc", "Untagged Note", [], None, None, []),
+]:
+    (vault / path).mkdir(parents=True)
+    db.execute("INSERT INTO papers (path,id,type,title,authors_json,year,doi,tags_json,status,added_at,updated_at,is_read) VALUES (?,?,?,?,?,?,?,?,?,?,?,0)",
+               (path, pid, "article", title, json.dumps(authors), year, doi, json.dumps([{"name": t} for t in tags]), "completed", now, now))
+db.commit(); db.close()
+print(f"# vault seeded: 3 papers (2 tagged 'survey'), translator={o.translator}\n", flush=True)
+
+print("## CLI paper export")
+c, v = cli("paper", "export", "--tag", "survey")
+step("CLI bibtex to stdout", c == 0 and v.get("count") == 2 and v.get("format") == "bibtex" and "@" in v.get("content", ""), f"count={v.get('count')}")
+show(v.get("content", ""))
+c, v = cli("paper", "export", "--paper", "papers/he2016", "--format", "ris")
+step("CLI ris for one paper", c == 0 and v.get("count") == 1 and v.get("format") == "ris" and v.get("content"), f"count={v.get('count')}")
+show(v.get("content", ""))
+target = root / "refs.bib"
+c, v = cli("paper", "export", "--tag", "survey", "--output", str(target))
+step("CLI --output writes file", c == 0 and v.get("path") == str(target) and "content" not in v and target.read_text().count("@") >= 2, f"bytes={target.stat().st_size if target.exists() else 0}")
+before = target.read_text() if target.exists() else ""
+c, v = cli("paper", "export", "--output", str(target))
+step("CLI --output refuses to overwrite", c != 0 and v.get("error", {}).get("code") == "already_exists" and target.read_text() == before, f"exit={c} code={v.get('error', {}).get('code')}")
+if not o.demo:
+    c, v = cli("paper", "export", "--tag", "missing")
+    step("CLI empty selection", c == 0 and v.get("count") == 0 and v.get("content") == "")
+
+class Mcp:
+    def __init__(self, allow):
+        args = [o.bin, "--vault", str(vault), "mcp", "serve"] + sum((["--allow", a] for a in allow), [])
+        print(f"\n$ agentero mcp serve {' '.join('--allow ' + a for a in allow) or '(no grants)'}", flush=True)
+        self.p = subprocess.Popen(args, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.n = 0
+        self.req("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "e2e", "version": "1"}})
+        self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n"); self.p.stdin.flush()
+    def req(self, method, params):
+        self.n += 1
+        self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": self.n, "method": method, "params": params}) + "\n"); self.p.stdin.flush()
+        while True:
+            line = self.p.stdout.readline()
+            if not line:
+                raise RuntimeError("server closed: " + self.p.stderr.read())
+            msg = json.loads(line)
+            if msg.get("id") == self.n:
+                return msg
+    def call(self, args):
+        print(f"  -> tools/call paper_export {json.dumps(args)}", flush=True)
+        r = self.req("tools/call", {"name": "paper_export", "arguments": args})
+        if "error" in r:
+            print(f"     protocol error {r['error']['code']}: {r['error']['message']}")
+            return True, None, r["error"]["message"]
+        res = r["result"]
+        text = res["content"][0]["text"] if res.get("content") else ""
+        return bool(res.get("isError")), res.get("structuredContent"), text
+    def tools(self):
+        return [t["name"] for t in self.req("tools/list", {})["result"]["tools"]]
+    def close(self):
+        self.p.stdin.close(); self.p.wait(timeout=10)
+        print(f"  server exit={self.p.returncode}")
+
+print("\n## MCP stdio paper_export")
+m = Mcp([])
+listed = "paper_export" in m.tools()
+err, sc, text = m.call({"tag": ["survey"]})
+step("MCP without online: hidden and denied", not listed and err and "permission_denied" in text, f"listed={listed} error={'permission_denied' if 'permission_denied' in text else text[:80]}")
+m.close()
+
+m = Mcp(["online"])
+listed = "paper_export" in m.tools()
+err, sc, text = m.call({"tag": ["survey"]})
+step("MCP online: bibtex", listed and not err and sc and sc["format"] == "bibtex" and sc["count"] == 2 and "path" not in sc, f"listed={listed} count={sc and sc['count']}")
+show(sc["content"] if sc else text)
+err, sc, text = m.call({"paper": ["papers/vaswani2017"], "format": "ris"})
+step("MCP online: ris", not err and sc and sc["format"] == "ris" and sc["count"] == 1, f"count={sc and sc['count']}")
+show(sc["content"] if sc else text)
+err, sc, text = m.call({"tag": ["survey"], "output": "refs.bib"})
+step("MCP rejects output (no file write)", err and not (vault / "refs.bib").exists())
+if not o.demo:
+    err, sc, text = m.call({"format": "csljson"})
+    step("MCP rejects unsupported format", err)
+    err, sc, text = m.call({"tag": ["  "]})
+    step("MCP rejects blank tag", err)
+    err, sc, text = m.call({"tag": ["missing"]})
+    step("MCP empty selection", not err and sc["count"] == 0 and sc["content"] == "")
+m.close()
+
+if mock:
+    log = (root / "translator.log").read_text().splitlines() if (root / "translator.log").exists() else []
+    print(f"\n# mock translator received {len(log)} POSTs: {[json.loads(l)['path'] for l in log]}")
+    mock.kill()
+fails = [n for n, ok in results if not ok]
+print(f"\n# RESULT: {len(results) - len(fails)}/{len(results)} passed" + (f"; FAILED: {fails}" if fails else ""))
+sys.exit(1 if fails else 0)

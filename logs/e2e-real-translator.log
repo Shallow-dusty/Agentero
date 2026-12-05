@@ -1,0 +1,74 @@
+# vault seeded: 3 papers (2 tagged 'survey'), translator=real
+
+## CLI paper export
+$ agentero paper export --tag survey
+  exit=0
+[PASS] CLI bibtex to stdout  count=2
+    | @article{vaswani_attention_2017,
+    | 	title = {Attention {Is} {All} {You} {Need}},
+    | 	doi = {10.48550/arXiv.1706.03762},
+    | 	author = {Vaswani, Ashish and Shazeer, Noam},
+    | 	year = {2017},
+    | 	keywords = {survey, transformer},
+    | ... (15 lines)
+$ agentero paper export --paper papers/he2016 --format ris
+  exit=0
+[PASS] CLI ris for one paper  count=1
+    | TY  - JOUR
+    | TI  - Deep Residual Learning for Image Recognition
+    | AU  - He, Kaiming
+    | DA  - 2016///
+    | PY  - 2016
+    | DO  - 10.1109/CVPR.2016.90
+    | ... (10 lines)
+$ agentero paper export --tag survey --output /tmp/agentero-1260-z8cjstv4/refs.bib
+  exit=0
+[PASS] CLI --output writes file  bytes=401
+$ agentero paper export --output /tmp/agentero-1260-z8cjstv4/refs.bib
+  exit=4
+[PASS] CLI --output refuses to overwrite  exit=4 code=already_exists
+$ agentero paper export --tag missing
+  exit=0
+[PASS] CLI empty selection
+
+## MCP stdio paper_export
+
+$ agentero mcp serve (no grants)
+  -> tools/call paper_export {"tag": ["survey"]}
+[PASS] MCP without online: hidden and denied  listed=False error=permission_denied
+  server exit=0
+
+$ agentero mcp serve --allow online
+  -> tools/call paper_export {"tag": ["survey"]}
+[PASS] MCP online: bibtex  listed=True count=2
+    | @article{vaswani_attention_2017,
+    | 	title = {Attention {Is} {All} {You} {Need}},
+    | 	doi = {10.48550/arXiv.1706.03762},
+    | 	author = {Vaswani, Ashish and Shazeer, Noam},
+    | 	year = {2017},
+    | 	keywords = {survey, transformer},
+    | ... (15 lines)
+  -> tools/call paper_export {"paper": ["papers/vaswani2017"], "format": "ris"}
+[PASS] MCP online: ris  count=1
+    | TY  - JOUR
+    | TI  - Attention Is All You Need
+    | AU  - Vaswani, Ashish
+    | AU  - Shazeer, Noam
+    | DA  - 2017///
+    | PY  - 2017
+    | ... (12 lines)
+  -> tools/call paper_export {"tag": ["survey"], "output": "refs.bib"}
+     protocol error -32602: Invalid paper_export argument at  (schema /additionalProperties)
+[PASS] MCP rejects output (no file write)
+  -> tools/call paper_export {"format": "csljson"}
+     protocol error -32602: Invalid paper_export argument at /format (schema /properties/format/enum)
+[PASS] MCP rejects unsupported format
+  -> tools/call paper_export {"tag": ["  "]}
+     protocol error -32602: Invalid paper_export argument at /tag/0 (schema /properties/tag/items/pattern)
+[PASS] MCP rejects blank tag
+  -> tools/call paper_export {"tag": ["missing"]}
+[PASS] MCP empty selection
+  server exit=0
+
+# RESULT: 12/12 passed
+EXIT 0

@@ -1,0 +1,9 @@
+#!/bin/bash
+cd ~/repos/Agentero/tmp/final1260
+rm -f videos/1260-raw.mp4
+ffmpeg -y -loglevel error -f x11grab -framerate 15 -video_size 2548x1780 -i :0.0+6,61 -vf "scale=1600:-2,format=yuv420p" -c:v libx264 -preset veryfast -crf 23 videos/1260-raw.mp4 > logs/ffmpeg.log 2>&1 &
+FF=$!
+sleep 0.5
+DISPLAY=:0 xterm -geometry 110x46+0+0 -fa 'DejaVu Sans Mono' -fs 22 -bg '#1e1e1e' -fg '#e6e6e6' -T demo -e bash -c './demo.sh 2>&1 | tee logs/demo-run.log'
+kill -INT $FF; wait $FF
+ffprobe -v error -show_entries format=duration -of csv=p=0 videos/1260-raw.mp4

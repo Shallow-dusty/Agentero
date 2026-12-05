@@ -1,0 +1,6 @@
+   Compiling agentero-core v0.19.4 (/home/ubuntu/repos/Agentero-1260-final/crates/agentero-core)
+    Checking agentero-node v0.19.3 (/home/ubuntu/repos/Agentero-1260-final/crates/agentero-node)
+    Checking agentero-mcp v0.19.4 (/home/ubuntu/repos/Agentero-1260-final/crates/agentero-mcp)
+    Checking agentero-cli v0.19.4 (/home/ubuntu/repos/Agentero-1260-final/cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 29.18s
+EXIT 0

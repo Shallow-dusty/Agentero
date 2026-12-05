@@ -1,0 +1,19 @@
+checkout_sha: f3490924a98c64a6cd7ae6af50060a253c579695
+branch: origin/feat/1260-mcp-paper-export -> f3490924a98c64a6cd7ae6af50060a253c579695
+parent: 90c504b463d8a25eadeb52dd2e9257c43ac62227
+signature: 1 SSH signature block(s) present (not verified: no allowedSignersFile on this machine)
+author: Shallow <nidalee.vector@gmail.com> 2026-12-06T00:56:51+08:00
+subject: feat(mcp): expose paper_export behind the online grant
+
+ cli/src/commands/export.rs                         | 74 +++++++++++-----------
+ cli/src/dispatch.rs                                |  5 +-
+ cli/src/interface.rs                               |  1 -
+ .../agentero-core/src/features/paper/import/mod.rs |  9 ++-
+ crates/agentero-core/src/ops/cli.json              | 18 ++++--
+ crates/agentero-core/src/ops/execute/catalog.rs    | 51 +++++++++++++++
+ crates/agentero-core/src/ops/execute/mod.rs        |  9 ++-
+ crates/agentero-core/src/ops/execute/registry.rs   |  1 +
+ crates/agentero-core/src/ops/mcp.json              | 63 ++++++++++++++++++
+ crates/agentero-mcp/src/protocol_tests.rs          |  4 +-
+ docs/content/docs/usage/vault.mdx                  |  4 +-
+ 11 files changed, 182 insertions(+), 57 deletions(-)
