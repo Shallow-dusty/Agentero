@@ -1,0 +1,11 @@
+== doubao-03-mouse-pick-then-enter.jsonl
+145106 beforeinput {'sinceCompEnd': 11548, 'target': 'div[ce]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+145109 input {'sinceCompEnd': 11551, 'target': 'div[ce]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+145126 beforeinput {'sinceCompEnd': 11568, 'target': 'div[ce]', 'inputType': 'insertFromComposition', 'data': '你号', 'isComposing': True}
+145148 input {'sinceCompEnd': 11590, 'target': 'div[ce]', 'inputType': 'insertFromComposition', 'data': '你号', 'isComposing': True}
+145167 compositionend {'sinceCompEnd': 11609, 'target': 'div[ce]', 'data': '你号', 'compDur': 4581}
+145341 keydown {'sinceCompEnd': 174, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+145343 beforeinput {'sinceCompEnd': 176, 'target': 'div[ce]', 'inputType': 'insertParagraph', 'data': None, 'isComposing': False}
+145344 input {'sinceCompEnd': 177, 'target': 'div[ce]', 'inputType': 'insertParagraph', 'data': None, 'isComposing': False}
+145387 keyup {'sinceCompEnd': 220, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+145465 outcome {'key': 'Enter', 'defaultPrevented': False, 'textBefore': '你号', 'textAfter': '你号\n\n', 'targetStillMounted': True, 'activeAfter': 'div[ce]'}

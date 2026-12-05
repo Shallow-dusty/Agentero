@@ -1,0 +1,4 @@
+== apple-pinyin-02-plain-enter-after-confirm.jsonl
+60993 keydown {'sinceCompEnd': 10390, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+61029 keyup {'sinceCompEnd': 10426, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+61150 outcome {'key': 'Enter', 'defaultPrevented': True, 'textBefore': 'nihao', 'textAfter': '', 'targetStillMounted': True, 'activeAfter': 'div[ce]'}

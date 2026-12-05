@@ -1,0 +1,95 @@
+{"type":"keyup","dtPrev":4990,"sinceCompEnd":5041,"target":"div[ce]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":323407}
+{"type":"keyup","dtPrev":5,"sinceCompEnd":5046,"target":"div[ce]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":323412}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5047,"target":"div[ce]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":323413}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5048,"target":"div[ce]","key":"Shift","code":"ShiftRight","keyCode":16,"isComposing":false,"repeat":false,"t":323414}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5046,"target":"div[ce]","key":"Alt","code":"AltLeft","keyCode":18,"isComposing":false,"repeat":false,"t":323412}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5048,"target":"div[ce]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":323414}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5047,"target":"div[ce]","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":false,"repeat":false,"t":323413}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5049,"target":"div[ce]","key":"Control","code":"ControlRight","keyCode":17,"isComposing":false,"repeat":false,"t":323415}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5049,"target":"div[ce]","key":"Meta","code":"MetaRight","keyCode":93,"isComposing":false,"repeat":false,"t":323415}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5050,"target":"div[ce]","key":"Alt","code":"AltRight","keyCode":18,"isComposing":false,"repeat":false,"t":323416}
+{"type":"keydown","dtPrev":1,"sinceCompEnd":5051,"target":"div[ce]","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":false,"repeat":false,"t":323417}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5051,"target":"div[ce]","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":false,"repeat":false,"t":323417}
+{"type":"keydown","dtPrev":1,"sinceCompEnd":5052,"target":"div[ce]","key":"a","code":"KeyA","keyCode":65,"isComposing":false,"repeat":false,"t":323418}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":5054,"target":"div[ce]","key":"a","code":"KeyA","keyCode":65,"isComposing":false,"repeat":false,"t":323420}
+{"type":"keyup","dtPrev":194,"sinceCompEnd":5248,"target":"div[ce]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":323614}
+{"type":"keyup","dtPrev":5,"sinceCompEnd":5253,"target":"div[ce]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":323619}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":5255,"target":"div[ce]","key":"Alt","code":"AltLeft","keyCode":18,"isComposing":false,"repeat":false,"t":323621}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5256,"target":"div[ce]","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":false,"repeat":false,"t":323622}
+{"type":"keyup","dtPrev":6,"sinceCompEnd":5262,"target":"div[ce]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":323628}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5263,"target":"div[ce]","key":"Shift","code":"ShiftRight","keyCode":16,"isComposing":false,"repeat":false,"t":323629}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":5265,"target":"div[ce]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":323631}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5267,"target":"div[ce]","key":"Meta","code":"MetaRight","keyCode":93,"isComposing":false,"repeat":false,"t":323633}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5267,"target":"div[ce]","key":"Alt","code":"AltRight","keyCode":18,"isComposing":false,"repeat":false,"t":323633}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5266,"target":"div[ce]","key":"Control","code":"ControlRight","keyCode":17,"isComposing":false,"repeat":false,"t":323632}
+{"type":"keydown","dtPrev":2,"sinceCompEnd":5269,"target":"div[ce]","key":"Delete","code":"Delete","keyCode":46,"isComposing":false,"repeat":false,"t":323635}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":5270,"target":"div[ce]","inputType":"deleteContentBackward","data":null,"isComposing":false,"t":323636}
+{"type":"input","dtPrev":1,"sinceCompEnd":5271,"target":"div[ce]","inputType":"deleteContentBackward","data":null,"isComposing":false,"t":323637}
+{"type":"keyup","dtPrev":10,"sinceCompEnd":5281,"target":"div[ce]","key":"Delete","code":"Delete","keyCode":46,"isComposing":false,"repeat":false,"t":323647}
+{"type":"keyup","dtPrev":246,"sinceCompEnd":5527,"target":"div[ce]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":323893}
+{"type":"keyup","dtPrev":4,"sinceCompEnd":5531,"target":"div[ce]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":323897}
+{"type":"mousedown","target":"span","t":323899}
+{"type":"keyup","dtPrev":15,"sinceCompEnd":5546,"target":"div","key":"Alt","code":"AltLeft","keyCode":18,"isComposing":false,"repeat":false,"t":323912}
+{"type":"keyup","dtPrev":4,"sinceCompEnd":5550,"target":"div","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":false,"repeat":false,"t":323916}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5552,"target":"div","key":"Shift","code":"ShiftRight","keyCode":16,"isComposing":false,"repeat":false,"t":323918}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5553,"target":"div","key":"Meta","code":"MetaRight","keyCode":93,"isComposing":false,"repeat":false,"t":323919}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5552,"target":"div","key":"Control","code":"ControlRight","keyCode":17,"isComposing":false,"repeat":false,"t":323918}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":5552,"target":"div","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":323918}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":5551,"target":"div","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":323917}
+{"type":"keyup","dtPrev":3,"sinceCompEnd":5556,"target":"div","key":"Alt","code":"AltRight","keyCode":18,"isComposing":false,"repeat":false,"t":323922}
+{"type":"mousedown","target":"button","t":328985}
+{"type":"compositionstart","dtPrev":7511,"sinceCompEnd":13067,"target":"input[Rename…]","data":"03 Markdown and Wikilinks.md","t":331433}
+{"type":"compositionupdate","dtPrev":2,"sinceCompEnd":13069,"target":"input[Rename…]","data":"n","t":331435}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":13070,"target":"input[Rename…]","inputType":"insertCompositionText","data":"n","isComposing":true,"t":331436}
+{"type":"input","dtPrev":3,"sinceCompEnd":13073,"target":"input[Rename…]","inputType":"insertCompositionText","data":"n","isComposing":true,"t":331439}
+{"type":"keydown","dtPrev":13,"sinceCompEnd":13086,"target":"input[Rename…]","key":"n","code":"KeyN","keyCode":229,"isComposing":true,"repeat":false,"t":331452}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":13087,"target":"input[Rename…]","key":"n","code":"KeyN","keyCode":78,"isComposing":true,"repeat":false,"t":331453}
+{"type":"compositionupdate","dtPrev":4,"sinceCompEnd":13091,"target":"input[Rename…]","data":"ni","t":331457}
+{"type":"input","dtPrev":1,"sinceCompEnd":13093,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni","isComposing":true,"t":331459}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":13092,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni","isComposing":true,"t":331458}
+{"type":"compositionupdate","dtPrev":7,"sinceCompEnd":13100,"target":"input[Rename…]","data":"ni h","t":331466}
+{"type":"input","dtPrev":1,"sinceCompEnd":13101,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni h","isComposing":true,"t":331467}
+{"type":"beforeinput","dtPrev":0,"sinceCompEnd":13100,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni h","isComposing":true,"t":331466}
+{"type":"keydown","dtPrev":2,"sinceCompEnd":13103,"target":"input[Rename…]","key":"i","code":"KeyI","keyCode":229,"isComposing":true,"repeat":false,"t":331469}
+{"type":"keyup","dtPrev":3,"sinceCompEnd":13106,"target":"input[Rename…]","key":"i","code":"KeyI","keyCode":73,"isComposing":true,"repeat":false,"t":331472}
+{"type":"keydown","dtPrev":3,"sinceCompEnd":13109,"target":"input[Rename…]","key":"h","code":"KeyH","keyCode":229,"isComposing":true,"repeat":false,"t":331475}
+{"type":"keyup","dtPrev":4,"sinceCompEnd":13113,"target":"input[Rename…]","key":"h","code":"KeyH","keyCode":72,"isComposing":true,"repeat":false,"t":331479}
+{"type":"compositionupdate","dtPrev":0,"sinceCompEnd":13113,"target":"input[Rename…]","data":"ni ha","t":331479}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":13114,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni ha","isComposing":true,"t":331480}
+{"type":"input","dtPrev":1,"sinceCompEnd":13115,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni ha","isComposing":true,"t":331481}
+{"type":"keydown","dtPrev":6,"sinceCompEnd":13121,"target":"input[Rename…]","key":"a","code":"KeyA","keyCode":229,"isComposing":true,"repeat":false,"t":331487}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":13122,"target":"input[Rename…]","key":"a","code":"KeyA","keyCode":65,"isComposing":true,"repeat":false,"t":331488}
+{"type":"compositionupdate","dtPrev":1,"sinceCompEnd":13123,"target":"input[Rename…]","data":"ni hao","t":331489}
+{"type":"beforeinput","dtPrev":0,"sinceCompEnd":13123,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni hao","isComposing":true,"t":331489}
+{"type":"input","dtPrev":1,"sinceCompEnd":13124,"target":"input[Rename…]","inputType":"insertCompositionText","data":"ni hao","isComposing":true,"t":331490}
+{"type":"keydown","dtPrev":3,"sinceCompEnd":13127,"target":"input[Rename…]","key":"o","code":"KeyO","keyCode":229,"isComposing":true,"repeat":false,"t":331493}
+{"type":"keyup","dtPrev":3,"sinceCompEnd":13130,"target":"input[Rename…]","key":"o","code":"KeyO","keyCode":79,"isComposing":true,"repeat":false,"t":331496}
+{"type":"keyup","dtPrev":1371,"sinceCompEnd":14501,"target":"input[Rename…]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":true,"repeat":false,"t":332867}
+{"type":"keyup","dtPrev":3,"sinceCompEnd":14504,"target":"input[Rename…]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":true,"repeat":false,"t":332870}
+{"type":"keyup","dtPrev":17,"sinceCompEnd":14521,"target":"input[Rename…]","key":"Alt","code":"AltLeft","keyCode":18,"isComposing":true,"repeat":false,"t":332888}
+{"type":"input","dtPrev":1,"sinceCompEnd":14525,"target":"input[Rename…]","inputType":"deleteCompositionText","data":null,"isComposing":true,"t":332891}
+{"type":"beforeinput","dtPrev":2,"sinceCompEnd":14527,"target":"input[Rename…]","inputType":"insertFromComposition","data":"你好","isComposing":true,"t":332893}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":14523,"target":"input[Rename…]","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":true,"repeat":false,"t":332889}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":14524,"target":"input[Rename…]","inputType":"deleteCompositionText","data":null,"isComposing":true,"t":332890}
+{"type":"input","dtPrev":2,"sinceCompEnd":14529,"target":"input[Rename…]","inputType":"insertFromComposition","data":"你好","isComposing":true,"t":332895}
+{"type":"compositionend","dtPrev":2,"sinceCompEnd":14531,"target":"input[Rename…]","data":"你好","compDur":1464,"t":332897}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":1,"target":"input[Rename…]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":332898}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":3,"target":"input[Rename…]","key":"Shift","code":"ShiftRight","keyCode":16,"isComposing":false,"repeat":false,"t":332900}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":5,"target":"input[Rename…]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":332902}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":7,"target":"input[Rename…]","key":"Control","code":"ControlRight","keyCode":17,"isComposing":false,"repeat":false,"t":332904}
+{"type":"keyup","dtPrev":5,"sinceCompEnd":12,"target":"input[Rename…]","key":"Meta","code":"MetaRight","keyCode":93,"isComposing":false,"repeat":false,"t":332909}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":14,"target":"input[Rename…]","key":"Alt","code":"AltRight","keyCode":18,"isComposing":false,"repeat":false,"t":332911}
+{"type":"keydown","dtPrev":2,"sinceCompEnd":16,"target":"input[Rename…]","key":"1","code":"Digit1","keyCode":229,"isComposing":false,"repeat":false,"t":332913}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":17,"target":"input[Rename…]","key":"1","code":"Digit1","keyCode":49,"isComposing":false,"repeat":false,"t":332914}
+{"type":"keyup","dtPrev":162,"sinceCompEnd":179,"target":"input[Rename…]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":333076}
+{"type":"keyup","dtPrev":15,"sinceCompEnd":194,"target":"input[Rename…]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":333091}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":196,"target":"input[Rename…]","key":"Alt","code":"AltLeft","keyCode":18,"isComposing":false,"repeat":false,"t":333093}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":198,"target":"input[Rename…]","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":false,"repeat":false,"t":333095}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":199,"target":"input[Rename…]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":false,"repeat":false,"t":333096}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":200,"target":"input[Rename…]","key":"Shift","code":"ShiftRight","keyCode":16,"isComposing":false,"repeat":false,"t":333097}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":201,"target":"input[Rename…]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":333098}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":202,"target":"input[Rename…]","key":"Control","code":"ControlRight","keyCode":17,"isComposing":false,"repeat":false,"t":333099}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":203,"target":"input[Rename…]","key":"Meta","code":"MetaRight","keyCode":93,"isComposing":false,"repeat":false,"t":333100}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":205,"target":"input[Rename…]","key":"Alt","code":"AltRight","keyCode":18,"isComposing":false,"repeat":false,"t":333102}
+{"type":"keydown","dtPrev":2,"sinceCompEnd":207,"target":"input[Rename…]","key":"Escape","code":"Escape","keyCode":27,"isComposing":false,"repeat":false,"t":333104}
+{"type":"keyup","dtPrev":6,"sinceCompEnd":213,"target":"body","key":"Escape","code":"Escape","keyCode":27,"isComposing":false,"repeat":false,"t":333110}

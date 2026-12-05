@@ -1,0 +1,30 @@
+== apple-pinyin-06-message-edit-numkey-pick-then-enter-resend.jsonl
+344959 mousedown {'target': 'button'}
+348408 keydown {'sinceCompEnd': 15511, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': False, 'repeat': False}
+348411 keyup {'sinceCompEnd': 15514, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': False, 'repeat': False}
+348570 compositionstart {'sinceCompEnd': 15673, 'target': 'textarea', 'data': '你号'}
+348573 compositionupdate {'sinceCompEnd': 15676, 'target': 'textarea', 'data': 'n'}
+348590 keydown {'sinceCompEnd': 15693, 'target': 'textarea', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+348592 keyup {'sinceCompEnd': 15695, 'target': 'textarea', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': True, 'repeat': False}
+348592 compositionupdate {'sinceCompEnd': 15695, 'target': 'textarea', 'data': 'ni'}
+348606 keydown {'sinceCompEnd': 15709, 'target': 'textarea', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+348607 keyup {'sinceCompEnd': 15710, 'target': 'textarea', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': True, 'repeat': False}
+348609 compositionupdate {'sinceCompEnd': 15712, 'target': 'textarea', 'data': 'ni h'}
+348622 keydown {'sinceCompEnd': 15725, 'target': 'textarea', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+348624 keyup {'sinceCompEnd': 15727, 'target': 'textarea', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': True, 'repeat': False}
+348625 compositionupdate {'sinceCompEnd': 15728, 'target': 'textarea', 'data': 'ni ha'}
+348635 keydown {'sinceCompEnd': 15738, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+348639 keyup {'sinceCompEnd': 15742, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+348641 compositionupdate {'sinceCompEnd': 15744, 'target': 'textarea', 'data': 'ni hao'}
+348654 keydown {'sinceCompEnd': 15757, 'target': 'textarea', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+348655 keyup {'sinceCompEnd': 15758, 'target': 'textarea', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+350026 beforeinput {'sinceCompEnd': 17129, 'target': 'textarea', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+350027 input {'sinceCompEnd': 17130, 'target': 'textarea', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+350034 beforeinput {'sinceCompEnd': 17137, 'target': 'textarea', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+350035 input {'sinceCompEnd': 17138, 'target': 'textarea', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+350043 compositionend {'sinceCompEnd': 17146, 'target': 'textarea', 'data': '你好', 'compDur': 1473}
+350058 keydown {'sinceCompEnd': 15, 'target': 'textarea', 'key': '1', 'code': 'Digit1', 'keyCode': 229, 'isComposing': False, 'repeat': False}
+350059 keyup {'sinceCompEnd': 16, 'target': 'textarea', 'key': '1', 'code': 'Digit1', 'keyCode': 49, 'isComposing': False, 'repeat': False}
+350233 keydown {'sinceCompEnd': 190, 'target': 'textarea', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+350258 keyup {'sinceCompEnd': 215, 'target': 'body', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+350378 outcome {'key': 'Enter', 'defaultPrevented': True, 'textBefore': '你好', 'textAfter': '你好', 'targetStillMounted': False, 'activeAfter': 'body'}

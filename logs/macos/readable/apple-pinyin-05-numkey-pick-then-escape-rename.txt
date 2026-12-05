@@ -1,0 +1,34 @@
+== apple-pinyin-05-numkey-pick-then-escape-rename.jsonl
+323418 keydown {'sinceCompEnd': 5052, 'target': 'div[ce]', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': False, 'repeat': False}
+323420 keyup {'sinceCompEnd': 5054, 'target': 'div[ce]', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': False, 'repeat': False}
+323635 keydown {'sinceCompEnd': 5269, 'target': 'div[ce]', 'key': 'Delete', 'code': 'Delete', 'keyCode': 46, 'isComposing': False, 'repeat': False}
+323636 beforeinput {'sinceCompEnd': 5270, 'target': 'div[ce]', 'inputType': 'deleteContentBackward', 'data': None, 'isComposing': False}
+323637 input {'sinceCompEnd': 5271, 'target': 'div[ce]', 'inputType': 'deleteContentBackward', 'data': None, 'isComposing': False}
+323647 keyup {'sinceCompEnd': 5281, 'target': 'div[ce]', 'key': 'Delete', 'code': 'Delete', 'keyCode': 46, 'isComposing': False, 'repeat': False}
+323899 mousedown {'target': 'span'}
+328985 mousedown {'target': 'button'}
+331433 compositionstart {'sinceCompEnd': 13067, 'target': 'input[Rename…]', 'data': '03 Markdown and Wikilinks.md'}
+331435 compositionupdate {'sinceCompEnd': 13069, 'target': 'input[Rename…]', 'data': 'n'}
+331452 keydown {'sinceCompEnd': 13086, 'target': 'input[Rename…]', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+331453 keyup {'sinceCompEnd': 13087, 'target': 'input[Rename…]', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': True, 'repeat': False}
+331457 compositionupdate {'sinceCompEnd': 13091, 'target': 'input[Rename…]', 'data': 'ni'}
+331466 compositionupdate {'sinceCompEnd': 13100, 'target': 'input[Rename…]', 'data': 'ni h'}
+331469 keydown {'sinceCompEnd': 13103, 'target': 'input[Rename…]', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+331472 keyup {'sinceCompEnd': 13106, 'target': 'input[Rename…]', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': True, 'repeat': False}
+331475 keydown {'sinceCompEnd': 13109, 'target': 'input[Rename…]', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+331479 keyup {'sinceCompEnd': 13113, 'target': 'input[Rename…]', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': True, 'repeat': False}
+331479 compositionupdate {'sinceCompEnd': 13113, 'target': 'input[Rename…]', 'data': 'ni ha'}
+331487 keydown {'sinceCompEnd': 13121, 'target': 'input[Rename…]', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+331488 keyup {'sinceCompEnd': 13122, 'target': 'input[Rename…]', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+331489 compositionupdate {'sinceCompEnd': 13123, 'target': 'input[Rename…]', 'data': 'ni hao'}
+331493 keydown {'sinceCompEnd': 13127, 'target': 'input[Rename…]', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+331496 keyup {'sinceCompEnd': 13130, 'target': 'input[Rename…]', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+332891 input {'sinceCompEnd': 14525, 'target': 'input[Rename…]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+332893 beforeinput {'sinceCompEnd': 14527, 'target': 'input[Rename…]', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+332890 beforeinput {'sinceCompEnd': 14524, 'target': 'input[Rename…]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+332895 input {'sinceCompEnd': 14529, 'target': 'input[Rename…]', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+332897 compositionend {'sinceCompEnd': 14531, 'target': 'input[Rename…]', 'data': '你好', 'compDur': 1464}
+332913 keydown {'sinceCompEnd': 16, 'target': 'input[Rename…]', 'key': '1', 'code': 'Digit1', 'keyCode': 229, 'isComposing': False, 'repeat': False}
+332914 keyup {'sinceCompEnd': 17, 'target': 'input[Rename…]', 'key': '1', 'code': 'Digit1', 'keyCode': 49, 'isComposing': False, 'repeat': False}
+333104 keydown {'sinceCompEnd': 207, 'target': 'input[Rename…]', 'key': 'Escape', 'code': 'Escape', 'keyCode': 27, 'isComposing': False, 'repeat': False}
+333110 keyup {'sinceCompEnd': 213, 'target': 'body', 'key': 'Escape', 'code': 'Escape', 'keyCode': 27, 'isComposing': False, 'repeat': False}

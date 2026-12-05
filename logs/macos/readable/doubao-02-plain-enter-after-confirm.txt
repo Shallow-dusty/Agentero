@@ -1,0 +1,4 @@
+== doubao-02-plain-enter-after-confirm.jsonl
+169988 keyup {'sinceCompEnd': 7616, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+170024 keydown {'sinceCompEnd': 7652, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+170166 outcome {'key': 'Enter', 'defaultPrevented': True, 'textBefore': 'nihao', 'textAfter': '', 'targetStillMounted': True, 'activeAfter': 'div[ce]'}

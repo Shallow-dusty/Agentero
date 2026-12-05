@@ -1,0 +1,33 @@
+== doubao-05-message-edit-mouse-pick-then-enter-then-resend.jsonl
+276841 mousedown {'target': 'button'}
+280231 keyup {'sinceCompEnd': 14781, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': False, 'repeat': False}
+280232 keydown {'sinceCompEnd': 14782, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': False, 'repeat': False}
+280399 keyup {'sinceCompEnd': 14948, 'target': 'textarea', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': False, 'repeat': False}
+280415 compositionstart {'sinceCompEnd': 14965, 'target': 'textarea', 'data': 'nihao'}
+280421 compositionupdate {'sinceCompEnd': 14971, 'target': 'textarea', 'data': 'n'}
+280432 keydown {'sinceCompEnd': 14982, 'target': 'textarea', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+280436 keyup {'sinceCompEnd': 14986, 'target': 'textarea', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': True, 'repeat': False}
+280438 compositionupdate {'sinceCompEnd': 14988, 'target': 'textarea', 'data': 'ni'}
+280458 keydown {'sinceCompEnd': 15008, 'target': 'textarea', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+280459 keyup {'sinceCompEnd': 15009, 'target': 'textarea', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': True, 'repeat': False}
+280461 keyup {'sinceCompEnd': 15011, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+280462 compositionupdate {'sinceCompEnd': 15012, 'target': 'textarea', 'data': "ni'h"}
+280467 keyup {'sinceCompEnd': 15017, 'target': 'textarea', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+280468 keydown {'sinceCompEnd': 15018, 'target': 'textarea', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+280471 compositionupdate {'sinceCompEnd': 15021, 'target': 'textarea', 'data': "ni'ha"}
+280481 keydown {'sinceCompEnd': 15031, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+280482 compositionupdate {'sinceCompEnd': 15032, 'target': 'textarea', 'data': "ni'hao"}
+280489 keydown {'sinceCompEnd': 15039, 'target': 'textarea', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+284865 beforeinput {'sinceCompEnd': 19415, 'target': 'textarea', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+284868 input {'sinceCompEnd': 19418, 'target': 'textarea', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+284882 beforeinput {'sinceCompEnd': 19432, 'target': 'textarea', 'inputType': 'insertFromComposition', 'data': '你号', 'isComposing': True}
+284883 input {'sinceCompEnd': 19433, 'target': 'textarea', 'inputType': 'insertFromComposition', 'data': '你号', 'isComposing': True}
+284890 compositionend {'sinceCompEnd': 19440, 'target': 'textarea', 'data': '你号', 'compDur': 4475}
+285120 keydown {'sinceCompEnd': 230, 'target': 'textarea', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+285121 beforeinput {'sinceCompEnd': 231, 'target': 'textarea', 'inputType': 'insertLineBreak', 'data': None, 'isComposing': False}
+285123 input {'sinceCompEnd': 233, 'target': 'textarea', 'inputType': 'insertLineBreak', 'data': None, 'isComposing': False}
+285168 keyup {'sinceCompEnd': 278, 'target': 'textarea', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+285245 outcome {'key': 'Enter', 'defaultPrevented': False, 'textBefore': '你号', 'textAfter': '你号\n', 'targetStillMounted': True, 'activeAfter': 'textarea'}
+289335 keyup {'sinceCompEnd': 4445, 'target': 'textarea', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+289363 keydown {'sinceCompEnd': 4473, 'target': 'textarea', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+289503 outcome {'key': 'Enter', 'defaultPrevented': True, 'textBefore': '你号\n', 'textAfter': '你号\n', 'targetStillMounted': False, 'activeAfter': 'body'}

@@ -1,0 +1,44 @@
+{"type":"compositionstart","dtPrev":6749,"sinceCompEnd":null,"target":"div[ce]","data":"","t":48866}
+{"type":"compositionupdate","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","data":"n","t":48867}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"n","isComposing":true,"t":48868}
+{"type":"input","dtPrev":2,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"n","isComposing":true,"t":48870}
+{"type":"keydown","dtPrev":48,"sinceCompEnd":null,"target":"div[ce]","key":"n","code":"KeyN","keyCode":229,"isComposing":true,"repeat":false,"t":48918}
+{"type":"keyup","dtPrev":98,"sinceCompEnd":null,"target":"div[ce]","key":"n","code":"KeyN","keyCode":78,"isComposing":true,"repeat":false,"t":49016}
+{"type":"compositionupdate","dtPrev":3,"sinceCompEnd":null,"target":"div[ce]","data":"ni","t":49019}
+{"type":"beforeinput","dtPrev":0,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni","isComposing":true,"t":49019}
+{"type":"input","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni","isComposing":true,"t":49020}
+{"type":"keydown","dtPrev":12,"sinceCompEnd":null,"target":"div[ce]","key":"i","code":"KeyI","keyCode":229,"isComposing":true,"repeat":false,"t":49032}
+{"type":"keyup","dtPrev":3,"sinceCompEnd":null,"target":"div[ce]","key":"i","code":"KeyI","keyCode":73,"isComposing":true,"repeat":false,"t":49035}
+{"type":"compositionupdate","dtPrev":12,"sinceCompEnd":null,"target":"div[ce]","data":"ni h","t":49047}
+{"type":"input","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni h","isComposing":true,"t":49048}
+{"type":"beforeinput","dtPrev":0,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni h","isComposing":true,"t":49047}
+{"type":"keydown","dtPrev":13,"sinceCompEnd":null,"target":"div[ce]","key":"h","code":"KeyH","keyCode":229,"isComposing":true,"repeat":false,"t":49061}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","key":"h","code":"KeyH","keyCode":72,"isComposing":true,"repeat":false,"t":49062}
+{"type":"compositionupdate","dtPrev":6,"sinceCompEnd":null,"target":"div[ce]","data":"ni ha","t":49068}
+{"type":"beforeinput","dtPrev":0,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni ha","isComposing":true,"t":49068}
+{"type":"input","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni ha","isComposing":true,"t":49069}
+{"type":"keydown","dtPrev":13,"sinceCompEnd":null,"target":"div[ce]","key":"a","code":"KeyA","keyCode":229,"isComposing":true,"repeat":false,"t":49082}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","key":"a","code":"KeyA","keyCode":65,"isComposing":true,"repeat":false,"t":49083}
+{"type":"compositionupdate","dtPrev":4,"sinceCompEnd":null,"target":"div[ce]","data":"ni hao","t":49087}
+{"type":"input","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni hao","isComposing":true,"t":49089}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertCompositionText","data":"ni hao","isComposing":true,"t":49088}
+{"type":"keydown","dtPrev":14,"sinceCompEnd":null,"target":"div[ce]","key":"o","code":"KeyO","keyCode":229,"isComposing":true,"repeat":false,"t":49103}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","key":"o","code":"KeyO","keyCode":79,"isComposing":true,"repeat":false,"t":49104}
+{"type":"keyup","dtPrev":1445,"sinceCompEnd":null,"target":"div[ce]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":true,"repeat":false,"t":50549}
+{"type":"keyup","dtPrev":3,"sinceCompEnd":null,"target":"div[ce]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":true,"repeat":false,"t":50552}
+{"type":"keyup","dtPrev":13,"sinceCompEnd":null,"target":"div[ce]","key":"Alt","code":"AltLeft","keyCode":18,"isComposing":true,"repeat":false,"t":50565}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","key":"Shift","code":"ShiftRight","keyCode":16,"isComposing":true,"repeat":false,"t":50568}
+{"type":"beforeinput","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"deleteCompositionText","data":null,"isComposing":true,"t":50569}
+{"type":"input","dtPrev":2,"sinceCompEnd":null,"target":"div[ce]","inputType":"deleteCompositionText","data":null,"isComposing":true,"t":50571}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","key":"Meta","code":"MetaLeft","keyCode":91,"isComposing":true,"repeat":false,"t":50566}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","key":"Shift","code":"ShiftLeft","keyCode":16,"isComposing":true,"repeat":false,"t":50567}
+{"type":"beforeinput","dtPrev":18,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertFromComposition","data":"nihao","isComposing":true,"t":50589}
+{"type":"input","dtPrev":1,"sinceCompEnd":null,"target":"div[ce]","inputType":"insertFromComposition","data":"nihao","isComposing":true,"t":50590}
+{"type":"compositionend","dtPrev":13,"sinceCompEnd":null,"target":"div[ce]","data":"nihao","compDur":1737,"t":50603}
+{"type":"keyup","dtPrev":10,"sinceCompEnd":10,"target":"div[ce]","key":"Control","code":"ControlLeft","keyCode":17,"isComposing":false,"repeat":false,"t":50613}
+{"type":"keyup","dtPrev":3,"sinceCompEnd":13,"target":"div[ce]","key":"Control","code":"ControlRight","keyCode":17,"isComposing":false,"repeat":false,"t":50616}
+{"type":"keydown","dtPrev":1,"sinceCompEnd":15,"target":"div[ce]","key":"Enter","code":"Enter","keyCode":229,"isComposing":false,"repeat":false,"t":50618}
+{"type":"keyup","dtPrev":1,"sinceCompEnd":14,"target":"div[ce]","key":"Meta","code":"MetaRight","keyCode":93,"isComposing":false,"repeat":false,"t":50617}
+{"type":"keyup","dtPrev":0,"sinceCompEnd":14,"target":"div[ce]","key":"Alt","code":"AltRight","keyCode":18,"isComposing":false,"repeat":false,"t":50617}
+{"type":"keyup","dtPrev":2,"sinceCompEnd":17,"target":"div[ce]","key":"Enter","code":"Enter","keyCode":13,"isComposing":false,"repeat":false,"t":50620}
+{"type":"outcome","key":"Enter","defaultPrevented":false,"textBefore":"nihao","textAfter":"nihao","targetStillMounted":true,"activeAfter":"div[ce]","t":50742}

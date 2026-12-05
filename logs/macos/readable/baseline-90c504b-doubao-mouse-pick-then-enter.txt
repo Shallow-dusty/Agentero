@@ -1,0 +1,29 @@
+== baseline-90c504b-doubao-mouse-pick-then-enter.jsonl
+368540 keydown {'sinceCompEnd': 18497, 'target': 'body', 'key': 'r', 'code': 'KeyR', 'keyCode': 82, 'isComposing': False, 'repeat': False}
+368541 keyup {'sinceCompEnd': 18498, 'target': 'body', 'key': 'r', 'code': 'KeyR', 'keyCode': 82, 'isComposing': False, 'repeat': False}
+377095 mousedown {'target': 'button'}
+62098 mousedown {'target': 'div[ce]'}
+63013 keyup {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': False, 'repeat': False}
+63015 keyup {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': False, 'repeat': False}
+63016 keyup {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': False, 'repeat': False}
+63038 compositionstart {'sinceCompEnd': None, 'target': 'div[ce]', 'data': ''}
+63040 compositionupdate {'sinceCompEnd': None, 'target': 'div[ce]', 'data': 'n'}
+63052 keydown {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+63057 compositionupdate {'sinceCompEnd': None, 'target': 'div[ce]', 'data': 'ni'}
+63077 keydown {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+63079 compositionupdate {'sinceCompEnd': None, 'target': 'div[ce]', 'data': "ni'h"}
+63090 keydown {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+63097 keyup {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+63099 compositionupdate {'sinceCompEnd': None, 'target': 'div[ce]', 'data': "ni'ha"}
+63110 keyup {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+63113 keydown {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+63114 compositionupdate {'sinceCompEnd': None, 'target': 'div[ce]', 'data': "ni'hao"}
+63126 keydown {'sinceCompEnd': None, 'target': 'div[ce]', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+67832 beforeinput {'sinceCompEnd': None, 'target': 'div[ce]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+67833 input {'sinceCompEnd': None, 'target': 'div[ce]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+67842 beforeinput {'sinceCompEnd': None, 'target': 'div[ce]', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+67854 input {'sinceCompEnd': None, 'target': 'div[ce]', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+67865 compositionend {'sinceCompEnd': None, 'target': 'div[ce]', 'data': '你好', 'compDur': 4827}
+68080 keydown {'sinceCompEnd': 215, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+68133 keyup {'sinceCompEnd': 268, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+68229 outcome {'key': 'Enter', 'defaultPrevented': True, 'textBefore': '你好', 'textAfter': '', 'targetStillMounted': True, 'activeAfter': 'div[ce]'}

@@ -1,0 +1,4 @@
+== doubao-03b-second-enter-after-keyup.jsonl
+154157 keyup {'sinceCompEnd': 8990, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+154186 keydown {'sinceCompEnd': 9019, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+154320 outcome {'key': 'Enter', 'defaultPrevented': True, 'textBefore': '你号\n\n', 'textAfter': '', 'targetStillMounted': True, 'activeAfter': 'div[ce]'}

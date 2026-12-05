@@ -1,0 +1,26 @@
+== doubao-04c-mouse-pick-then-escape-message-edit.jsonl
+257581 mousedown {'target': 'button'}
+260982 keyup {'sinceCompEnd': 16978, 'target': 'textarea', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': False, 'repeat': False}
+260999 compositionstart {'sinceCompEnd': 16995, 'target': 'textarea', 'data': ''}
+261004 compositionupdate {'sinceCompEnd': 17000, 'target': 'textarea', 'data': 'n'}
+261012 keydown {'sinceCompEnd': 17008, 'target': 'textarea', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+261016 keyup {'sinceCompEnd': 17012, 'target': 'textarea', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': True, 'repeat': False}
+261017 compositionupdate {'sinceCompEnd': 17013, 'target': 'textarea', 'data': 'ni'}
+261024 keyup {'sinceCompEnd': 17020, 'target': 'textarea', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': True, 'repeat': False}
+261027 keyup {'sinceCompEnd': 17023, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+261029 keyup {'sinceCompEnd': 17025, 'target': 'textarea', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+261041 keydown {'sinceCompEnd': 17037, 'target': 'textarea', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+261043 compositionupdate {'sinceCompEnd': 17039, 'target': 'textarea', 'data': "ni'h"}
+261054 keydown {'sinceCompEnd': 17050, 'target': 'textarea', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+261055 compositionupdate {'sinceCompEnd': 17051, 'target': 'textarea', 'data': "ni'ha"}
+261062 keydown {'sinceCompEnd': 17058, 'target': 'textarea', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+261064 compositionupdate {'sinceCompEnd': 17060, 'target': 'textarea', 'data': "ni'hao"}
+261073 keydown {'sinceCompEnd': 17069, 'target': 'textarea', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+265438 beforeinput {'sinceCompEnd': 21434, 'target': 'textarea', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+265438 input {'sinceCompEnd': 21434, 'target': 'textarea', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+265443 beforeinput {'sinceCompEnd': 21439, 'target': 'textarea', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+265444 input {'sinceCompEnd': 21440, 'target': 'textarea', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+265450 compositionend {'sinceCompEnd': 21446, 'target': 'textarea', 'data': '你好', 'compDur': 4451}
+265670 keydown {'sinceCompEnd': 220, 'target': 'textarea', 'key': 'Escape', 'code': 'Escape', 'keyCode': 27, 'isComposing': False, 'repeat': False}
+265743 keyup {'sinceCompEnd': 293, 'target': 'body', 'key': 'Escape', 'code': 'Escape', 'keyCode': 27, 'isComposing': False, 'repeat': False}
+265805 outcome {'key': 'Escape', 'defaultPrevented': True, 'textBefore': 'nihao你好', 'textAfter': 'nihao你好', 'targetStillMounted': False, 'activeAfter': 'body'}

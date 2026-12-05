@@ -1,0 +1,26 @@
+== apple-pinyin-04-synthetic-click-not-accepted-enter-commits-latin.jsonl
+312729 mousedown {'target': 'div[ce]'}
+313657 compositionstart {'sinceCompEnd': 28767, 'target': 'div[ce]', 'data': ''}
+313658 compositionupdate {'sinceCompEnd': 28768, 'target': 'div[ce]', 'data': 'n'}
+313687 keydown {'sinceCompEnd': 28797, 'target': 'div[ce]', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+313688 keyup {'sinceCompEnd': 28798, 'target': 'div[ce]', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': True, 'repeat': False}
+313688 compositionupdate {'sinceCompEnd': 28798, 'target': 'div[ce]', 'data': 'ni'}
+313705 keydown {'sinceCompEnd': 28815, 'target': 'div[ce]', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+313706 keyup {'sinceCompEnd': 28816, 'target': 'div[ce]', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': True, 'repeat': False}
+313707 compositionupdate {'sinceCompEnd': 28817, 'target': 'div[ce]', 'data': 'ni h'}
+313718 keydown {'sinceCompEnd': 28828, 'target': 'div[ce]', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+313722 keyup {'sinceCompEnd': 28832, 'target': 'div[ce]', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': True, 'repeat': False}
+313723 compositionupdate {'sinceCompEnd': 28833, 'target': 'div[ce]', 'data': 'ni ha'}
+313737 keydown {'sinceCompEnd': 28847, 'target': 'div[ce]', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+313738 keyup {'sinceCompEnd': 28848, 'target': 'div[ce]', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+313741 compositionupdate {'sinceCompEnd': 28851, 'target': 'div[ce]', 'data': 'ni hao'}
+313758 keydown {'sinceCompEnd': 28868, 'target': 'div[ce]', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+313759 keyup {'sinceCompEnd': 28869, 'target': 'div[ce]', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+318341 beforeinput {'sinceCompEnd': 33451, 'target': 'div[ce]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+318343 input {'sinceCompEnd': 33453, 'target': 'div[ce]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+318355 beforeinput {'sinceCompEnd': 33465, 'target': 'div[ce]', 'inputType': 'insertFromComposition', 'data': 'nihao', 'isComposing': True}
+318355 input {'sinceCompEnd': 33465, 'target': 'div[ce]', 'inputType': 'insertFromComposition', 'data': 'nihao', 'isComposing': True}
+318366 compositionend {'sinceCompEnd': 33476, 'target': 'div[ce]', 'data': 'nihao', 'compDur': 4709}
+318374 keydown {'sinceCompEnd': 8, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 229, 'isComposing': False, 'repeat': False}
+318417 keyup {'sinceCompEnd': 51, 'target': 'div[ce]', 'key': 'Enter', 'code': 'Enter', 'keyCode': 13, 'isComposing': False, 'repeat': False}
+318498 outcome {'key': 'Enter', 'defaultPrevented': False, 'textBefore': 'nihao', 'textAfter': 'nihao', 'targetStillMounted': True, 'activeAfter': 'div[ce]'}

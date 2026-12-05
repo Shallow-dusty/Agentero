@@ -1,0 +1,26 @@
+== doubao-04a-mouse-pick-then-escape-rename.jsonl
+207982 keyup {'sinceCompEnd': 19830, 'target': 'input[Rename…]', 'key': 'End', 'code': 'End', 'keyCode': 35, 'isComposing': False, 'repeat': False}
+207988 keydown {'sinceCompEnd': 19836, 'target': 'input[Rename…]', 'key': 'End', 'code': 'End', 'keyCode': 35, 'isComposing': False, 'repeat': False}
+208174 keyup {'sinceCompEnd': 20022, 'target': 'input[Rename…]', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': False, 'repeat': False}
+208201 compositionstart {'sinceCompEnd': 20049, 'target': 'input[Rename…]', 'data': '02 Agent and Skills.md'}
+208203 compositionupdate {'sinceCompEnd': 20051, 'target': 'input[Rename…]', 'data': 'n'}
+208207 keydown {'sinceCompEnd': 20055, 'target': 'input[Rename…]', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+208210 keyup {'sinceCompEnd': 20058, 'target': 'input[Rename…]', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': True, 'repeat': False}
+208211 compositionupdate {'sinceCompEnd': 20059, 'target': 'input[Rename…]', 'data': 'ni'}
+208215 keyup {'sinceCompEnd': 20063, 'target': 'input[Rename…]', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': True, 'repeat': False}
+208215 keyup {'sinceCompEnd': 20063, 'target': 'input[Rename…]', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+208225 keydown {'sinceCompEnd': 20073, 'target': 'input[Rename…]', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+208226 compositionupdate {'sinceCompEnd': 20074, 'target': 'input[Rename…]', 'data': "ni'h"}
+208233 keydown {'sinceCompEnd': 20081, 'target': 'input[Rename…]', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+208237 compositionupdate {'sinceCompEnd': 20085, 'target': 'input[Rename…]', 'data': "ni'ha"}
+208243 keydown {'sinceCompEnd': 20091, 'target': 'input[Rename…]', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+208244 keyup {'sinceCompEnd': 20092, 'target': 'input[Rename…]', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+208246 compositionupdate {'sinceCompEnd': 20094, 'target': 'input[Rename…]', 'data': "ni'hao"}
+208255 keydown {'sinceCompEnd': 20103, 'target': 'input[Rename…]', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+212822 beforeinput {'sinceCompEnd': 24670, 'target': 'input[Rename…]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+212828 input {'sinceCompEnd': 24676, 'target': 'input[Rename…]', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+212831 beforeinput {'sinceCompEnd': 24679, 'target': 'input[Rename…]', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+212834 input {'sinceCompEnd': 24682, 'target': 'input[Rename…]', 'inputType': 'insertFromComposition', 'data': '你好', 'isComposing': True}
+212836 compositionend {'sinceCompEnd': 24684, 'target': 'input[Rename…]', 'data': '你好', 'compDur': 4635}
+213057 keydown {'sinceCompEnd': 221, 'target': 'input[Rename…]', 'key': 'Escape', 'code': 'Escape', 'keyCode': 27, 'isComposing': False, 'repeat': False}
+213129 keyup {'sinceCompEnd': 293, 'target': 'body', 'key': 'Escape', 'code': 'Escape', 'keyCode': 27, 'isComposing': False, 'repeat': False}

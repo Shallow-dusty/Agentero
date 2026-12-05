@@ -1,0 +1,25 @@
+== doubao-04b0-escape-cancels-composition-popover-stays.jsonl
+217079 mousedown {'target': 'span'}
+222176 mousedown {'target': 'button'}
+227698 mousedown {'target': 'input'}
+227896 keyup {'sinceCompEnd': 15060, 'target': 'input', 'key': 'n', 'code': 'KeyN', 'keyCode': 78, 'isComposing': False, 'repeat': False}
+227913 compositionstart {'sinceCompEnd': 15077, 'target': 'input', 'data': ''}
+227915 compositionupdate {'sinceCompEnd': 15079, 'target': 'input', 'data': 'n'}
+227923 keydown {'sinceCompEnd': 15087, 'target': 'input', 'key': 'n', 'code': 'KeyN', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+227926 keyup {'sinceCompEnd': 15090, 'target': 'input', 'key': 'i', 'code': 'KeyI', 'keyCode': 73, 'isComposing': True, 'repeat': False}
+227926 compositionupdate {'sinceCompEnd': 15090, 'target': 'input', 'data': 'ni'}
+227933 keyup {'sinceCompEnd': 15097, 'target': 'input', 'key': 'h', 'code': 'KeyH', 'keyCode': 72, 'isComposing': True, 'repeat': False}
+227934 keyup {'sinceCompEnd': 15098, 'target': 'input', 'key': 'a', 'code': 'KeyA', 'keyCode': 65, 'isComposing': True, 'repeat': False}
+227934 keyup {'sinceCompEnd': 15098, 'target': 'input', 'key': 'o', 'code': 'KeyO', 'keyCode': 79, 'isComposing': True, 'repeat': False}
+227946 keydown {'sinceCompEnd': 15110, 'target': 'input', 'key': 'i', 'code': 'KeyI', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+227947 compositionupdate {'sinceCompEnd': 15111, 'target': 'input', 'data': "ni'h"}
+227957 keydown {'sinceCompEnd': 15121, 'target': 'input', 'key': 'h', 'code': 'KeyH', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+227966 compositionupdate {'sinceCompEnd': 15130, 'target': 'input', 'data': "ni'ha"}
+227976 keydown {'sinceCompEnd': 15140, 'target': 'input', 'key': 'a', 'code': 'KeyA', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+227977 compositionupdate {'sinceCompEnd': 15141, 'target': 'input', 'data': "ni'hao"}
+227987 keydown {'sinceCompEnd': 15151, 'target': 'input', 'key': 'o', 'code': 'KeyO', 'keyCode': 229, 'isComposing': True, 'repeat': False}
+232438 beforeinput {'sinceCompEnd': 19602, 'target': 'input', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+232439 input {'sinceCompEnd': 19603, 'target': 'input', 'inputType': 'deleteCompositionText', 'data': None, 'isComposing': True}
+232449 compositionend {'sinceCompEnd': 19613, 'target': 'input', 'data': '', 'compDur': 4536}
+232452 keydown {'sinceCompEnd': 3, 'target': 'input', 'key': 'Escape', 'code': 'Escape', 'keyCode': 229, 'isComposing': False, 'repeat': False}
+232528 keyup {'sinceCompEnd': 79, 'target': 'input', 'key': 'Escape', 'code': 'Escape', 'keyCode': 27, 'isComposing': False, 'repeat': False}
