@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>IME Enter 事件记录</title>
+<style>body{font:14px -apple-system,monospace;margin:16px} #ed{border:1px solid #888;min-height:48px;padding:8px;border-radius:6px} #log{white-space:pre;font:12px monospace;margin-top:8px}</style>
+<p>1. 用 Safari 打开本页；2. 切到复现时用的输入法（豆包 / 简中拼音）；3. 在下面框里打一段拼音，候选词高亮时按回车（就是在 Agentero 里会误发送的那个手法）；4. 点「复制日志」发回。</p>
+<div id=ed contenteditable></div><p><button id=clr>清空</button> <button id=cp>复制日志</button> <span id=ua></span></p><div id=log></div>
+<script>
+const ed=document.getElementById('ed'),log=document.getElementById('log');let t0=performance.now();
+document.getElementById('ua').textContent=navigator.userAgent;
+const w=s=>{log.textContent+=(performance.now()-t0).toFixed(1).padStart(8)+'  '+s+'\n'};
+['keydown','keyup','compositionstart','compositionupdate','compositionend','beforeinput','input'].forEach(n=>ed.addEventListener(n,e=>{
+ w(n.padEnd(18)+(e.key!==undefined?` key=${JSON.stringify(e.key)} code=${e.code} keyCode=${e.keyCode}`:'')+` isComposing=${e.isComposing}`+(e.inputType?` inputType=${e.inputType}`:'')+(e.data!=null?` data=${JSON.stringify(e.data)}`:''));
+},true));
+document.getElementById('clr').onclick=()=>{log.textContent='';t0=performance.now();ed.textContent='';ed.focus()};
+document.getElementById('cp').onclick=()=>navigator.clipboard.writeText(navigator.userAgent+'\n'+log.textContent);
+</script>

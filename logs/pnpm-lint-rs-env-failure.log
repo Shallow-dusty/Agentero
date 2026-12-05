@@ -1,0 +1,2 @@
+warning: libduckdb-sys@1.20001.0: ranlib: error writing file '/Users/devin/repos/Agentero/target/debug/build/libduckdb-sys/e9560cc9c2cf7cf7/out/libduckdb.a'
+  cargo:warning=ranlib: error writing file '/Users/devin/repos/Agentero/target/debug/build/libduckdb-sys/e9560cc9c2cf7cf7/out/libduckdb.a'

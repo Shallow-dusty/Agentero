@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /Users/devin/repos/Agentero
+
+
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  02:42:57
+   Duration  813ms (transform 198ms, setup 0ms, import 516ms, tests 141ms, environment 442ms)
+

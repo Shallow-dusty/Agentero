@@ -1,0 +1,91 @@
+// @vitest-environment jsdom
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useImeGuard } from "@/hooks/use-ime-guard";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+type Guard = ReturnType<typeof useImeGuard>;
+let guard: Guard;
+function Probe() {
+	guard = useImeGuard();
+	return null;
+}
+
+const enter = { key: "Enter", keyCode: 13, isComposing: false };
+let now = 1000;
+
+describe("useImeGuard", () => {
+	beforeEach(async () => {
+		now = 1000;
+		vi.spyOn(performance, "now").mockImplementation(() => now);
+		const root = createRoot(document.createElement("div"));
+		await act(async () => root.render(createElement(Probe)));
+	});
+	afterEach(() => vi.restoreAllMocks());
+
+	it("plain Enter without composition is not blocked", () => {
+		expect(guard.isBlockedByIme(enter)).toBe(false);
+	});
+
+	it("blocks while composing and keyCode 229", async () => {
+		await act(async () => guard.compositionProps.onCompositionStart());
+		expect(guard.isBlockedByIme(enter)).toBe(true);
+		expect(guard.isBlockedByIme({ key: "Enter", keyCode: 229 })).toBe(true);
+	});
+
+	it("blocks composing synchronously before React re-renders", () => {
+		const stale = guard;
+		stale.compositionProps.onCompositionStart();
+		expect(stale.isBlockedByIme(enter)).toBe(true);
+	});
+
+	it("blocks a late keyCode-13 Enter after compositionend until keyup", async () => {
+		await act(async () => guard.compositionProps.onCompositionStart());
+		await act(async () => guard.compositionProps.onCompositionEnd());
+		now += 300;
+		expect(guard.isBlockedByIme(enter)).toBe(true);
+		guard.compositionProps.onKeyUp();
+		expect(guard.isBlockedByIme(enter)).toBe(false);
+	});
+
+	it("Chrome order (keyup after compositionend) lets the next real Enter submit", async () => {
+		await act(async () => guard.compositionProps.onCompositionStart());
+		await act(async () => guard.compositionProps.onCompositionEnd());
+		guard.compositionProps.onKeyUp();
+		now += 150;
+		expect(guard.isBlockedByIme(enter)).toBe(false);
+	});
+
+	it("still uses the 100ms grace window even after keyup", async () => {
+		await act(async () => guard.compositionProps.onCompositionEnd());
+		guard.compositionProps.onKeyUp();
+		now += 50;
+		expect(guard.isBlockedByIme(enter)).toBe(true);
+	});
+
+	it("releases after the cap when no keyup arrives (mouse-picked candidate)", async () => {
+		await act(async () => guard.compositionProps.onCompositionStart());
+		await act(async () => guard.compositionProps.onCompositionEnd());
+		now += 1001;
+		expect(guard.isBlockedByIme(enter)).toBe(false);
+	});
+
+	it("only the first Enter after compositionend is the confirm key, even without keyup", async () => {
+		await act(async () => guard.compositionProps.onCompositionEnd());
+		now += 300;
+		expect(guard.isBlockedByIme(enter)).toBe(true);
+		now += 10;
+		expect(guard.isBlockedByIme(enter)).toBe(false);
+	});
+
+	it("new composition resets the pending confirm state", async () => {
+		await act(async () => guard.compositionProps.onCompositionEnd());
+		await act(async () => guard.compositionProps.onCompositionStart());
+		await act(async () => guard.compositionProps.onCompositionEnd());
+		guard.compositionProps.onKeyUp();
+		now += 200;
+		expect(guard.isBlockedByIme(enter)).toBe(false);
+	});
+});

@@ -1,0 +1,16 @@
+ ❯ test/tmp-ime-guard.test.ts (8 tests | 5 failed) 22ms
+     × blocks composing synchronously before React re-renders 5ms
+     × blocks a late keyCode-13 Enter after compositionend until keyup 2ms
+     × Chrome order (keyup after compositionend) lets the next real Enter submit 1ms
+     × still uses the 100ms grace window even after keyup 1ms
+     × new composition resets the pending confirm state 1ms
+ FAIL  test/tmp-ime-guard.test.ts > useImeGuard > blocks composing synchronously before React re-renders
+ FAIL  test/tmp-ime-guard.test.ts > useImeGuard > blocks a late keyCode-13 Enter after compositionend until keyup
+ FAIL  test/tmp-ime-guard.test.ts > useImeGuard > Chrome order (keyup after compositionend) lets the next real Enter submit
+TypeError: guard.compositionProps.onKeyUp is not a function
+ FAIL  test/tmp-ime-guard.test.ts > useImeGuard > still uses the 100ms grace window even after keyup
+TypeError: guard.compositionProps.onKeyUp is not a function
+ FAIL  test/tmp-ime-guard.test.ts > useImeGuard > new composition resets the pending confirm state
+TypeError: guard.compositionProps.onKeyUp is not a function
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)

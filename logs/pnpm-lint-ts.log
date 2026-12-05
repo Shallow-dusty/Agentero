@@ -1,0 +1,377 @@
+Already up to date
+Done in 198ms using pnpm v11.5.3
+$ biome check .
+src/hooks/use-workspace-cli.ts:135:36 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    133 │ 				(t) =>
+    134 │ 					t.kind === "paper" &&
+  > 135 │ 					normalizePath(abs).startsWith(normalizePath(t.path) + "/"),
+        │ 					                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    136 │ 			)
+    137 │ 		);
+  
+  i Unsafe fix: Use a template literal.
+  
+    133 133 │           (t) =>
+    134 134 │             t.kind === "paper" &&
+    135     │ - → → → → → normalizePath(abs).startsWith(normalizePath(t.path)·+·"/"),
+        135 │ + → → → → → normalizePath(abs).startsWith(`${normalizePath(t.path)}/`),
+    136 136 │         )
+    137 137 │       );
+  
+
+src/lib/agent/citation-href.ts:197:6 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    195 │ 		);
+    196 │ 		const fragment = key
+  > 197 │ 			? "#" + (key === "line_from" ? "line" : key) + "=" + String(locator[key])
+        │ 			  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    198 │ 			: "";
+    199 │ 		return path + fragment;
+  
+  i Unsafe fix: Use a template literal.
+  
+    195 195 │       );
+    196 196 │       const fragment = key
+    197     │ - → → → ?·"#"·+·(key·===·"line_from"·?·"line"·:·key)·+·"="·+·String(locator[key])
+        197 │ + → → → ?·`#${key·===·"line_from"·?·"line"·:·key}=${String(locator[key])}`
+    198 198 │         : "";
+    199 199 │       return path + fragment;
+  
+
+test/title-math.test.ts:43:25 lint/complexity/noUselessStringRaw ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i String.raw is useless when the raw string doesn't contain any escape sequence.
+  
+    42 │ 	it("supports $$...$$ and \\(...\\) / \\[...\\]", () => {
+  > 43 │ 		expect(parseTitleMath(String.raw`A $$x^2$$ B`)).toEqual([
+       │ 		                      ^^^^^^^^^^^^^^^^^^^^^^^
+    44 │ 			{ kind: "text", value: "A " },
+    45 │ 			{ kind: "math", value: "x^2" },
+  
+  i Remove the String.raw call because it's useless here, String.raw can deal with string which contains escape sequence like \n, \t, \r, \\, \", \'.
+  
+
+scripts/bbox-annotator/app.tsx:69:22 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    67 │ 		[gesture, setGesture] = useState<Gesture | null>(null);
+    68 │ 	const svg = useRef<SVGSVGElement>(null);
+  > 69 │ 	const currentPage = task.pages.find((p) => p.pageIndex === page)!;
+       │ 	                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    70 │ 	const selected = data.objects.find((o) => o.id === objectId);
+    71 │ 	const selectedRegion = selected?.regions.find((r) => r.id === regionId);
+  
+
+scripts/bbox-annotator/app.tsx:191:16 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    189 │ 	});
+    190 │ 	const point = (e: React.PointerEvent) => {
+  > 191 │ 		const rect = svg.current!.getBoundingClientRect();
+        │ 		             ^^^^^^^^^^^^
+    192 │ 		return {
+    193 │ 			x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    189 189 │     });
+    190 190 │     const point = (e: React.PointerEvent) => {
+    191     │ - → → const·rect·=·svg.current!.getBoundingClientRect();
+        191 │ + → → const·rect·=·svg.current?.getBoundingClientRect();
+    192 192 │       return {
+    193 193 │         x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+  
+
+scripts/bbox-annotator/app.tsx:206:3 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    204 │ 		e.preventDefault();
+    205 │ 		e.stopPropagation();
+  > 206 │ 		svg.current!.setPointerCapture(e.pointerId);
+        │ 		^^^^^^^^^^^^
+    207 │ 		const p = point(e);
+    208 │ 		if (mode === "select") {
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    204 204 │       e.preventDefault();
+    205 205 │       e.stopPropagation();
+    206     │ - → → svg.current!.setPointerCapture(e.pointerId);
+        206 │ + → → svg.current?.setPointerCapture(e.pointerId);
+    207 207 │       const p = point(e);
+    208 208 │       if (mode === "select") {
+  
+
+scripts/bbox-annotator/app.tsx:256:16 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    254 │ 				editObject({
+    255 │ 					regions: selected.regions.map((r) =>
+  > 256 │ 						r.id === gesture.original!.id ? { ...r, bbox: gesture.bbox } : r,
+        │ 						         ^^^^^^^^^^^^^^^^^
+    257 │ 					),
+    258 │ 				});
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    254 254 │           editObject({
+    255 255 │             regions: selected.regions.map((r) =>
+    256     │ - → → → → → → r.id·===·gesture.original!.id·?·{·...r,·bbox:·gesture.bbox·}·:·r,
+        256 │ + → → → → → → r.id·===·gesture.original?.id·?·{·...r,·bbox:·gesture.bbox·}·:·r,
+    257 257 │             ),
+    258 258 │           });
+  
+
+scripts/bbox-annotator/app.tsx:405:21 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    403 │ 							onClick={() => {
+    404 │ 								commit(initialAnnotation(task));
+  > 405 │ 								setObjectId(task.example!.objects[0].id);
+        │ 								            ^^^^^^^^^^^^^
+    406 │ 								setLesson("all");
+    407 │ 								setCrop(true);
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    403 403 │                 onClick={() => {
+    404 404 │                   commit(initialAnnotation(task));
+    405     │ - → → → → → → → → setObjectId(task.example!.objects[0].id);
+        405 │ + → → → → → → → → setObjectId(task.example?.objects[0].id);
+    406 406 │                   setLesson("all");
+    407 407 │                   setCrop(true);
+  
+
+scripts/bbox-annotator/app.tsx:688:16 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    686 │ 											<rect
+    687 │ 												key={`crop-${o.id}`}
+  > 688 │ 												x={o.cropBbox!.x * 1000}
+        │ 												   ^^^^^^^^^^^
+    689 │ 												y={o.cropBbox!.y * 1000}
+    690 │ 												width={o.cropBbox!.w * 1000}
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    686 686 │                         <rect
+    687 687 │                           key={`crop-${o.id}`}
+    688     │ - → → → → → → → → → → → → x={o.cropBbox!.x·*·1000}
+        688 │ + → → → → → → → → → → → → x={o.cropBbox?.x·*·1000}
+    689 689 │                           y={o.cropBbox!.y * 1000}
+    690 690 │                           width={o.cropBbox!.w * 1000}
+  
+
+scripts/bbox-annotator/app.tsx:689:16 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    687 │ 												key={`crop-${o.id}`}
+    688 │ 												x={o.cropBbox!.x * 1000}
+  > 689 │ 												y={o.cropBbox!.y * 1000}
+        │ 												   ^^^^^^^^^^^
+    690 │ 												width={o.cropBbox!.w * 1000}
+    691 │ 												height={o.cropBbox!.h * 1000}
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    687 687 │                           key={`crop-${o.id}`}
+    688 688 │                           x={o.cropBbox!.x * 1000}
+    689     │ - → → → → → → → → → → → → y={o.cropBbox!.y·*·1000}
+        689 │ + → → → → → → → → → → → → y={o.cropBbox?.y·*·1000}
+    690 690 │                           width={o.cropBbox!.w * 1000}
+    691 691 │                           height={o.cropBbox!.h * 1000}
+  
+
+scripts/bbox-annotator/app.tsx:690:20 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    688 │ 												x={o.cropBbox!.x * 1000}
+    689 │ 												y={o.cropBbox!.y * 1000}
+  > 690 │ 												width={o.cropBbox!.w * 1000}
+        │ 												       ^^^^^^^^^^^
+    691 │ 												height={o.cropBbox!.h * 1000}
+    692 │ 												fill="none"
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    688 688 │                           x={o.cropBbox!.x * 1000}
+    689 689 │                           y={o.cropBbox!.y * 1000}
+    690     │ - → → → → → → → → → → → → width={o.cropBbox!.w·*·1000}
+        690 │ + → → → → → → → → → → → → width={o.cropBbox?.w·*·1000}
+    691 691 │                           height={o.cropBbox!.h * 1000}
+    692 692 │                           fill="none"
+  
+
+scripts/bbox-annotator/app.tsx:691:21 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    689 │ 												y={o.cropBbox!.y * 1000}
+    690 │ 												width={o.cropBbox!.w * 1000}
+  > 691 │ 												height={o.cropBbox!.h * 1000}
+        │ 												        ^^^^^^^^^^^
+    692 │ 												fill="none"
+    693 │ 												stroke="#111827"
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    689 689 │                           y={o.cropBbox!.y * 1000}
+    690 690 │                           width={o.cropBbox!.w * 1000}
+    691     │ - → → → → → → → → → → → → height={o.cropBbox!.h·*·1000}
+        691 │ + → → → → → → → → → → → → height={o.cropBbox?.h·*·1000}
+    692 692 │                           fill="none"
+    693 693 │                           stroke="#111827"
+  
+
+scripts/bbox-annotator/app.tsx:916:27 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    914 │ 								>
+    915 │ 									{e.objectId
+  > 916 │ 										? `${objectName(data.objects.find((o) => o.id === e.objectId)!)}: `
+        │ 										                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    917 │ 										: ""}
+    918 │ 									{t(e.code, { page: e.page })}
+  
+
+scripts/bbox-annotator/app.tsx:996:12 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    994 │ 	);
+    995 │ }
+  > 996 │ createRoot(document.getElementById("root")!).render(<App />);
+        │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    997 │ 
+  
+
+scripts/bbox-annotator/style.css:140:1 lint/style/noDescendingSpecificity ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Descending specificity selector found. This selector specificity is (0, 0, 1)
+  
+    138 │ 	margin-top: 20px;
+    139 │ }
+  > 140 │ p {
+        │ ^
+    141 │ 	margin: 8px 0 16px;
+    142 │ }
+  
+  i This selector specificity is (0, 1, 1)
+  
+    105 │ 	margin-top: 10px;
+    106 │ }
+  > 107 │ .lesson p {
+        │ ^^^^^^^^^
+    108 │ 	margin: 8px 0 0;
+    109 │ 	font-size: 13px;
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+src/lib/paper/lookup-diagnostics.ts:59:6 lint/complexity/useOptionalChain  FIXABLE  ━━━━━━━━━━━━━━━━
+
+  ! Change to an optional chain.
+  
+    57 │ } | null {
+    58 │ 	const parsed = parseLookupDiagnostic(text);
+  > 59 │ 	if (!parsed || parsed.kind !== "degraded") return null;
+       │ 	    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    60 │ 	const key =
+    61 │ 		parsed.mode === "url_only"
+  
+  i Unsafe fix: Change to an optional chain.
+  
+    57 57 │   } | null {
+    58 58 │     const parsed = parseLookupDiagnostic(text);
+    59    │ - → if·(!parsed·||·parsed.kind·!==·"degraded")·return·null;
+       59 │ + → if·(parsed?.kind·!==·"degraded")·return·null;
+    60 60 │     const key =
+    61 61 │       parsed.mode === "url_only"
+  
+
+src/lib/paper/lookup-diagnostics.ts:76:6 lint/complexity/useOptionalChain  FIXABLE  ━━━━━━━━━━━━━━━━
+
+  ! Change to an optional chain.
+  
+    74 │ export function formatLookupError(text: string): string {
+    75 │ 	const parsed = parseLookupDiagnostic(text);
+  > 76 │ 	if (!parsed || parsed.kind !== "unavailable") return text;
+       │ 	    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    77 │ 	const translated = i18n.t("sidebar:lookup.translatorUnavailable", {
+    78 │ 		detail: detail(parsed.status, parsed.code),
+  
+  i Unsafe fix: Change to an optional chain.
+  
+    74 74 │   export function formatLookupError(text: string): string {
+    75 75 │     const parsed = parseLookupDiagnostic(text);
+    76    │ - → if·(!parsed·||·parsed.kind·!==·"unavailable")·return·text;
+       76 │ + → if·(parsed?.kind·!==·"unavailable")·return·text;
+    77 77 │     const translated = i18n.t("sidebar:lookup.translatorUnavailable", {
+    78 78 │       detail: detail(parsed.status, parsed.code),
+  
+
+src/lib/pdf/layout/element-selection.ts:47:42 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    45 │ 		usableBox(region.captionBbox) &&
+    46 │ 		!sameBox(region.captionBbox, region.bbox) &&
+  > 47 │ 		!boxes.some((box) => sameBox(box.bbox, region.captionBbox!))
+       │ 		                                       ^^^^^^^^^^^^^^^^^^^
+    48 │ 	) {
+    49 │ 		boxes.push({ key: "caption", bbox: region.captionBbox });
+  
+
+test/bbox-annotator.test.ts:95:10 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    93 │ 		expect(data.stage).toBe("draft");
+    94 │ 		expect(data.reviewer).toBe("");
+  > 95 │ 		expect(derivedObjects(data)[0].cropBbox!.h).toBeGreaterThan(
+       │ 		       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    96 │ 			data.objects[0].regions[0].bbox.h,
+    97 │ 		);
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     93  93 │       expect(data.stage).toBe("draft");
+     94  94 │       expect(data.reviewer).toBe("");
+     95     │ - → → expect(derivedObjects(data)[0].cropBbox!.h).toBeGreaterThan(
+         95 │ + → → expect(derivedObjects(data)[0].cropBbox?.h).toBeGreaterThan(
+     96  96 │         data.objects[0].regions[0].bbox.h,
+     97  97 │       );
+  
+
+test/editor-external-link-cursor.test.ts:144:43 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    142 │ 		);
+    143 │ 		expect(trigger).toBeTruthy();
+  > 144 │ 		const target: SlashCommandTarget = { ...trigger!, path: [0, 0] };
+        │ 		                                        ^^^^^^^^
+    145 │ 		expect(executeSlashCommand(editor, "externalLink", target)).toBe(true);
+    146 │ 
+  
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 12.
+Checked 1952 files in 1748ms. No fixes applied.
+Found 28 warnings.
+Found 4 infos.
+exit=0
