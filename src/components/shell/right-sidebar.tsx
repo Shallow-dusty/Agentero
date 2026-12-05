@@ -525,9 +525,9 @@ function SidebarLauncher({
 	const treeNodes = useMemo(
 		() =>
 			treeOpen && vaultPath
-				? buildSidebarFileTree(tree, vaultPath, files, treeSearch)
+				? buildSidebarFileTree(tree, vaultPath, files, treeSearch, matches)
 				: [],
-		[treeOpen, tree, vaultPath, files, treeSearch],
+		[treeOpen, tree, vaultPath, files, treeSearch, matches],
 	);
 	const openBrowser = (url: string | null) => {
 		if (url && !supportsSidebarBrowser()) openExternalUrl(url);

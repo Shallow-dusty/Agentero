@@ -180,13 +180,16 @@ export type SidebarTreeNode =
 /**
  * The vault tree reduced to the files the launcher can open. Loaded folders
  * without such files are dropped; lazy folders stay so they can be expanded.
- * With a query, only matching files and their folders remain.
+ * With a query, only matching files and their folders remain; `searchHits`
+ * (the launcher's ranked results, which also cover the wiki index) are added
+ * with their folders even when those folders are not loaded yet.
  */
 export function buildSidebarFileTree(
 	tree: FileNode[],
 	vault: string,
 	files: readonly SidebarFileResult[],
 	query = "",
+	searchHits: readonly SidebarFileResult[] = [],
 ): SidebarTreeNode[] {
 	const search = query.trim();
 	const byPath = new Map(files.map((file) => [file.vaultRelPath, file]));
@@ -220,7 +223,43 @@ export function buildSidebarFileTree(
 		}
 		return out;
 	};
-	return visit(tree);
+	const nodes = visit(tree);
+	if (!search) return nodes;
+	const listed = new Set<string>();
+	const collect = (items: SidebarTreeNode[]) => {
+		for (const item of items) {
+			if (item.kind === "file") listed.add(item.path);
+			else collect(item.children);
+		}
+	};
+	collect(nodes);
+	for (const file of searchHits) {
+		if (listed.has(file.vaultRelPath)) continue;
+		listed.add(file.vaultRelPath);
+		const segments = file.vaultRelPath.split("/");
+		let level = nodes;
+		for (let i = 0; i < segments.length - 1; i++) {
+			const path = segments.slice(0, i + 1).join("/");
+			let dir = level.find(
+				(item): item is Extract<SidebarTreeNode, { kind: "directory" }> =>
+					item.kind === "directory" && item.path === path,
+			);
+			if (!dir) {
+				dir = {
+					kind: "directory",
+					path,
+					absPath: joinVaultPath(vault, path),
+					name: segments[i],
+					pending: false,
+					children: [],
+				};
+				level.push(dir);
+			}
+			level = dir.children;
+		}
+		level.push({ kind: "file", path: file.vaultRelPath, file });
+	}
+	return nodes;
 }
 
 export function rankSidebarSearchFiles(
