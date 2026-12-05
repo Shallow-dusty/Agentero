@@ -1,0 +1,27 @@
+Already up to date
+Done in 355ms using pnpm v11.5.3
+
+ RUN  v4.1.12 C:/Users/Administrator/repos/Agentero
+
+stdout | test/local-only-sidebar-tree-windows.test.ts > windows: relative paths use forward slashes, case-insensitive drive/root
+UNC-prefixed: readme.md
+
+stdout | test/local-only-sidebar-tree-windows.test.ts > windows: search hits in unloaded dirs get joinVaultPath absPath
+synthetic absPath: C:\Users\Me\My Vault 研究\lazy\2024 年 | tree absPath: C:\Users\Me\My Vault 研究\lazy | mixed separators: false
+
+stdout | test/local-only-sidebar-tree-windows.test.ts > windows: launcher target for tree paths
+[{"kind":"notes","vaultRelPath":"Notes 中文/读书 笔记.md"},{"kind":"html","vaultRelPath":"Notes 中文/page.HTML"},{"kind":"pdf","vaultRelPath":"papers/p1/paper.pdf"}]
+
+ ✓ test/local-only-sidebar-tree-windows.test.ts > windows: relative paths use forward slashes, case-insensitive drive/root 3ms
+ ✓ test/local-only-sidebar-tree-windows.test.ts > windows: tree built from backslash paths 2ms
+ ✓ test/local-only-sidebar-tree-windows.test.ts > windows: search hits in unloaded dirs get joinVaultPath absPath 1ms
+ ✓ test/local-only-sidebar-tree-windows.test.ts > windows: launcher target for tree paths 0ms
+ ✓ test/local-only-sidebar-tree.test.ts > keeps openable files, drops empty/translation dirs, keeps lazy dirs 3ms
+ ✓ test/local-only-sidebar-tree.test.ts > filters by label or path and hides lazy dirs while searching 1ms
+ ✓ test/local-only-sidebar-tree.test.ts > adds ranked search hits inside unloaded folders 1ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  10:57:29
+   Duration  1.54s (transform 1.91s, setup 0ms, import 2.73s, tests 12ms, environment 0ms)
+

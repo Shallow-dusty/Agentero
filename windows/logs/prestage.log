@@ -1,0 +1,33 @@
+Already up to date
+Done in 417ms using pnpm v11.5.3
+$ node scripts/prepare-bundled-cli.mjs
+[prepare-bundled-cli] cargo build -p agentero-cli
+    Blocking waiting for file lock on build directory
+   Compiling tesseract-rs v0.4.2 (https://github.com/poco-ai/tesseract-rs?rev=68f4c23633ad372742ca67581c98728583c23a40#68f4c236)
+   Compiling liteparse v2.21.3
+   Compiling agentero-core v0.19.4 (C:\Users\Administrator\repos\Agentero\crates\agentero-core)
+   Compiling agentero-mcp v0.19.4 (C:\Users\Administrator\repos\Agentero\crates\agentero-mcp)
+   Compiling agentero-node v0.19.3 (C:\Users\Administrator\repos\Agentero\crates\agentero-node)
+   Compiling agentero-cli v0.19.4 (C:\Users\Administrator\repos\Agentero\cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7m 03s
+[prepare-bundled-cli] C:\Users\Administrator\repos\Agentero\target\debug\agentero-cli.exe → C:\Users\Administrator\repos\Agentero\src-tauri\cli\agentero-cli.exe
+Already up to date
+Done in 336ms using pnpm v11.5.3
+$ node scripts/prepare-dictionary.mjs
+[dictionary] verified 770611 ECDICT entries + 149 AI terms (75.4 MB)
+Already up to date
+Done in 522ms using pnpm v11.5.3
+$ node scripts/prepare-pdfium.mjs
+[prepare-pdfium] C:\Users\Administrator\repos\Agentero\src-tauri\pdfium\pdfium.dll → C:\Users\Administrator\repos\Agentero\src-tauri\pdfium\pdfium.dll (7107072 bytes)
+Already up to date
+Done in 349ms using pnpm v11.5.3
+$ node scripts/prepare-adapters.mjs
+[prepare-adapters] npm ci (one tree so shared deps dedupe) in C:\Users\ADMINI~1\AppData\Local\Temp\agentero-adapters-iKwEWB
+
+added 123 packages in 1m
+[prepare-adapters] @agentclientprotocol/claude-agent-acp@0.108.0 staged (entry node_modules/@agentclientprotocol/claude-agent-acp/dist/index.js)
+[prepare-adapters] @agentclientprotocol/codex-acp@2.7.0 staged (entry node_modules/@agentclientprotocol/codex-acp/dist/index.js)
+[prepare-adapters] manifest → C:\Users\Administrator\repos\Agentero\src-tauri\adapters\manifest.json (total 63.9MB)
+(node:2472) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+exit=0

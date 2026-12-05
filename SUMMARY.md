@@ -21,5 +21,6 @@
 | `biome check`（改动文件） | 通过 | logs/lint-ts.log |
 | 本地临时单测（未提交） | 5/5 通过 | logs/vitest-focused.log, logs/local-only-sidebar-tree.test.ts.txt |
 | `pnpm tauri dev` 真机 UI 验收（macOS） | 全部场景通过 | logs/tauri-dev.log, logs/final-ui-recording.mp4, screenshots/ |
+| Windows 独立验收（Windows Server 2022，`pnpm test` + `pnpm tauri dev` 真机） | 全部场景通过：路径/浏览/搜索/打开 pdf·md·html | windows/audit.md, windows/logs/, windows/screenshots/ |
 
-未完成：全量 `pnpm lint` 未跑通（仓库既有 `scripts/bbox-annotator` Biome 报错；本次无 Rust 改动，未跑 clippy / `cargo fmt`）。Windows 未验证。
+未完成：全量 `pnpm lint` 未跑通（仓库既有 `scripts/bbox-annotator` Biome 报错；本次无 Rust 改动，未跑 clippy / `cargo fmt`）。Windows 已独立验证（见 windows/audit.md；多窗口与 DPI 缩放未覆盖）。

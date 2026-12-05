@@ -1,0 +1,57 @@
+import { expect, it } from "vitest";
+import type { FileNode } from "@/lib/vault/types";
+import {
+	buildSidebarFileTree,
+	collectSidebarSearchFiles,
+	sidebarLauncherFileTarget,
+	sidebarVaultRelative,
+} from "@/lib/workspace/sidebar-files";
+import { joinVaultPath } from "@/lib/vault/path";
+
+const B = String.fromCharCode(92);
+const V = ["C:", "Users", "Me", "My Vault 研究"].join(B);
+const abs = (rel: string) => V + B + rel.replaceAll("/", B);
+const f = (rel: string): FileNode => ({ id: rel, name: rel.split("/").pop()!, path: abs(rel), kind: "file" });
+const d = (rel: string, children?: FileNode[], pending = false): FileNode => ({ id: rel, name: rel.split("/").pop()!, path: abs(rel), kind: "directory", children, childrenPending: pending || undefined });
+
+const tree: FileNode[] = [
+	d("papers", [d("papers/p1", [f("papers/p1/paper.pdf"), f("papers/p1/notes.md"), d("papers/p1/translations", [f("papers/p1/translations/translated.pdf"), f("papers/p1/translations/bilingual.pdf")])])]),
+	d("Notes 中文", [f("Notes 中文/读书 笔记.md"), f("Notes 中文/page.HTML")]),
+	d("lazy", undefined, true),
+	f("readme.md"),
+];
+const papers = new Map([["papers/p1", { title: "Attention Paper" }]]);
+
+it("windows: relative paths use forward slashes, case-insensitive drive/root", () => {
+	expect(sidebarVaultRelative(V, abs("Notes 中文/读书 笔记.md"))).toBe("Notes 中文/读书 笔记.md");
+	expect(sidebarVaultRelative(V.toLowerCase(), abs("readme.md"))).toBe("readme.md");
+	expect(sidebarVaultRelative(V, ["D:", "Other", "x.md"].join(B))).toBeNull();
+	console.log("UNC-prefixed:", sidebarVaultRelative(B + B + "?" + B + V, B + B + "?" + B + abs("readme.md")));
+});
+
+it("windows: tree built from backslash paths", () => {
+	const files = collectSidebarSearchFiles(tree, V, papers);
+	const nodes = buildSidebarFileTree(tree, V, files);
+	expect(nodes.map((n) => n.path)).toEqual(["papers", "Notes 中文", "lazy", "readme.md"]);
+	const p1 = (nodes[0] as any).children[0];
+	expect(p1.children.map((n: any) => [n.path, n.file.label])).toEqual([["papers/p1/paper.pdf", "Attention Paper"], ["papers/p1/notes.md", "Attention Paper"]]);
+	expect((nodes[1] as any).children.map((n: any) => n.path)).toEqual(["Notes 中文/读书 笔记.md", "Notes 中文/page.HTML"]);
+	expect((nodes[2] as any).absPath).toBe(abs("lazy"));
+	expect(buildSidebarFileTree(tree, V, files, "笔记").map((n) => n.path)).toEqual(["Notes 中文"]);
+});
+
+it("windows: search hits in unloaded dirs get joinVaultPath absPath", () => {
+	const files = collectSidebarSearchFiles(tree, V, papers);
+	const hit = { kind: "pdf" as const, vaultRelPath: "lazy/2024 年/diffusion.pdf", label: "diffusion.pdf" };
+	const nodes = buildSidebarFileTree(tree, V, files, "diff", [hit]);
+	const lazy = nodes.find((n) => n.path === "lazy") as any;
+	const y = lazy.children[0];
+	expect(y.path).toBe("lazy/2024 年");
+	expect(y.absPath).toBe(joinVaultPath(V, "lazy/2024 年"));
+	console.log("synthetic absPath:", y.absPath, "| tree absPath:", lazy.absPath, "| mixed separators:", y.absPath.includes(B) && y.absPath.includes("/"));
+});
+
+it("windows: launcher target for tree paths", () => {
+	console.log(JSON.stringify([sidebarLauncherFileTarget(V, "Notes 中文/读书 笔记.md"), sidebarLauncherFileTarget(V, "Notes 中文/page.HTML"), sidebarLauncherFileTarget(V, "papers/p1/paper.pdf")]));
+	expect(sidebarLauncherFileTarget(V, "papers/p1/paper.pdf")).toBeTruthy();
+});
