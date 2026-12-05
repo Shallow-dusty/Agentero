@@ -1,0 +1,25 @@
+# round1 04-imm-mouse-pick-ceshi-in-ime-window-then-enter-154ms-resend
+# t=performance.now() ms since probe install; modifier-only keyups and mouse/focus/beforeinput omitted (see raw)
+  77304.2  edit-editor-open    
+  79004.2  pointerdown         
+  79004.8  pointerup           
+  79213.7  keydown              key='Control' code=ControlLeft keyCode=17 isComposing=False defaultPrevented=False
+  79215.8  keydown              key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+  79216.1  keyup                key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+  79450.5  keydown              key='Process' code=KeyC keyCode=229 isComposing=False defaultPrevented=False
+  79453.2  keyup                key='Process' code=KeyC keyCode=229 isComposing=False defaultPrevented=False
+  79639.6  keydown              key='Process' code=KeyE keyCode=229 isComposing=False defaultPrevented=False
+  79640.1  keyup                key='Process' code=KeyE keyCode=229 isComposing=False defaultPrevented=False
+  79843.5  keydown              key='Process' code=KeyS keyCode=229 isComposing=False defaultPrevented=False
+  79844.2  keyup                key='Process' code=KeyS keyCode=229 isComposing=False defaultPrevented=False
+  80063.7  keydown              key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+  80063.8  keyup                key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+  80271.4  keydown              key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  80272.3  keyup                key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  83574.4  input                data='测' inputType=insertText
+  83609.0  input                data='试' inputType=insertText
+  83763.6  keydown              key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False
+  83816.6  edit-editor-closed  
+  83816.9  ipc                  cmd=agent_run_once
+  83840.0  keydown:after-react  key='Enter' code= keyCode=13 isComposing=False defaultPrevented=True
+  83840.4  keyup                key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False

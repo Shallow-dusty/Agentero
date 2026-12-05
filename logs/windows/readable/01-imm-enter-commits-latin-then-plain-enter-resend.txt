@@ -1,0 +1,32 @@
+# round1 01-imm-enter-commits-latin-then-plain-enter-resend
+# t=performance.now() ms since probe install; modifier-only keyups and mouse/focus/beforeinput omitted (see raw)
+  22800.9  edit-editor-open    
+  26369.8  pointerdown         
+  26370.2  pointerup           
+  26597.5  keydown              key='Control' code=ControlLeft keyCode=17 isComposing=False defaultPrevented=False
+  26597.8  keydown              key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+  26598.2  keyup                key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+  26813.1  keydown              key='Meta' code= keyCode=91 isComposing=False defaultPrevented=False
+  26813.6  keyup                key=' ' code=Space keyCode=32 isComposing=False defaultPrevented=False
+  30724.8  keydown              key='Process' code=KeyN keyCode=229 isComposing=False defaultPrevented=False
+  30726.3  keyup                key='Process' code=KeyN keyCode=229 isComposing=False defaultPrevented=False
+  30867.0  keydown              key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  30867.4  keyup                key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  31087.5  keydown              key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+  31087.9  keyup                key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+  31301.6  keydown              key='Process' code=KeyA keyCode=229 isComposing=False defaultPrevented=False
+  31301.8  keyup                key='Process' code=KeyA keyCode=229 isComposing=False defaultPrevented=False
+  31506.9  keydown              key='Process' code=KeyO keyCode=229 isComposing=False defaultPrevented=False
+  31507.2  keyup                key='Process' code=KeyO keyCode=229 isComposing=False defaultPrevented=False
+  35521.6  keydown              key='Process' code=Enter keyCode=229 isComposing=False defaultPrevented=False
+  35522.5  input                data='n' inputType=insertText
+  35554.4  input                data='i' inputType=insertText
+  35588.8  input                data='h' inputType=insertText
+  35619.6  input                data='a' inputType=insertText
+  35646.1  input                data='o' inputType=insertText
+  35672.5  keyup                key='Process' code=Enter keyCode=229 isComposing=False defaultPrevented=False
+  40569.3  keydown              key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False
+  40628.1  edit-editor-closed  
+  40628.6  ipc                  cmd=agent_run_once
+  40654.0  keydown:after-react  key='Enter' code= keyCode=13 isComposing=False defaultPrevented=True
+  40654.3  keyup                key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False

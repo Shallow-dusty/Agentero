@@ -1,0 +1,29 @@
+# round1 03-imm-digit1-pick-shijie-then-enter-203ms-after-keyup-resend
+# t=performance.now() ms since probe install; modifier-only keyups and mouse/focus/beforeinput omitted (see raw)
+  59273.9  edit-editor-open    
+  60887.4  pointerdown         
+  60887.9  pointerup           
+  61105.7  keydown              key='Control' code=ControlLeft keyCode=17 isComposing=False defaultPrevented=False
+  61112.4  keydown              key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+  61112.8  keyup                key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+  61330.1  keydown              key='Process' code=KeyS keyCode=229 isComposing=False defaultPrevented=False
+  61330.8  keyup                key='Process' code=KeyS keyCode=229 isComposing=False defaultPrevented=False
+  61527.1  keydown              key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+  61527.4  keyup                key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+  61744.2  keydown              key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  61745.7  keyup                key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  61966.5  keydown              key='Process' code=KeyJ keyCode=229 isComposing=False defaultPrevented=False
+  61966.9  keyup                key='Process' code=KeyJ keyCode=229 isComposing=False defaultPrevented=False
+  62173.0  keydown              key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  62173.3  keyup                key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+  62393.1  keydown              key='Process' code=KeyE keyCode=229 isComposing=False defaultPrevented=False
+  62393.4  keyup                key='Process' code=KeyE keyCode=229 isComposing=False defaultPrevented=False
+  63325.2  keydown              key='Process' code=Digit1 keyCode=229 isComposing=False defaultPrevented=False
+  63331.0  keyup                key='Process' code=Digit1 keyCode=229 isComposing=False defaultPrevented=False
+  63339.1  input                data='世' inputType=insertText
+  63367.8  input                data='界' inputType=insertText
+  63533.8  keydown              key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False
+  63588.3  edit-editor-closed  
+  63588.8  ipc                  cmd=agent_run_once
+  63609.6  keydown:after-react  key='Enter' code= keyCode=13 isComposing=False defaultPrevented=True
+  63609.8  keyup                key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False

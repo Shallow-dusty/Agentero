@@ -1,0 +1,162 @@
+{"t": 59273.9, "type": "edit-editor-open"}
+{"t": 60878.7, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60879, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60879.2, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60879.8, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60879.9, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60881.3, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60881.8, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60882.1, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60882.7, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60883.5, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60884.9, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60885.7, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 60887.4, "type": "pointerdown", "target": "TEXTAREA*", "button": 0, "defaultPrevented": false}
+{"t": 60887.6, "type": "mousedown", "target": "TEXTAREA*", "button": 0, "defaultPrevented": false}
+{"t": 60887.9, "type": "pointerup", "target": "TEXTAREA*", "button": 0, "defaultPrevented": false}
+{"t": 60888, "type": "mouseup", "target": "TEXTAREA*", "button": 0, "defaultPrevented": false}
+{"t": 61094.9, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61096.4, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61097.6, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61098.9, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61099, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61099.2, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61099.8, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61100.3, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61100.7, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61101.2, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61102.4, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61102.6, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61105.7, "type": "keydown", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61105.9, "type": "keydown:after-react", "key": "Control", "keyCode": 17, "isComposing": false, "defaultPrevented": false}
+{"t": 61112.4, "type": "keydown", "target": "TEXTAREA*", "key": "a", "code": "KeyA", "keyCode": 65, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61112.5, "type": "keydown:after-react", "key": "a", "keyCode": 65, "isComposing": false, "defaultPrevented": false}
+{"t": 61112.8, "type": "keyup", "target": "TEXTAREA*", "key": "a", "code": "KeyA", "keyCode": 65, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61113.4, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61301.3, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61302.3, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61302.9, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61303.9, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61304.8, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61305.3, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61306, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61306.6, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61306.9, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61307, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61307.3, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61307.9, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61330.1, "type": "keydown", "target": "TEXTAREA*", "key": "Process", "code": "KeyS", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61330.3, "type": "keydown:after-react", "key": "Process", "keyCode": 229, "isComposing": false, "defaultPrevented": false}
+{"t": 61330.8, "type": "keyup", "target": "TEXTAREA*", "key": "Process", "code": "KeyS", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61520.3, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61521.5, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61521.9, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61522.3, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61522.7, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61522.9, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61523.9, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61524.3, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61525.2, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61525.5, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61525.9, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61526.5, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61527.1, "type": "keydown", "target": "TEXTAREA*", "key": "Process", "code": "KeyH", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61527.2, "type": "keydown:after-react", "key": "Process", "keyCode": 229, "isComposing": false, "defaultPrevented": false}
+{"t": 61527.4, "type": "keyup", "target": "TEXTAREA*", "key": "Process", "code": "KeyH", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61734.9, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61737.7, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61738.4, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61739.2, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61739.9, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61740.4, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61741, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61741.7, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61742.1, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61742.5, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61742.6, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61743, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61744.2, "type": "keydown", "target": "TEXTAREA*", "key": "Process", "code": "KeyI", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61744.3, "type": "keydown:after-react", "key": "Process", "keyCode": 229, "isComposing": false, "defaultPrevented": false}
+{"t": 61745.7, "type": "keyup", "target": "TEXTAREA*", "key": "Process", "code": "KeyI", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61957.3, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61959.3, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61959.8, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61960, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61960.2, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61961.1, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61963.2, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61963.6, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61964, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61964.3, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61964.9, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61965.4, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61966.5, "type": "keydown", "target": "TEXTAREA*", "key": "Process", "code": "KeyJ", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 61966.6, "type": "keydown:after-react", "key": "Process", "keyCode": 229, "isComposing": false, "defaultPrevented": false}
+{"t": 61966.9, "type": "keyup", "target": "TEXTAREA*", "key": "Process", "code": "KeyJ", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62165.8, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62166.6, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62167.1, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62167.8, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62167.9, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62168.4, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62168.8, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62169.3, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62169.8, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62170.2, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62170.7, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62172.7, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62173, "type": "keydown", "target": "TEXTAREA*", "key": "Process", "code": "KeyI", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62173.2, "type": "keydown:after-react", "key": "Process", "keyCode": 229, "isComposing": false, "defaultPrevented": false}
+{"t": 62173.3, "type": "keyup", "target": "TEXTAREA*", "key": "Process", "code": "KeyI", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62384.5, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62386.2, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62387.8, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62388.4, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62388.8, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62390, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62390.2, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62390.6, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62391.1, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62391.5, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62391.7, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62392.3, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62393.1, "type": "keydown", "target": "TEXTAREA*", "key": "Process", "code": "KeyE", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 62393.2, "type": "keydown:after-react", "key": "Process", "keyCode": 229, "isComposing": false, "defaultPrevented": false}
+{"t": 62393.4, "type": "keyup", "target": "TEXTAREA*", "key": "Process", "code": "KeyE", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63314.3, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63317.7, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63317.9, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63318, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63318.1, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63318.2, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63319.2, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63320.3, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63323.5, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63323.5, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63324.2, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63324.4, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63325.2, "type": "keydown", "target": "TEXTAREA*", "key": "Process", "code": "Digit1", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63325.3, "type": "keydown:after-react", "key": "Process", "keyCode": 229, "isComposing": false, "defaultPrevented": false}
+{"t": 63331, "type": "keyup", "target": "TEXTAREA*", "key": "Process", "code": "Digit1", "keyCode": 229, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63338.3, "type": "beforeinput", "target": "TEXTAREA*", "data": "世", "inputType": "insertText", "defaultPrevented": false}
+{"t": 63339.1, "type": "input", "target": "TEXTAREA*", "data": "世", "inputType": "insertText", "defaultPrevented": false}
+{"t": 63367.4, "type": "beforeinput", "target": "TEXTAREA*", "data": "界", "inputType": "insertText", "defaultPrevented": false}
+{"t": 63367.8, "type": "input", "target": "TEXTAREA*", "data": "界", "inputType": "insertText", "defaultPrevented": false}
+{"t": 63520.6, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63521.7, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63523.6, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63524.6, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63525.4, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftLeft", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63525.7, "type": "keyup", "target": "TEXTAREA*", "key": "Shift", "code": "ShiftRight", "keyCode": 16, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63527, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlLeft", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63528, "type": "keyup", "target": "TEXTAREA*", "key": "Control", "code": "ControlRight", "keyCode": 17, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63528.6, "type": "keyup", "target": "TEXTAREA*", "key": "Alt", "code": "AltLeft", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63529, "type": "keyup", "target": "TEXTAREA*", "key": "AltGraph", "code": "AltRight", "keyCode": 18, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63529.3, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 91, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63530.2, "type": "keyup", "target": "TEXTAREA*", "key": "Meta", "code": "", "keyCode": 92, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63533.8, "type": "keydown", "target": "TEXTAREA*", "key": "Enter", "code": "Enter", "keyCode": 13, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}
+{"t": 63578.8, "type": "focusout", "target": "TEXTAREA", "defaultPrevented": false}
+{"t": 63588.3, "type": "edit-editor-closed"}
+{"t": 63588.8, "type": "ipc", "cmd": "agent_run_once"}
+{"t": 63609.6, "type": "keydown:after-react", "key": "Enter", "keyCode": 13, "isComposing": false, "defaultPrevented": true}
+{"t": 63609.8, "type": "keyup", "target": "BODY*", "key": "Enter", "code": "Enter", "keyCode": 13, "isComposing": false, "shift": false, "repeat": false, "defaultPrevented": false}

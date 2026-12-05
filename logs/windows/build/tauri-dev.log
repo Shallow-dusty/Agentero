@@ -1,0 +1,1922 @@
+Already up to date
+Done in 391ms using pnpm v11.5.3
+$ tauri "dev"
+     Running BeforeDevCommand (`pnpm cli:bundle && pnpm dictionary:stage && pnpm pdfium:stage && pnpm adapters:stage && pnpm dev`)
+$ node scripts/prepare-bundled-cli.mjs
+[prepare-bundled-cli] cargo build -p agentero-cli
+   Compiling tesseract-rs v0.4.2 (https://github.com/poco-ai/tesseract-rs?rev=68f4c23633ad372742ca67581c98728583c23a40#68f4c236)
+   Compiling liteparse v2.21.3
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling agentero-core v0.19.4 (C:\Users\Administrator\repos\Agentero-1331\crates\agentero-core)
+   Compiling agentero-node v0.19.3 (C:\Users\Administrator\repos\Agentero-1331\crates\agentero-node)
+   Compiling agentero-mcp v0.19.4 (C:\Users\Administrator\repos\Agentero-1331\crates\agentero-mcp)
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling agentero-cli v0.19.4 (C:\Users\Administrator\repos\Agentero-1331\cli)
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 05s
+[prepare-bundled-cli] C:\Users\Administrator\repos\Agentero-1331\target\debug\agentero-cli.exe → C:\Users\Administrator\repos\Agentero-1331\src-tauri\cli\agentero-cli.exe
+$ node scripts/prepare-dictionary.mjs
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+[dictionary] verified 770611 ECDICT entries + 149 AI terms (75.4 MB)
+$ node scripts/prepare-pdfium.mjs
+[prepare-pdfium] C:\Users\Administrator\repos\Agentero\src-tauri\pdfium\pdfium.dll → C:\Users\Administrator\repos\Agentero-1331\src-tauri\pdfium\pdfium.dll (7107072 bytes)
+$ node scripts/prepare-adapters.mjs
+[prepare-adapters] C:\Users\Administrator\repos\Agentero-1331\src-tauri\adapters\manifest.json is current (pinned versions staged); use --force to restage
+$ vite
+
+  VITE v7.3.7  ready in 8776 ms
+
+  ➜  Local:   http://localhost:1420/
+  ➜  Network: http://172.16.255.2:1420/
+  ➜  Network: http://172.29.192.1:1420/
+     Running DevCommand (`cargo  run --no-default-features --features desktop --color always --`)
+        Info Watching C:\Users\Administrator\repos\Agentero-1331\src-tauri for changes...
+        Info Watching C:\Users\Administrator\repos\Agentero-1331\crates\agentero-core for changes...
+        Info Watching C:\Users\Administrator\repos\Agentero-1331\crates\agentero-mcp for changes...
+ Downloading 0 crates                                     
+                                                            
+  Downloaded wry v0.57.2
+ Downloading 0 crates                                     
+                                                            
+  Downloaded 1 crate (217.2KiB) in 1.95s
+   Compiling proc-macro2 v1.0.107
+   Compiling serde_core v1.0.229
+   Compiling fnv v1.0.7
+   Compiling windows-sys v0.61.2
+   Compiling smallvec v1.15.2
+   Compiling ident_case v1.0.1
+                                                            
+   Compiling log v0.4.33
+                                                            
+   Compiling serde v1.0.229
+                                                            
+   Compiling writeable v0.6.4
+                                                            
+   Compiling litemap v0.8.2
+                                                            
+   Compiling bitflags v2.13.1
+                                                            
+   Compiling serde_json v1.0.151
+                                                            
+   Compiling convert_case v0.10.0
+                                                            
+   Compiling unicode-xid v0.2.6
+                                                            
+   Compiling winnow v1.0.4
+                                                            
+   Compiling typeid v1.0.3
+                                                            
+   Compiling glob v0.3.4
+                                                            
+   Compiling erased-serde v0.4.10
+                                                            
+   Compiling quote v1.0.47
+                                                            
+   Compiling semver v1.0.28
+                                                            
+   Compiling syn v2.0.119
+                                                            
+   Compiling syn v3.0.3
+                                                            
+   Compiling string_cache_codegen v0.6.1
+                                                            
+   Compiling toml_parser v1.1.3+spec-1.1.0
+                                                            
+   Compiling toml_writer v1.1.2+spec-1.1.0
+                                                            
+   Compiling parking_lot_core v0.9.12
+                                                            
+   Compiling alloc-no-stdlib v3.0.0
+                                                            
+   Compiling parking_lot v0.12.5
+                                                            
+   Compiling alloc-stdlib v0.3.0
+                                                            
+   Compiling web_atoms v0.2.5
+                                                            
+   Compiling string_cache v0.9.0
+                                                            
+   Compiling synstructure v0.13.2
+                                                            
+   Compiling synstructure v0.14.0
+                                                            
+   Compiling darling_core v0.23.0
+                                                            
+   Compiling brotli-decompressor v6.2.0
+                                                            
+   Compiling serde_spanned v1.1.1
+                                                            
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+                                                            
+   Compiling uuid v1.24.0
+                                                            
+   Compiling zerofrom-derive v0.1.7
+                                                            
+   Compiling phf_macros v0.13.1
+                                                            
+   Compiling derive_more-impl v2.1.1
+                                                            
+   Compiling cssparser-macros v0.7.0
+                                                            
+   Compiling serde_derive v1.0.229
+                                                            
+   Compiling yoke-derive v0.8.4
+                                                            
+   Compiling zerovec-derive v0.11.7
+                                                            
+   Compiling displaydoc v0.2.7
+                                                            
+   Compiling thiserror-impl v2.0.20
+   Compiling zerofrom v0.1.8
+                                                            
+   Compiling phf v0.13.1
+                                                            
+   Compiling darling_macro v0.23.0
+                                                            
+   Compiling yoke v0.8.4
+                                                            
+   Compiling thiserror v2.0.20
+                                                            
+   Compiling brotli v9.1.1
+                                                            
+   Compiling zerovec v0.11.9
+                                                            
+   Compiling zerotrie v0.2.5
+                                                            
+   Compiling tinystr v0.8.5
+                                                            
+   Compiling potential_utf v0.1.5
+                                                            
+   Compiling darling v0.23.0
+                                                            
+   Compiling toml v1.1.4+spec-1.1.0
+                                                            
+   Compiling indexmap v1.9.3
+                                                            
+   Compiling icu_locale_core v2.4.0
+                                                            
+   Compiling icu_collections v2.4.0
+                                                            
+   Compiling serde_with_macros v3.21.0
+                                                            
+   Compiling icu_provider v2.4.0
+                                                            
+   Compiling ctor v1.0.13
+                                                            
+   Compiling icu_properties v2.4.0
+                                                            
+   Compiling icu_normalizer v2.4.0
+                                                            
+   Compiling camino v1.2.5
+                                                            
+   Compiling markup5ever v0.39.0
+                                                            
+   Compiling derive_more v2.1.1
+                                                            
+   Compiling idna_adapter v1.2.2
+                                                            
+   Compiling cssparser v0.37.0
+                                                            
+   Compiling idna v1.1.0
+                                                            
+   Compiling serde_derive_internals v0.29.1
+                                                            
+   Compiling winapi-util v0.1.11
+                                                            
+   Compiling url v2.5.8
+                                                            
+   Compiling rustc_version v0.4.1
+                                                            
+   Compiling regex-automata v0.4.18
+                                                            
+   Compiling schemars v0.8.22
+                                                            
+   Compiling heck v0.5.0
+                                                            
+   Compiling hashbrown v0.12.3
+                                                            
+   Compiling selectors v0.38.0
+                                                            
+   Compiling same-file v1.0.6
+                                                            
+   Compiling schemars_derive v0.8.22
+                                                            
+   Compiling html5ever v0.39.0
+                                                            
+   Compiling cargo-platform v0.1.9
+                                                            
+   Compiling jsonptr v0.7.1
+                                                            
+   Compiling cfb v0.14.0
+                                                            
+   Compiling regex v1.13.1
+                                                            
+   Compiling time v0.3.55
+                                                            
+   Compiling quick-xml v0.41.0
+                                                            
+   Compiling tauri-utils v2.10.2
+                                                            
+   Compiling infer v0.22.0
+                                                            
+   Compiling serde-untagged v0.1.9
+                                                            
+   Compiling urlpattern v0.6.0
+                                                            
+   Compiling dom_query v0.28.0
+                                                            
+   Compiling json-patch v4.2.0
+                                                            
+   Compiling cargo_metadata v0.19.2
+                                                            
+   Compiling walkdir v2.5.0
+                                                            
+   Compiling plist v1.10.0
+                                                            
+   Compiling serde_with v3.21.0
+                                                            
+   Compiling windows-strings v0.5.1
+                                                            
+   Compiling windows-result v0.4.1
+                                                            
+   Compiling getrandom v0.3.4
+                                                            
+   Compiling chrono v0.4.45
+                                                            
+   Compiling slab v0.4.12
+                                                            
+   Compiling zerocopy-derive v0.8.56
+                                                            
+   Compiling utf16_iter v1.0.5
+                                                            
+   Compiling write16 v1.0.0
+                                                            
+   Compiling mio v1.2.2
+                                                            
+   Compiling socket2 v0.6.5
+                                                            
+   Compiling tokio-macros v2.7.2
+                                                            
+   Compiling rustls v0.23.46
+                                                            
+   Compiling tokio v1.54.1
+                                                            
+   Compiling vswhom-sys v0.1.3
+                                                            
+   Compiling zerocopy v0.8.56
+                                                            
+   Compiling generic-array v0.14.7
+                                                            
+   Compiling windows-interface v0.59.3
+                                                            
+   Compiling tracing-attributes v0.1.31
+                                                            
+   Compiling windows-implement v0.60.2
+                                                            
+   Compiling vswhom v0.1.0
+                                                            
+   Compiling embed-resource v3.0.11
+                                                            
+   Compiling dirs-sys v0.5.0
+                                                            
+   Compiling dirs v7.0.0
+                                                            
+   Compiling tauri-winres v0.3.6
+                                                            
+   Compiling cargo_toml v1.0.1
+                                                            
+   Compiling static_vcruntime v3.0.0
+                                                            
+   Compiling tracing v0.1.44
+                                                            
+   Compiling futures-io v0.3.33
+                                                            
+   Compiling rand_core v0.6.4
+                                                            
+   Compiling windows-core v0.62.2
+                                                            
+   Compiling crypto-common v0.1.7
+                                                            
+   Compiling half v2.7.1
+                                                            
+   Compiling futures-macro v0.3.33
+                                                            
+   Compiling windows-threading v0.2.1
+                                                            
+   Compiling windows-future v0.3.2
+                                                            
+   Compiling tauri-plugin v2.7.2
+                                                            
+   Compiling tauri-build v2.7.4
+                                                            
+   Compiling futures-util v0.3.33
+                                                            
+   Compiling cookie v0.18.3
+                                                            
+   Compiling windows-numerics v0.3.1
+                                                            
+   Compiling windows-collections v0.3.2
+                                                            
+   Compiling specta v2.0.0-rc.25
+                                                            
+   Compiling raw-window-handle v0.6.2
+                                                            
+   Compiling windows v0.62.2
+                                                            
+   Compiling specta-macros v2.0.0-rc.25
+                                                            
+   Compiling crossbeam-channel v0.5.16
+                                                            
+   Compiling webview2-com-sys v0.39.1
+                                                            
+   Compiling ahash v0.8.12
+                                                            
+   Compiling windows-registry v0.6.1
+                                                            
+   Compiling dpi v0.1.2
+                                                            
+   Compiling block-buffer v0.10.4
+                                                            
+   Compiling webview2-com-macros v0.8.1
+                                                            
+   Compiling tauri v2.12.5
+                                                            
+   Compiling windows-version v0.1.7
+                                                            
+   Compiling digest v0.10.7
+                                                            
+   Compiling tokio-util v0.7.19
+                                                            
+   Compiling png v0.18.1
+                                                            
+   Compiling tauri-runtime v2.12.2
+                                                            
+   Compiling wry v0.57.2
+                                                            
+   Compiling ico v0.6.0
+                                                            
+   Compiling sha2 v0.10.9
+                                                            
+   Compiling muda v0.20.0
+                                                            
+   Compiling tauri-runtime-wry v2.12.3
+                                                            
+   Compiling arrow-buffer v60.2.0
+                                                            
+   Compiling softbuffer v0.4.8
+                                                            
+   Compiling tauri-codegen v2.7.4
+                                                            
+   Compiling block-padding v0.3.3
+                                                            
+   Compiling keyboard-types v0.8.3
+                                                            
+   Compiling serialize-to-javascript-impl v0.1.2
+                                                            
+   Compiling arrow-schema v60.2.0
+                                                            
+   Compiling serialize-to-javascript v0.1.2
+                                                            
+   Compiling arrow-data v60.2.0
+                                                            
+   Compiling tauri-macros v2.7.4
+                                                            
+   Compiling inout v0.1.4
+                                                            
+   Compiling h2 v0.4.20
+                                                            
+   Compiling window-vibrancy v0.8.1
+                                                            
+   Compiling serde_repr v0.1.21
+                                                            
+   Compiling windows-link v0.1.3
+                                                            
+   Compiling hyper v1.11.0
+                                                            
+   Compiling ureq v3.3.0
+                                                            
+   Compiling arrow-array v60.2.0
+                                                            
+   Compiling cipher v0.4.4
+                                                            
+   Compiling equator-macro v0.4.2
+                                                            
+   Compiling compression-core v0.4.32
+                                                            
+   Compiling compression-codecs v0.4.38
+                                                            
+   Compiling hyper-util v0.1.20
+                                                            
+   Compiling tokio-rustls v0.26.4
+                                                            
+   Compiling equator v0.4.2
+                                                            
+   Compiling tower v0.5.3
+                                                            
+   Compiling aligned-vec v0.6.4
+                                                            
+   Compiling async-compression v0.4.43
+                                                            
+   Compiling windows-strings v0.4.2
+                                                            
+   Compiling windows-result v0.3.4
+                                                            
+   Compiling serde_urlencoded v0.7.1
+                                                            
+   Compiling windows_x86_64_msvc v0.53.1
+                                                            
+   Compiling parking v2.2.1
+                                                            
+   Compiling tower-http v0.6.11
+   Compiling v_frame v0.3.9
+                                                            
+   Compiling hyper-rustls v0.27.9
+                                                            
+   Compiling arrow-cmp v60.2.0
+                                                            
+   Compiling ref-cast-impl v1.0.26
+                                                            
+   Compiling anstyle-wincon v3.0.11
+                                                            
+   Compiling arrow-select v60.2.0
+                                                            
+   Compiling ref-cast v1.0.26
+                                                            
+   Compiling zopfli v0.8.3
+                                                            
+   Compiling rustls-platform-verifier v0.7.0
+                                                            
+   Compiling anstyle-query v1.1.5
+                                                            
+   Compiling profiling-procmacros v1.0.18
+                                                            
+   Compiling arg_enum_proc_macro v0.3.4
+                                                            
+   Compiling jiff-tzdb v0.1.9
+                                                            
+   Compiling anstream v1.0.0
+                                                            
+   Compiling jiff-tzdb-platform v0.1.3
+                                                            
+   Compiling reqwest v0.13.4
+   Compiling profiling v1.0.18
+                                                            
+   Compiling zip v9.1.3
+                                                            
+   Compiling windows-targets v0.53.5
+                                                            
+   Compiling av1-grain v0.2.5
+                                                            
+   Compiling liteparse-pdfium-sys v1.15.0
+                                                            
+   Compiling av-scenechange v0.14.1
+                                                            
+   Compiling markup5ever v0.38.0
+                                                            
+   Compiling ttf-parser v0.25.1
+                                                            
+   Compiling kurbo v0.11.3
+                                                            
+   Compiling concurrent-queue v2.5.0
+                                                            
+   Compiling num-derive v0.4.2
+                                                            
+   Compiling darling_core v0.20.11
+                                                            
+   Compiling tao v0.37.2
+                                                            
+   Compiling simd_helpers v0.1.0
+                                                            
+   Compiling raw-cpuid v11.6.0
+                                                            
+   Compiling icu_locale_fallback_data v2.4.0
+                                                            
+   Compiling windows_x86_64_msvc v0.48.5
+                                                            
+   Compiling jiff-core v0.1.0
+                                                            
+   Compiling rustybuzz v0.18.0
+                                                            
+   Compiling webview2-com v0.39.1
+                                                            
+   Compiling pulp v0.22.3
+                                                            
+   Compiling jiff v0.2.35
+                                                            
+   Compiling rav1e v0.8.1
+                                                            
+   Compiling darling_macro v0.20.11
+                                                            
+   Compiling clap_builder v4.6.6
+                                                            
+   Compiling tesseract-rs v0.4.2 (https://github.com/poco-ai/tesseract-rs?rev=68f4c23633ad372742ca67581c98728583c23a40#68f4c236)
+                                                            
+   Compiling svgtypes v0.15.3
+                                                            
+   Compiling arrow-ord v60.2.0
+                                                            
+   Compiling windows-sys v0.60.2
+                                                            
+   Compiling fontdb v0.22.0
+                                                            
+   Compiling libduckdb-sys v1.20001.0
+                                                            
+   Compiling event-listener v5.4.2
+                                                            
+   Compiling futures-lite v2.6.1
+                                                            
+   Compiling windows-core v0.61.2
+                                                            
+   Compiling aes v0.8.4
+                                                            
+   Compiling cbc v0.1.2
+                                                            
+   Compiling ecb v0.1.2
+                                                            
+   Compiling md-5 v0.10.6
+                                                            
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+                                                            
+   Compiling tauri-plugin-fs v2.5.1
+                                                            
+   Compiling clap_derive v4.6.4
+                                                            
+   Compiling darling_core v0.24.1
+                                                            
+   Compiling serde_derive_internals v0.30.0
+                                                            
+   Compiling simplecss v0.2.2
+                                                            
+   Compiling winapi v0.3.9
+                                                            
+   Compiling rustix v1.1.4
+                                                            
+   Compiling tiff v0.11.3
+                                                            
+   Compiling clap v4.6.6
+                                                            
+   Compiling exr v1.74.2
+                                                            
+   Compiling fluent-uri v0.3.2
+                                                            
+   Compiling schemars_derive v1.2.2
+                                                            
+   Compiling usvg v0.44.0
+                                                            
+   Compiling darling_macro v0.24.1
+                                                            
+   Compiling publicsuffix v2.3.0
+                                                            
+   Compiling lopdf v0.42.0
+                                                            
+   Compiling arrow-cast v60.2.0
+                                                            
+   Compiling ravif v0.13.0
+                                                            
+   Compiling event-listener-strategy v0.5.4
+                                                            
+   Compiling darling v0.20.11
+                                                            
+   Compiling tiny-skia v0.11.4
+                                                            
+   Compiling html5ever v0.38.0
+                                                            
+   Compiling xml5ever v0.38.0
+                                                            
+   Compiling arrow-string v60.2.0
+                                                            
+   Compiling arrow-arith v60.2.0
+                                                            
+   Compiling arrow-row v60.2.0
+                                                            
+   Compiling tempfile v3.27.0
+                                                            
+   Compiling tauri-plugin-deep-link v2.4.9
+                                                            
+   Compiling hashbrown v0.14.5
+                                                            
+   Compiling futures-executor v0.3.33
+                                                            
+   Compiling ppv-lite86 v0.2.21
+                                                            
+   Compiling rand_core v0.9.5
+                                                            
+   Compiling strum_macros v0.27.2
+                                                            
+   Compiling curve25519-dalek v4.1.3
+                                                            
+   Compiling errno v0.3.14
+                                                            
+   Compiling async-io v2.6.0
+                                                            
+   Compiling icu_locale_data v2.4.0
+                                                            
+   Compiling icu_collator_data v2.4.0
+                                                            
+   Compiling uuid-simd v0.8.0
+                                                            
+   Compiling rand_chacha v0.9.0
+                                                            
+   Compiling image v0.25.10
+                                                            
+   Compiling hashlink v0.9.1
+                                                            
+   Compiling futures v0.3.33
+                                                            
+   Compiling arrow v60.2.0
+                                                            
+   Compiling resvg v0.44.0
+                                                            
+   Compiling markup5ever_rcdom v0.38.0+unofficial
+                                                            
+   Compiling strum v0.27.2
+                                                            
+   Compiling derive_builder_core v0.20.2
+                                                            
+   Compiling windows-targets v0.48.5
+                                                            
+   Compiling icu_locale_fallback v2.4.0
+                                                            
+   Compiling async-channel v2.5.0
+                                                            
+   Compiling liteparse-pdfium v1.15.0
+                                                            
+   Compiling schemars v1.2.2
+                                                            
+   Compiling darling v0.24.1
+                                                            
+   Compiling cookie_store v0.22.1
+                                                            
+   Compiling referencing v0.33.0
+                                                            
+   Compiling polling v3.11.0
+                                                            
+   Compiling windows-threading v0.1.0
+                                                            
+   Compiling piper v0.2.5
+                                                            
+   Compiling sha1 v0.10.7
+                                                            
+   Compiling tauri-plugin-updater v2.14.1
+                                                            
+   Compiling tauri-plugin-window-state v2.4.1
+                                                            
+   Compiling tauri-plugin-process v2.3.1
+                                                            
+   Compiling tauri-plugin-log v2.9.0
+                                                            
+   Compiling tauri-plugin-better-auth v0.1.2
+                                                            
+   Compiling tauri-plugin-dialog v2.7.2
+                                                            
+   Compiling tauri-plugin-opener v2.5.4
+                                                            
+   Compiling universal-hash v0.5.1
+   Compiling strum_macros v0.28.0
+   Compiling email_address v0.2.10
+   Compiling mediatype v0.21.0
+                                                            
+   Compiling async-trait v0.1.92
+                                                            
+   Compiling curve25519-dalek-derive v0.1.1
+                                                            
+   Compiling pin-project-internal v1.1.13
+                                                            
+   Compiling keyring-core v1.0.1
+                                                            
+   Compiling opaque-debug v0.3.1
+                                                            
+   Compiling rfd v0.16.0
+                                                            
+   Compiling ciborium-io v0.2.2
+                                                            
+   Compiling async-task v4.7.1
+                                                            
+   Compiling zstd-safe v8.2.0
+                                                            
+   Compiling rmcp v3.10.0
+                                                            
+   Compiling pulldown-cmark v0.13.6
+                                                            
+   Compiling pin-project v1.1.13
+                                                            
+   Compiling dom_smoothie v0.18.0
+                                                            
+   Compiling jsonschema v0.33.0
+                                                            
+   Compiling blocking v1.6.2
+   Compiling ciborium-ll v0.2.2
+                                                            
+   Compiling liteparse v2.21.3
+                                                            
+   Compiling strum v0.28.0
+                                                            
+   Compiling windows-native-keyring-store v1.1.0
+                                                            
+   Compiling poly1305 v0.8.0
+                                                            
+   Compiling feed-rs v2.4.0
+                                                            
+   Compiling windows-future v0.2.1
+                                                            
+   Compiling fs2 v0.4.3
+                                                            
+   Compiling reqwest v0.12.28
+                                                            
+   Compiling rmcp-macros v3.10.0
+                                                            
+   Compiling derive_builder_macro v0.20.2
+                                                            
+   Compiling rusqlite v0.32.1
+                                                            
+   Compiling windows-sys v0.48.0
+                                                            
+   Compiling htmd v0.5.5
+                                                            
+   Compiling rand v0.9.5
+                                                            
+   Compiling windows-collections v0.2.0
+                                                            
+   Compiling windows-numerics v0.2.0
+                                                            
+   Compiling windows-registry v0.5.3
+                                                            
+   Compiling salsa20 v0.10.2
+                                                            
+   Compiling dirs v6.0.0
+                                                            
+   Compiling sse-stream v0.2.5
+                                                            
+   Compiling tokio-stream v0.1.19
+                                                            
+   Compiling aead v0.5.2
+                                                            
+   Compiling unic-langid-impl v0.9.6
+                                                            
+   Compiling quick-xml v0.38.4
+                                                            
+   Compiling open v5.4.1
+                                                            
+   Compiling unscanny v0.1.0
+                                                            
+   Compiling fixedbitset v0.5.7
+                                                            
+   Compiling unsafe-libyaml v0.2.11
+                                                            
+   Compiling signature v2.2.0
+                                                            
+   Compiling utf-8 v0.7.6
+                                                            
+   Compiling data-encoding v2.11.1
+                                                            
+   Compiling ed25519 v2.2.3
+                                                            
+   Compiling citationberg v0.7.0
+                                                            
+   Compiling serde_yaml v0.9.34+deprecated
+                                                            
+   Compiling tungstenite v0.26.2
+                                                            
+   Compiling futures-concurrency v7.7.1
+                                                            
+   Compiling axum v0.8.9
+                                                            
+   Compiling unic-langid v0.9.6
+                                                            
+   Compiling icu_locale v2.4.0
+                                                            
+   Compiling crypto_secretbox v0.1.1
+                                                            
+   Compiling windows v0.61.3
+                                                            
+   Compiling notify v6.1.1
+                                                            
+   Compiling icu_collator v2.4.0
+                                                            
+   Compiling derive_builder v0.20.2
+                                                            
+   Compiling async-process v2.5.0
+                                                            
+   Compiling keyring v4.2.0
+                                                            
+   Compiling agent-client-protocol-schema v1.19.0
+                                                            
+   Compiling ciborium v0.2.2
+                                                            
+   Compiling file-id v0.2.3
+                                                            
+   Compiling agentero v0.19.4 (C:\Users\Administrator\repos\Agentero-1331\src-tauri)
+                                                            
+   Compiling specta-typescript v0.0.12
+                                                            
+   Compiling specta-serde v0.0.12
+                                                            
+   Compiling specta-util v0.0.12
+                                                            
+   Compiling webpki-roots v0.26.11
+                                                            
+   Compiling rtex-dl v0.0.6 (https://github.com/HenryXiaoYang/realtime-tex?tag=v0.0.6#98b40be2)
+                                                            
+   Compiling tauri-specta-macros v2.0.0-rc.25
+                                                            
+   Compiling os_info v3.15.0
+                                                            
+   Compiling agent-client-protocol-derive v5.4.0
+                                                            
+   Compiling fern v0.7.1
+                                                            
+   Compiling minisign-verify v0.3.0
+                                                            
+   Compiling roman-numerals-rs v3.1.0
+                                                            
+   Compiling shell-words v1.1.1
+                                                            
+   Compiling hayagriva v0.10.1
+                                                            
+   Compiling agent-client-protocol v5.4.0
+                                                            
+   Compiling rtex-core v0.0.6 (https://github.com/HenryXiaoYang/realtime-tex?tag=v0.0.6#98b40be2)
+                                                            
+   Compiling posthog-rs v0.23.2
+                                                            
+   Compiling tauri-specta v2.0.0-rc.25
+                                                            
+   Compiling tokio-tungstenite v0.26.2
+                                                            
+   Compiling notify-debouncer-full v0.3.2
+                                                            
+   Compiling zstd v0.14.3
+                                                            
+   Compiling tauri-plugin-single-instance v2.4.3
+                                                            
+   Compiling crypto_box v0.9.1
+                                                            
+   Compiling ed25519-dalek v2.2.0
+                                                            
+   Compiling fontdb v0.23.0
+                                                            
+   Compiling duckdb v1.20001.0
+                                                            
+   Compiling agentero-core v0.19.4 (C:\Users\Administrator\repos\Agentero-1331\crates\agentero-core)
+                                                            
+   Compiling agentero-mcp v0.19.4 (C:\Users\Administrator\repos\Agentero-1331\crates\agentero-mcp)
+                                                            
+warning: function `remote_triple` is never used
+   --> src-tauri\src\integration\remote\commands.rs:356:4
+    |
+356 | fn remote_triple(os: &str, arch: &str) -> Option<&'static str> {
+    |    ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+                                                            
+warning: `agentero` (lib) generated 1 warning
+                                                            
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20m 14s
+     Running `C:\Users\Administrator\repos\Agentero-1331\target\debug\agentero.exe`
+[2026-12-05][17:44:59][INFO][agentero::agent] ACP process-tree wrapper: \\?\C:\Users\Administrator\repos\Agentero-1331\target\debug\cli\agentero-cli.exe
+[2026-12-05][17:44:59][INFO][agentero::layout::model_assets] startup layout model download job=a2724726-34c1-4748-85ae-ab90107bf3e1
+[2026-12-05][17:44:59][INFO][agentero::layout::model_assets] downloading layout model from modelscope (https://www.modelscope.cn/models/greatv/oar-ocr/resolve/master/pp-doclayoutv3.onnx)
+[2026-12-05][17:44:59][INFO][agentero::op] op start app_ready debug=true
+[2026-12-05][17:45:03][INFO][agentero::layout::model_assets] layout model ready path=C:\Users\Administrator\AppData\Local\agentero\models\pp-doclayoutv3.onnx source=modelscope size=129955811
+[2026-12-05][17:45:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=entry ms=7440
+[2026-12-05][17:45:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op start frontend_boot
+[2026-12-05][17:45:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=settings ms=7483
+[2026-12-05][17:45:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=theme ms=7484
+[2026-12-05][17:45:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=i18n ms=7484
+[2026-12-05][17:45:06][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] logger: attachConsole ready
+[2026-12-05][17:45:12][DEBUG][agentero::connector] set_vault handle=(none)
+[2026-12-05][17:45:12][INFO][agentero::op] op start connector_set_enabled enabled=false
+[2026-12-05][17:45:12][INFO][agentero::op] op end connector_set_enabled ok=true duration_ms=0 enabled=false listening=false port=23119
+[2026-12-05][17:45:12][INFO][agentero::op] op start mcp_set_enabled enabled=false
+[2026-12-05][17:45:12][INFO][agentero::op] op end mcp_set_enabled ok=true duration_ms=0 enabled=false listening=false port=8765
+[2026-12-05][17:45:12][INFO][agentero::op] op start fs_watch_stop
+[2026-12-05][17:45:12][INFO][agentero::op] op end fs_watch_stop ok=true duration_ms=0
+[2026-12-05][17:45:12][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] boot stage=app-module ms=13061
+[2026-12-05][17:45:12][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op end frontend_boot ok=true duration_ms=13064 window=main
+[2026-12-05][17:45:13][DEBUG][agentero::acp::stdio] Pi Stdin: initialize
+[2026-12-05][17:45:13][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="2695ca64-c792-430a-a028-6fd7d9d16bf6")
+[2026-12-05][17:46:45][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:46:45][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:46:45][INFO][agentero::op] op start graph_rebuild
+[2026-12-05][17:46:45][INFO][agentero::op] op end graph_rebuild ok=true duration_ms=23
+[2026-12-05][17:46:45][DEBUG][agentero::connector] set_vault handle=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op start fs_watch_start path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op start vault_allow_fs_scope path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=0 path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op start vault_hold path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op end vault_hold ok=true duration_ms=0 path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op start vault_tree_build vault=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op start paper_list
+[2026-12-05][17:46:45][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=1 vault=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][agentero::op] op end paper_list ok=true duration_ms=2 count=0
+[2026-12-05][17:46:45][INFO][agentero::op] op start vault_ensure path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op start ensureVault path=C:\Users\Administrator\repos\ime-1331\vault locale=en
+[2026-12-05][17:46:45][INFO][agentero::cli] vault mailboxes now ["\\\\?\\C:\\Users\\Administrator\\repos\\ime-1331\\vault"]
+[2026-12-05][17:46:45][INFO][agentero::op] op end vault_ensure ok=true duration_ms=42 path=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:45][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:13] op end ensureVault ok=true duration_ms=47 path=C:\Users\Administrator\repos\ime-1331\vault locale=en
+[2026-12-05][17:46:46][INFO][agentero::op] op start vault_tree_build vault=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:46][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=2 vault=C:\Users\Administrator\repos\ime-1331\vault
+[2026-12-05][17:46:46][INFO][agentero::op] op start agent_list_sessions agent_id=catalog-pi
+[2026-12-05][17:46:46][DEBUG][agentero::acp::stdio] Pi Stdin: initialize
+[2026-12-05][17:46:46][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="0cbf9a21-98a0-45da-9a5c-af19ef9cb76c")
+[2026-12-05][17:46:46][DEBUG][agentero::agent] agent=catalog-pi query connection ready cwd=C:\Users\Administrator\repos\ime-1331\vault list=true load=true delete=true
+[2026-12-05][17:46:46][DEBUG][agentero::acp::stdio] Pi Stdin: session/list
+[2026-12-05][17:46:46][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="493f685f-8b74-477f-a259-6b1ff64cb865")
+[2026-12-05][17:46:46][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=205 agent_id=catalog-pi agent_id=catalog-pi supported=true sessions=0 truncated=false
+[2026-12-05][17:46:46][INFO][agentero::op] op start graph_apply
+[2026-12-05][17:46:46][INFO][agentero::op] op end graph_apply ok=true duration_ms=40
+[2026-12-05][17:46:46][DEBUG][agentero::acp::stdio] Pi Stdin: initialize
+[2026-12-05][17:46:47][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="b2288685-e966-4920-811d-b649be2e5ee0")
+[2026-12-05][17:46:47][DEBUG][agentero::acp::stdio] Pi Stdin: session/new
+[2026-12-05][17:46:47][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="7de0681f-dfcb-416b-a20c-9b9ae71ba4da")
+[2026-12-05][17:46:47][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:47][DEBUG][agentero::agent] agent=catalog-pi warm slot published session=01a24750-cddc-7378-9bf3-88878c8b7879
+[2026-12-05][17:46:47][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:47][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=30 images=0
+[2026-12-05][17:46:53][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=30 images=0 session_id=74de85b6-52d6-452f-ae89-9a8ba0cf87a1 agent_id=catalog-pi accepted=true
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:46:53][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="909d66f6-9ba9-4c0b-802d-881d2b35a5fb")
+[2026-12-05][17:46:53][INFO][agentero::op] op end agent_run_session session_id=74de85b6-52d6-452f-ae89-9a8ba0cf87a1 agent_id=catalog-pi
+[2026-12-05][17:47:40][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:47:40][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:47:58][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:47:58][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:48:16][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=5 images=0
+[2026-12-05][17:48:16][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=5 images=0 session_id=be839528-348f-43b9-af32-bd5c30f6ba7f agent_id=catalog-pi accepted=true
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:16][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:17][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="39f3dad2-2c6a-43d6-95e3-7da8cb803f09")
+[2026-12-05][17:48:17][INFO][agentero::op] op end agent_run_session session_id=be839528-348f-43b9-af32-bd5c30f6ba7f agent_id=catalog-pi
+[2026-12-05][17:48:28][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=2 images=0
+[2026-12-05][17:48:28][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=2 images=0 session_id=25975bc6-97ec-45d6-83a7-e32264fec0c8 agent_id=catalog-pi accepted=true
+[2026-12-05][17:48:28][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:48:28][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:29][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="323b8dc8-cadb-46c4-ae03-1fa4de6d9c8c")
+[2026-12-05][17:48:29][INFO][agentero::op] op end agent_run_session session_id=25975bc6-97ec-45d6-83a7-e32264fec0c8 agent_id=catalog-pi
+[2026-12-05][17:48:39][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=2 images=0
+[2026-12-05][17:48:39][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=2 images=0 session_id=73458ff3-9c82-4f0b-aa07-8eddbba52b69 agent_id=catalog-pi accepted=true
+[2026-12-05][17:48:39][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:48:39][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:40][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:48:41][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="ffda956c-7a2c-4bbd-827f-9f7900c952ad")
+[2026-12-05][17:48:41][INFO][agentero::op] op end agent_run_session session_id=73458ff3-9c82-4f0b-aa07-8eddbba52b69 agent_id=catalog-pi
+[2026-12-05][17:48:53][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:48:53][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:48:59][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=2 images=0
+[2026-12-05][17:48:59][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=2 images=0 session_id=b7a5e926-c986-436f-b390-19ed394b6178 agent_id=catalog-pi accepted=true
+[2026-12-05][17:48:59][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:48:59][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:49:00][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="f5e7dda2-78db-4845-887c-e578a4fce68c")
+[2026-12-05][17:49:00][INFO][agentero::op] op end agent_run_session session_id=b7a5e926-c986-436f-b390-19ed394b6178 agent_id=catalog-pi
+[2026-12-05][17:49:40][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:49:40][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:50:22][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:50:22][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:50:30][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=5 images=0
+[2026-12-05][17:50:30][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=5 images=0 session_id=17c9acbd-17e0-4582-af92-61d6dfc41dae agent_id=catalog-pi accepted=true
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:30][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:31][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:31][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:31][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:31][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:31][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="63241b54-3da6-41ab-86f7-faaaa15eaef1")
+[2026-12-05][17:50:31][INFO][agentero::op] op end agent_run_session session_id=17c9acbd-17e0-4582-af92-61d6dfc41dae agent_id=catalog-pi
+[2026-12-05][17:50:37][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:50:37][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:50:41][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=5 images=0
+[2026-12-05][17:50:41][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=5 images=0 session_id=64cf5994-23c9-49cd-b1d1-5819b3270b1b agent_id=catalog-pi accepted=true
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:41][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:42][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:42][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:42][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="ebce0dff-14f5-404d-8458-1146e262051e")
+[2026-12-05][17:50:42][INFO][agentero::op] op end agent_run_session session_id=64cf5994-23c9-49cd-b1d1-5819b3270b1b agent_id=catalog-pi
+[2026-12-05][17:50:51][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:50:51][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:50:55][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=2 images=0
+[2026-12-05][17:50:55][INFO][agentero::op] op end agent_run_once ok=true duration_ms=11 agent_id=catalog-pi prompt_len=2 images=0 session_id=b1f227c3-fae0-465c-8655-2bef61eb76b3 agent_id=catalog-pi accepted=true
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:55][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:50:56][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="4fa10133-4d3e-43ab-8829-bf3d2ac074f9")
+[2026-12-05][17:50:56][INFO][agentero::op] op end agent_run_session session_id=b1f227c3-fae0-465c-8655-2bef61eb76b3 agent_id=catalog-pi
+[2026-12-05][17:51:10][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=2 images=0
+[2026-12-05][17:51:10][INFO][agentero::op] op end agent_run_once ok=true duration_ms=18 agent_id=catalog-pi prompt_len=2 images=0 session_id=ce9da332-459f-4d60-94f5-b38295813e50 agent_id=catalog-pi accepted=true
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:10][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:11][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="b81a0696-0d4f-49e5-92ce-640c875074ea")
+[2026-12-05][17:51:11][INFO][agentero::op] op end agent_run_session session_id=ce9da332-459f-4d60-94f5-b38295813e50 agent_id=catalog-pi
+[2026-12-05][17:51:20][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:51:20][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:51:36][INFO][agentero::op] op start agent_run_once agent_id=catalog-pi prompt_len=2 images=0
+[2026-12-05][17:51:36][INFO][agentero::op] op end agent_run_once ok=true duration_ms=8 agent_id=catalog-pi prompt_len=2 images=0 session_id=e747c4b8-4ae1-4100-9da0-ea14e8cfe750 agent_id=catalog-pi accepted=true
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdin: session/prompt
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:36][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:37][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:37][DEBUG][agentero::acp::stdio] Pi Stdout: session/update
+[2026-12-05][17:51:37][DEBUG][agentero::acp::stdio] Pi Stdout: response(id="dae4f74e-2eff-4140-8181-191d276be0a3")
+[2026-12-05][17:51:37][INFO][agentero::op] op end agent_run_session session_id=e747c4b8-4ae1-4100-9da0-ea14e8cfe750 agent_id=catalog-pi
+[2026-12-05][17:52:02][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:52:02][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:52:37][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:52:37][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared
+[2026-12-05][17:52:58][DEBUG][tao::platform_impl::platform::event_loop::runner] NewEvents emitted without explicit RedrawEventsCleared
+[2026-12-05][17:52:58][DEBUG][tao::platform_impl::platform::event_loop::runner] RedrawEventsCleared emitted without explicit MainEventsCleared

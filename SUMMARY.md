@@ -77,3 +77,7 @@
 - `logs/macos/raw/*.jsonl`：探针原始事件（含修饰键与 compositionupdate）
 - `logs/macos/readable/*.txt`：过滤掉修饰键和 compositionupdate 后的可读版本
 - `tools/macos/`：日志服务、可读化脚本、CGEvent 点击工具、输入法切换工具源码（仅用于验收）
+
+## Windows WebView2 部分
+
+由 Windows 会话追加，见 [`SUMMARY-windows.md`](SUMMARY-windows.md) 和 `logs/windows/`。结论：编辑既有消息链路 **PASS**（keyup 后首次普通 Enter 9/9 立即重发；TSF 内联模式鼠标点选后 288ms 的 Enter 按设计吞一次）。

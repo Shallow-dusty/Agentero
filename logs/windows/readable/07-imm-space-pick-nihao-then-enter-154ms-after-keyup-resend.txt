@@ -1,0 +1,27 @@
+# round2 07-imm-space-pick-nihao-then-enter-154ms-after-keyup-resend
+# t=performance.now() ms since probe install; modifier-only keyups and mouse/focus/beforeinput omitted (see raw)
+ 195447.8  edit-editor-open    
+ 197090.7  pointerdown         
+ 197091.2  pointerup           
+ 197314.0  keydown              key='Control' code=ControlLeft keyCode=17 isComposing=False defaultPrevented=False
+ 197315.5  keydown              key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+ 197315.9  keyup                key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+ 197541.1  keydown              key='Process' code=KeyN keyCode=229 isComposing=False defaultPrevented=False
+ 197543.5  keyup                key='Process' code=KeyN keyCode=229 isComposing=False defaultPrevented=False
+ 197724.7  keydown              key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+ 197725.9  keyup                key='Process' code=KeyI keyCode=229 isComposing=False defaultPrevented=False
+ 197931.1  keydown              key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+ 197931.2  keyup                key='Process' code=KeyH keyCode=229 isComposing=False defaultPrevented=False
+ 198140.1  keydown              key='Process' code=KeyA keyCode=229 isComposing=False defaultPrevented=False
+ 198140.3  keyup                key='Process' code=KeyA keyCode=229 isComposing=False defaultPrevented=False
+ 198346.2  keydown              key='Process' code=KeyO keyCode=229 isComposing=False defaultPrevented=False
+ 198346.3  keyup                key='Process' code=KeyO keyCode=229 isComposing=False defaultPrevented=False
+ 199288.1  keydown              key='Process' code=Space keyCode=229 isComposing=False defaultPrevented=False
+ 199293.6  input                data='你' inputType=insertText
+ 199325.1  input                data='好' inputType=insertText
+ 199350.4  keyup                key='Process' code=Space keyCode=229 isComposing=False defaultPrevented=False
+ 199504.0  keydown              key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False
+ 199553.7  edit-editor-closed  
+ 199554.1  ipc                  cmd=agent_run_once
+ 199577.8  keydown:after-react  key='Enter' code= keyCode=13 isComposing=False defaultPrevented=True
+ 199578.2  keyup                key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False

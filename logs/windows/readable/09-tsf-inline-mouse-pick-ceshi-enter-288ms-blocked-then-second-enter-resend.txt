@@ -1,0 +1,92 @@
+# round2 09-tsf-inline-mouse-pick-ceshi-enter-288ms-blocked-then-second-enter-resend
+# t=performance.now() ms since probe install; modifier-only keyups and mouse/focus/beforeinput omitted (see raw)
+ 225184.1  edit-editor-open    
+ 226954.4  ipc                  cmd=agent_pi_project_trust_status
+ 226956.0  pointerdown         
+ 226960.2  pointerup           
+ 227165.5  keydown              key='Control' code=ControlLeft keyCode=17 isComposing=False defaultPrevented=False
+ 227166.5  keydown              key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+ 227167.0  keyup                key='a' code=KeyA keyCode=65 isComposing=False defaultPrevented=False
+ 227376.2  keydown              key='Process' code=KeyC keyCode=229 isComposing=False defaultPrevented=False
+ 227376.4  compositionstart     data='世界'
+ 227400.4  compositionupdate    data='c'
+ 227400.7  input                data='c' inputType=insertCompositionText
+ 227429.4  keyup                key='Process' code=KeyC keyCode=229 isComposing=True defaultPrevented=False
+ 227586.4  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227588.0  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227588.6  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227589.1  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 227589.5  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227590.0  keyup                key='Process' code=ShiftRight keyCode=229 isComposing=True defaultPrevented=False
+ 227590.4  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227590.7  keyup                key='Process' code=ControlRight keyCode=229 isComposing=True defaultPrevented=False
+ 227591.5  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227592.0  keyup                key='Process' code=AltRight keyCode=229 isComposing=True defaultPrevented=False
+ 227592.4  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 227592.7  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 227594.2  keydown              key='Process' code=KeyE keyCode=229 isComposing=True defaultPrevented=False
+ 227594.7  keyup                key='Process' code=KeyE keyCode=229 isComposing=True defaultPrevented=False
+ 227598.1  compositionupdate    data='ce'
+ 227598.5  input                data='ce' inputType=insertCompositionText
+ 227795.3  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227798.5  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227799.7  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227800.6  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 227800.8  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227803.5  keyup                key='Process' code=ShiftRight keyCode=229 isComposing=True defaultPrevented=False
+ 227804.0  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227804.7  keyup                key='Process' code=ControlRight keyCode=229 isComposing=True defaultPrevented=False
+ 227804.9  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 227805.5  keyup                key='Process' code=AltRight keyCode=229 isComposing=True defaultPrevented=False
+ 227805.9  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 227806.4  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 227806.9  keydown              key='Process' code=KeyS keyCode=229 isComposing=True defaultPrevented=False
+ 227807.8  keyup                key='Process' code=KeyS keyCode=229 isComposing=True defaultPrevented=False
+ 227813.7  compositionupdate    data="ce's"
+ 227814.1  input                data="ce's" inputType=insertCompositionText
+ 228019.5  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228023.7  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228024.4  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228024.9  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 228025.7  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228025.9  keyup                key='Process' code=ShiftRight keyCode=229 isComposing=True defaultPrevented=False
+ 228026.5  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228027.0  keyup                key='Process' code=ControlRight keyCode=229 isComposing=True defaultPrevented=False
+ 228027.3  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228027.7  keyup                key='Process' code=AltRight keyCode=229 isComposing=True defaultPrevented=False
+ 228029.1  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 228029.4  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 228029.9  keydown              key='Process' code=KeyH keyCode=229 isComposing=True defaultPrevented=False
+ 228030.6  keyup                key='Process' code=KeyH keyCode=229 isComposing=True defaultPrevented=False
+ 228036.9  compositionupdate    data="ce'sh"
+ 228037.2  input                data="ce'sh" inputType=insertCompositionText
+ 228231.7  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228236.1  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228236.5  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228236.9  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 228237.2  keyup                key='Process' code=ShiftLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228237.6  keyup                key='Process' code=ShiftRight keyCode=229 isComposing=True defaultPrevented=False
+ 228238.0  keyup                key='Process' code=ControlLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228238.5  keyup                key='Process' code=ControlRight keyCode=229 isComposing=True defaultPrevented=False
+ 228239.5  keyup                key='Process' code=AltLeft keyCode=229 isComposing=True defaultPrevented=False
+ 228240.0  keyup                key='Process' code=AltRight keyCode=229 isComposing=True defaultPrevented=False
+ 228240.4  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 228241.0  keyup                key='Process' code= keyCode=229 isComposing=True defaultPrevented=False
+ 228241.6  keydown              key='Process' code=KeyI keyCode=229 isComposing=True defaultPrevented=False
+ 228242.7  keyup                key='Process' code=KeyI keyCode=229 isComposing=True defaultPrevented=False
+ 228246.8  compositionupdate    data="ce'shi"
+ 228247.4  input                data="ce'shi" inputType=insertCompositionText
+ 233589.5  compositionupdate    data='测试'
+ 233590.1  input                data='测试' inputType=insertCompositionText
+ 233618.4  compositionupdate    data='测试'
+ 233618.7  input                data='测试' inputType=insertCompositionText
+ 233618.7  compositionend       data='测试'
+ 233906.2  keydown              key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False
+ 233906.4  keydown:after-react  key='Enter' code= keyCode=13 isComposing=False defaultPrevented=False
+ 233907.3  input                inputType=insertLineBreak
+ 233956.9  keyup                key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False
+ 240186.3  keydown              key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False
+ 240239.4  edit-editor-closed  
+ 240239.9  ipc                  cmd=agent_run_once
+ 240265.8  keydown:after-react  key='Enter' code= keyCode=13 isComposing=False defaultPrevented=True
+ 240266.3  keyup                key='Enter' code=Enter keyCode=13 isComposing=False defaultPrevented=False

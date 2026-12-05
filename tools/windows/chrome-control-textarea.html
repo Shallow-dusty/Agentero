@@ -1,0 +1,2 @@
+<!doctype html><meta charset="utf-8"><textarea id=t style="width:400px;height:60px"></textarea><pre id=o></pre>
+<script>const o=document.getElementById('o'),t0=performance.now();for(const ty of['compositionstart','compositionupdate','compositionend','keydown','keyup','input'])document.getElementById('t').addEventListener(ty,e=>{o.textContent+=(performance.now()-t0).toFixed(0)+' '+e.type+' key='+(e.key||'')+' kc='+(e.keyCode||'')+' comp='+e.isComposing+' data='+(e.data??'')+'\n'});</script>
