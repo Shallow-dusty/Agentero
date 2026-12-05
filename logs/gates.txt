@@ -1,0 +1,9 @@
+$ npx biome check src/index.css
+Checked 1 file. No fixes applied.            -> PASS
+$ pnpm run lint:ts   (biome check .)
+Found 28 warnings, 4 infos, exit 0 (all pre-existing, none in src/index.css) -> PASS
+pre-commit lint-staged (biome check --write) -> PASS, no changes
+pnpm typecheck / deps:check: not required (CSS-only, no imports changed)
+cargo fmt/clippy, bindings: not required (no Rust/IPC change)
+pnpm test: not run (no TS behavior change; per AGENTS.md no string/className tests)
+Live verification: pnpm tauri dev (debug, macOS 26 arm64 WKWebView), Vite HMR applied the rule; probe after-fix run shows document.getAnimations().length 169 -> 1
