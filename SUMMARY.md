@@ -54,3 +54,7 @@ Same window (1280x800), entry (Agent transcript scrolled to the bash block), and
 - 120Hz ProMotion visual smoothness: this VM is 60Hz; the per-frame cost drop is measured, user-visible stutter is not.
 - Real terminal-card wrap block (synthetic `data-wrap` clone used instead).
 - Dark theme.
+
+## Windows / WebView2 spot check
+
+PASS on Windows Server 2022 x64, WebView2 158.0.4370.61, same SHAs. Running animations: real transcript 10 -> 0, inflated x20 210 -> 0. Forced style/frame stayed ~0.02-0.03 ms with or without the fix, so the WKWebView slowdown does not reproduce on WebView2 and the fix causes no regression. Overflowing code blocks change from a right-edge fade to an 8px painted scrollbar. Details, commands, logs and screenshots: `windows/SUMMARY.md`.
