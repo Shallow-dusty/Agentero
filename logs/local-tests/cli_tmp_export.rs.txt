@@ -1,0 +1,86 @@
+//! Local-only verification for #1260 (not committed).
+use assert_cmd::cargo::cargo_bin_cmd;
+use serde_json::Value;
+use std::{fs, path::Path, process::Command, time::Duration};
+
+fn cli(vault: &Path, url: &str, args: &[&str]) -> (bool, Value, String) {
+    let home = vault.parent().unwrap().join(".test-home");
+    let o = cargo_bin_cmd!("agentero-cli")
+        .env("HOME", &home)
+        .env("XDG_CONFIG_HOME", home.join(".config"))
+        .env("AGENTERO_TRANSLATOR_URL", url)
+        .args(["--json", "--no-input", "--vault", vault.to_str().unwrap()])
+        .args(args)
+        .output()
+        .unwrap();
+    let out = String::from_utf8_lossy(if o.status.success() { &o.stdout } else { &o.stderr }).to_string();
+    println!("{args:?} -> success={} {out}", o.status.success());
+    (o.status.success(), serde_json::from_str(&out).unwrap_or(Value::Null), out)
+}
+fn sql(vault: &Path, s: &str) {
+    let db = vault.join(".agentero/catalog.sqlite");
+    let py = format!(r#"import sqlite3; c=sqlite3.connect(r"{}"); c.executescript({s:?}); c.commit()"#, db.display());
+    assert!(Command::new("python3").args(["-c", &py]).status().unwrap().success());
+}
+
+#[test]
+fn tmp_cli_paper_export() {
+    let root = tempfile::tempdir().unwrap();
+    let vault = root.path().join("v");
+    let home = root.path().join(".test-home");
+    fs::create_dir_all(&home).unwrap();
+    assert!(cargo_bin_cmd!("agentero-cli").env("HOME", &home).env("XDG_CONFIG_HOME", home.join(".config"))
+        .args(["vault", "create", vault.to_str().unwrap(), "--json"]).output().unwrap().status.success());
+    let now = "2020-01-01T00:00:00.000Z";
+    for (id, title, tags) in [("a", "Alpha", r#"[{"name":"survey"}]"#), ("b", "Beta", "[]")] {
+        fs::create_dir_all(vault.join(format!("papers/{id}"))).unwrap();
+        sql(&vault, &format!("INSERT INTO papers (path,id,type,title,authors_json,tags_json,status,added_at,updated_at,is_read) VALUES ('papers/{id}','{id}','article','{title}','[]','{tags}','completed','{now}','{now}',0);"));
+    }
+    let log = root.path().join("translator.log");
+    let port = 18766;
+    let mut mock = Command::new("python3")
+        .args([concat!(env!("CARGO_MANIFEST_DIR"), "/../tmp/mock/translator.py"), &port.to_string(), log.to_str().unwrap()])
+        .spawn().unwrap();
+    std::thread::sleep(Duration::from_millis(500));
+    let url = format!("http://127.0.0.1:{port}");
+
+    let (ok, v, _) = cli(&vault, &url, &["paper", "export", "--tag", "survey"]);
+    assert!(ok);
+    assert_eq!(v["count"], 1);
+    assert_eq!(v["format"], "bibtex");
+    assert!(v["content"].as_str().unwrap().contains("Alpha"));
+
+    let (ok, v, _) = cli(&vault, &url, &["paper", "export", "--paper", "papers/b", "--format", "ris"]);
+    assert!(ok);
+    assert_eq!(v["count"], 1);
+    assert_eq!(v["format"], "ris");
+
+    let target = root.path().join("refs.bib");
+    let t = target.to_str().unwrap();
+    let (ok, v, _) = cli(&vault, &url, &["paper", "export", "--output", t]);
+    assert!(ok);
+    assert_eq!(v["count"], 2);
+    assert_eq!(v["path"], t);
+    assert!(v.get("content").is_none());
+    let written = fs::read_to_string(&target).unwrap();
+    assert!(written.contains("Alpha") && written.contains("Beta"));
+
+    let (ok, v, _) = cli(&vault, &url, &["paper", "export", "--output", t]);
+    assert!(!ok);
+    assert_eq!(v["error"]["code"], "already_exists");
+    assert_eq!(fs::read_to_string(&target).unwrap(), written);
+
+    let (ok, v, _) = cli(&vault, &url, &["paper", "export", "--tag", "missing"]);
+    assert!(ok);
+    assert_eq!(v["count"], 0);
+    assert_eq!(v["content"], "");
+
+    let (ok, v, _) = cli(&vault, &url, &["help"]);
+    assert!(ok);
+    for path in ["paper export", "paper import bib"] {
+        let c = v["commands"].as_array().unwrap().iter().find(|c| c["path"] == path).unwrap();
+        println!("help {path}: online={} tool={} stability={}", c["online"], c["tool"], c["stability"]);
+    }
+    mock.kill().unwrap();
+    println!("translator log lines: {}", fs::read_to_string(&log).unwrap().lines().count());
+}

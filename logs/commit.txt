@@ -1,0 +1,25 @@
+commit 1e123357c381e0abf1e5782b372c53f2860d7b69
+Author: Aphelios Arc <shallowdusty233@gmail.com>
+Date:   Sat Dec 5 11:12:44 2026 +0000
+
+    feat(mcp): expose paper_export behind the online grant
+    
+    Route paper export through the shared operation registry so MCP clients
+    can export BibTeX, BibLaTeX or RIS without an output path, and mark
+    paper export and paper import bib as online operations.
+    
+    Fix #1260
+    
+    Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
+
+ cli/src/commands/export.rs                       | 44 ++---------------
+ cli/src/dispatch.rs                              | 10 ++--
+ cli/src/interface.rs                             |  1 -
+ crates/agentero-core/src/ops/cli.json            |  8 +++-
+ crates/agentero-core/src/ops/execute/catalog.rs  | 28 +++++++++++
+ crates/agentero-core/src/ops/execute/mod.rs      |  5 +-
+ crates/agentero-core/src/ops/execute/registry.rs |  1 +
+ crates/agentero-core/src/ops/mcp.json            | 60 ++++++++++++++++++++++++
+ crates/agentero-mcp/src/protocol_tests.rs        |  4 +-
+ docs/content/docs/usage/vault.mdx                |  2 +-
+ 10 files changed, 114 insertions(+), 49 deletions(-)

@@ -1,0 +1,11 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12m 48s
+     Running unittests src/lib.rs (target/debug/build/agentero-core/be1cd313df72541e/out/agentero_core-be1cd313df72541e)
+
+running 1 test
+paper_export: requires_online=true stability="stable" permission="vault:read" sideEffects="read"
+paper.export: requires_online=true stability="stable" permission="vault:read" sideEffects="read"
+paper.import.bib: requires_online=true stability="internal" permission="vault:write" sideEffects="write"
+test ops::tests::tmp_1260_online_flags ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.01s
+

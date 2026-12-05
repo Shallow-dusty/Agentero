@@ -1,0 +1,23 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.34s
+     Running tests/tmp_export.rs (target/debug/build/agentero-cli/1efa73279ede9c72/out/tmp_export-1efa73279ede9c72)
+
+running 1 test
+["paper", "export", "--tag", "survey"] -> success=true {"content":"@article{mock0,\n  title = {Alpha},\n  note = {bibtex}\n}\n","count":1,"format":"bibtex"}
+
+["paper", "export", "--paper", "papers/b", "--format", "ris"] -> success=true {"content":"@article{mock0,\n  title = {Beta},\n  note = {ris}\n}\n","count":1,"format":"ris"}
+
+["paper", "export", "--output", "/tmp/.tmpqMlidZ/refs.bib"] -> success=true {"count":2,"format":"bibtex","path":"/tmp/.tmpqMlidZ/refs.bib"}
+
+["paper", "export", "--output", "/tmp/.tmpqMlidZ/refs.bib"] -> success=false {"error":{"code":"already_exists","details":{},"hint":"","message":"output file already exists"}}
+
+["paper", "export", "--tag", "missing"] -> success=true {"content":"","count":0,"format":"bibtex"}
+
+["help"] -> success=true {"commands":[{"about":"本地科研工作台","about_en":"A local-first research workspace","args":[{"choices":null,"default":null,"help":"Vault ID 或本地根目录","help_en":"Vault ID or local root …(help JSON truncated)
+
+help paper export: online=null tool="paper_export" stability=null
+help paper import bib: online=null tool=null stability=null
+translator log lines: 4
+test tmp_cli_paper_export ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.38s
+

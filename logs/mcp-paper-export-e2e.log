@@ -1,0 +1,25 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.37s
+     Running unittests src/lib.rs (target/debug/build/agentero-mcp/7d0f8440ce05a517/out/agentero_mcp-7d0f8440ce05a517)
+
+running 1 test
+== no online grant ==
+listed paper_export=false
+paper_export {} -> is_error=Some(true) structured=None content=[{"type":"text","text":"{\"error\":{\"code\":\"permission_denied\",\"details\":{},\"hint\":\"Inspect the grants on this server.\",\"message\":\"This tool requires additional grants\"}}"}]
+== online grant ==
+listed paper_export=true
+paper_export {} -> is_error=Some(false) structured=Some(Object {"content": String("@article{mock0,\n  title = {Gamma},\n  note = {bibtex}\n}\n@article{mock1,\n  title = {Beta},\n  note = {bibtex}\n}\n@article{mock2,\n  title = {Alpha},\n  note = {bibtex}\n}\n"), "count": Number(3), "format": String("bibtex")}) content=[{"type":"text","text":"{\"content\":\"@article{mock0,\\n  title = {Gamma},\\n  note = {bibtex}\\n}\\n@article{mock1,\\n  title = {Beta},\\n  note = {bibtex}\\n}\\n@article{mock2,\\n  title = {Alpha},\\n  note = {bibtex}\\n}\\n\",\"count\":3,\"format\":\"bibtex\"}"}]
+paper_export {"format":"biblatex","tag":["SURVEY","ml"]} -> is_error=Some(false) structured=Some(Object {"content": String("@article{mock0,\n  title = {Alpha},\n  note = {biblatex}\n}\n"), "count": Number(1), "format": String("biblatex")}) content=[{"type":"text","text":"{\"content\":\"@article{mock0,\\n  title = {Alpha},\\n  note = {biblatex}\\n}\\n\",\"count\":1,\"format\":\"biblatex\"}"}]
+paper_export {"format":"ris","paper":["papers/a","a","b"],"tag":["survey"]} -> is_error=Some(false) structured=Some(Object {"content": String("@article{mock0,\n  title = {Alpha},\n  note = {ris}\n}\n@article{mock1,\n  title = {Beta},\n  note = {ris}\n}\n"), "count": Number(2), "format": String("ris")}) content=[{"type":"text","text":"{\"content\":\"@article{mock0,\\n  title = {Alpha},\\n  note = {ris}\\n}\\n@article{mock1,\\n  title = {Beta},\\n  note = {ris}\\n}\\n\",\"count\":2,\"format\":\"ris\"}"}]
+paper_export {"tag":["missing"]} -> is_error=Some(false) structured=Some(Object {"content": String(""), "count": Number(0), "format": String("bibtex")}) content=[{"type":"text","text":"{\"content\":\"\",\"count\":0,\"format\":\"bibtex\"}"}]
+paper_export {"output":"x.bib"} -> protocol error Mcp error: -32602: Invalid paper_export argument at  (schema /additionalProperties)
+paper_export {"format":"csljson"} -> protocol error Mcp error: -32602: Invalid paper_export argument at /format (schema /properties/format/enum)
+translator log:
+{"path": "/export?format=bibtex", "items": [{"creators": [], "itemType": "journalArticle", "libraryCatalog": "local", "tags": [], "title": "Gamma"}, {"creators": [], "itemType": "journalArticle", "libraryCatalog": "local", "tags": [{"tag": "survey"}], "title": "Beta"}, {"creators": [], "itemType": "journalArticle", "libraryCatalog": "local", "tags": [{"tag": "survey"}, {"tag": "ml"}], "title": "Alpha"}]}
+{"path": "/export?format=biblatex", "items": [{"creators": [], "itemType": "journalArticle", "libraryCatalog": "local", "tags": [{"tag": "survey"}, {"tag": "ml"}], "title": "Alpha"}]}
+{"path": "/export?format=ris", "items": [{"creators": [], "itemType": "journalArticle", "libraryCatalog": "local", "tags": [{"tag": "survey"}, {"tag": "ml"}], "title": "Alpha"}, {"creators": [], "itemType": "journalArticle", "libraryCatalog": "local", "tags": [{"tag": "survey"}], "title": "Beta"}]}
+
+test tmp_export_tests::tmp_paper_export_end_to_end ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.11s
+
+MCP_DONE 0

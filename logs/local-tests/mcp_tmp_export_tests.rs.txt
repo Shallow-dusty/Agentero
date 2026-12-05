@@ -1,0 +1,92 @@
+//! Local-only verification for #1260 (not committed).
+use crate::{interface::ResearchServer, McpController, McpHost, Permissions};
+use agentero_core::features::catalog::papers::{self, PaperRecord, PaperTag};
+use rmcp::{model::CallToolRequestParams, ServiceExt};
+use serde_json::{json, Value};
+use std::{fs, path::Path, sync::Arc, time::Duration};
+
+struct Grants(Permissions);
+impl McpHost for Grants {
+    fn permissions(&self) -> Permissions {
+        self.0
+    }
+}
+fn seed(root: &Path) {
+    for (id, title, tags) in [("a", "Alpha", vec!["survey", "ml"]), ("b", "Beta", vec!["survey"]), ("c", "Gamma", vec![])] {
+        fs::create_dir_all(root.join(format!("papers/{id}"))).unwrap();
+        let mut row = PaperRecord::local_pdf(id.into(), title.into()).at_path(&format!("papers/{id}"));
+        row.tags = tags.into_iter().map(|t| PaperTag::new(t)).collect();
+        papers::upsert_paper(root, &row).unwrap();
+    }
+}
+async fn run(grants: Permissions, url: Option<String>, root: &Path, calls: Vec<(&str, Value)>) -> Vec<(bool, Value, String)> {
+    let ctrl = Arc::new(McpController::new());
+    ctrl.set_host(Arc::new(Grants(grants)));
+    ctrl.set_vault(Some(root.to_string_lossy().into_owned()));
+    ctrl.set_translator_url(url);
+    let (s, c) = tokio::io::duplex(1 << 20);
+    let b = ctrl.clone();
+    let t = tokio::spawn(async move { ResearchServer::new(b).serve(s).await.unwrap() });
+    let client = ().serve(c).await.unwrap();
+    let _server = t.await.unwrap();
+    let listed: Vec<String> = client.list_all_tools().await.unwrap().into_iter().map(|t| t.name.to_string()).collect();
+    println!("listed paper_export={}", listed.iter().any(|n| n == "paper_export"));
+    let mut out = vec![];
+    for (name, args) in calls {
+        let r = client.call_tool(CallToolRequestParams::new(name.to_owned()).with_arguments(args.as_object().unwrap().clone())).await;
+        let r = match r {
+            Ok(r) => r,
+            Err(e) => { println!("{name} {args} -> protocol error {e}"); out.push((true, Value::Null, e.to_string())); continue; }
+        };
+        let text = serde_json::to_string(&r.content).unwrap();
+        println!("{name} {args} -> is_error={:?} structured={:?} content={text}", r.is_error, r.structured_content);
+        out.push((r.is_error == Some(true), r.structured_content.unwrap_or(Value::Null), text));
+    }
+    out
+}
+
+#[tokio::test]
+async fn tmp_paper_export_end_to_end() {
+    let dir = tempfile::tempdir().unwrap();
+    seed(dir.path());
+    let log = dir.path().join("translator.log");
+    let port = 18765;
+    let mut mock = std::process::Command::new("python3")
+        .args([concat!(env!("CARGO_MANIFEST_DIR"), "/../../tmp/mock/translator.py"), &port.to_string(), log.to_str().unwrap()])
+        .spawn().unwrap();
+    std::thread::sleep(Duration::from_millis(500));
+    let url = Some(format!("http://127.0.0.1:{port}"));
+
+    println!("== no online grant ==");
+    let r = run(Permissions::default(), url.clone(), dir.path(), vec![("paper_export", json!({}))]).await;
+    assert!(r[0].0);
+    assert!(!log.exists(), "translator must not be called without online grant");
+
+    println!("== online grant ==");
+    let online = Permissions { online: true, ..Default::default() };
+    let r = run(online, url.clone(), dir.path(), vec![
+        ("paper_export", json!({})),
+        ("paper_export", json!({"tag":["SURVEY","ml"],"format":"biblatex"})),
+        ("paper_export", json!({"paper":["papers/a","a","b"],"tag":["survey"],"format":"ris"})),
+        ("paper_export", json!({"tag":["missing"]})),
+        ("paper_export", json!({"output":"x.bib"})),
+        ("paper_export", json!({"format":"csljson"})),
+    ]).await;
+    assert_eq!(r[0].1["count"], 3);
+    assert_eq!(r[0].1["format"], "bibtex");
+    assert_eq!(r[1].1["count"], 1);
+    assert_eq!(r[1].1["format"], "biblatex");
+    assert!(r[1].1["content"].as_str().unwrap().contains("Alpha"));
+    assert_eq!(r[2].1["count"], 2);
+    assert_eq!(r[2].1["format"], "ris");
+    assert_eq!(r[3].1["count"], 0);
+    assert_eq!(r[3].1["content"], "");
+    assert!(r[0].1.get("path").is_none());
+    assert!(r[4].0, "output must be rejected over MCP");
+    assert!(r[5].0, "unsupported format must be rejected");
+    assert!(!dir.path().join("x.bib").exists());
+    let lines = fs::read_to_string(&log).unwrap();
+    println!("translator log:\n{lines}");
+    assert_eq!(lines.lines().count(), 3, "empty selection must not call the translator");
+    mock.kill().unwrap();
+}
