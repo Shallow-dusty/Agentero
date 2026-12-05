@@ -1,7 +1,7 @@
 import { commands, type VaultTreeNode_Serialize } from "@/lib/core/bindings";
 import { errorText } from "@/lib/core/error";
 import { callApiResult } from "@/lib/core/ipc";
-import { toVaultRelative } from "@/lib/core/path";
+import { normalizePath, toVaultRelative } from "@/lib/core/path";
 import { perfOp } from "@/lib/core/perf";
 import { compareNaturalName } from "@/lib/core/sort";
 import { normalizePathKey } from "@/lib/vault/path";
@@ -490,16 +490,16 @@ export function directoryIsLoaded(nodes: FileNode[], path: string): boolean {
 	return walk(nodes);
 }
 
-/** Immutable replace of a directory node's children (by absolute path). */
+/** Immutable replace of the listed directory record, preserving case-distinct siblings. */
 export function replaceTreeNodeChildren(
 	nodes: FileNode[],
 	dirPath: string,
 	children: FileNode[],
 ): FileNode[] {
-	const key = normalizePathKey(dirPath);
+	const key = normalizePath(dirPath);
 	const walk = (list: FileNode[]): FileNode[] =>
 		list.map((n) => {
-			if (normalizePathKey(n.path) === key && n.kind === "directory") {
+			if (normalizePath(n.path) === key && n.kind === "directory") {
 				return {
 					...n,
 					children,
@@ -521,12 +521,14 @@ export function replaceTreeNodeChildren(
 export function removeTreeNode(
 	nodes: FileNode[],
 	targetPath: string,
+	exact = false,
 ): FileNode[] {
-	const key = normalizePathKey(targetPath);
+	const pathKey = exact ? normalizePath : normalizePathKey;
+	const key = pathKey(targetPath);
 	const walk = (list: FileNode[]): FileNode[] => {
 		const out: FileNode[] = [];
 		for (const n of list) {
-			const nKey = normalizePathKey(n.path);
+			const nKey = pathKey(n.path);
 			if (nKey === key || nKey.startsWith(`${key}/`)) continue;
 			if (n.children?.length) {
 				out.push({ ...n, children: walk(n.children) });
@@ -564,51 +566,55 @@ export function collectTreeRefreshTargets(
 	vaultPath: string,
 	changedAbsPaths: string[],
 ): string[] | null {
-	const rootKey = normalizePathKey(vaultPath);
-
-	// Loaded (non-pending) directory nodes, keyed for case-insensitive lookup.
+	const root = normalizePath(vaultPath);
+	const rootKey = normalizePathKey(root);
 	const loadedDirs = new Map<string, string>();
 	const walk = (list: FileNode[]) => {
 		for (const n of list) {
 			if (n.kind !== "directory") continue;
-			if (!n.childrenPending) loadedDirs.set(normalizePathKey(n.path), n.path);
+			if (!n.childrenPending) loadedDirs.set(normalizePath(n.path), n.path);
 			if (n.children?.length) walk(n.children);
 		}
 	};
 	walk(nodes);
 
-	const targetKeys = new Set<string>();
+	const targets = new Set<string>();
 	for (const changed of changedAbsPaths) {
-		const key = normalizePathKey(changed);
+		const path = normalizePath(changed);
+		const key = normalizePathKey(path);
 		if (key === rootKey) return null;
 		if (!key.startsWith(`${rootKey}/`)) continue;
-		const relSegments = key.slice(rootKey.length + 1).split("/");
+		if (!path.startsWith(`${root}/`)) return null;
+		const relSegments = path.slice(root.length + 1).split("/");
 		if (relSegments.some((s) => shouldIgnoreTreeName(s))) continue;
 
-		let dirKey = key.slice(0, key.lastIndexOf("/"));
-		while (dirKey.length > rootKey.length) {
-			if (loadedDirs.has(dirKey)) {
-				targetKeys.add(dirKey);
+		let dir = path.slice(0, path.lastIndexOf("/"));
+		while (dir.length > root.length) {
+			const target = loadedDirs.get(dir);
+			if (target) {
+				targets.add(target);
 				break;
 			}
-			dirKey = dirKey.slice(0, dirKey.lastIndexOf("/"));
+			dir = dir.slice(0, dir.lastIndexOf("/"));
 		}
 		// Nearest loaded ancestor is the vault root: needs a full rebuild.
-		if (dirKey.length <= rootKey.length) return null;
+		if (dir.length <= root.length) return null;
 	}
 
 	// Drop targets covered by an ancestor target whose refresh recurses (eager).
-	const keys = [...targetKeys].sort((a, b) => a.length - b.length);
 	const kept: string[] = [];
-	for (const key of keys) {
-		const covered = kept.some(
-			(k) =>
-				key.startsWith(`${k}/`) && isEagerTreeRel(k.slice(rootKey.length + 1)),
-		);
-		if (!covered) kept.push(key);
+	for (const target of [...targets].sort((a, b) => a.length - b.length)) {
+		const path = normalizePath(target);
+		const covered = kept.some((ancestor) => {
+			const parent = normalizePath(ancestor);
+			return (
+				path.startsWith(`${parent}/`) &&
+				isEagerTreeRel(parent.slice(root.length + 1))
+			);
+		});
+		if (!covered) kept.push(target);
 	}
-	if (kept.length > MAX_TREE_REFRESH_TARGETS) return null;
-	return kept.map((k) => loadedDirs.get(k) ?? k);
+	return kept.length > MAX_TREE_REFRESH_TARGETS ? null : kept;
 }
 
 /** Flatten the loaded tree to Vault-relative internal-link targets. */

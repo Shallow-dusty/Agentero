@@ -304,7 +304,7 @@ export async function loadDirChildren(dirPath: string): Promise<void> {
 		if (getVaultPath() !== vault || treeLoadGeneration !== generation) return;
 		// Path vanished mid-expand (e.g. remote delete): drop the ghost node quietly.
 		if (isPathMissingError(e)) {
-			setTree(removeTreeNode(vaultStore.getState().tree, dirPath));
+			setTree(removeTreeNode(vaultStore.getState().tree, dirPath, true));
 			return;
 		}
 		notifyError(errorText(e));

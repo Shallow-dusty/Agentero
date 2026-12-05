@@ -142,7 +142,7 @@ export const FileTree = ({
 	 */
 	const focusRow = useCallback((row: HTMLElement) => {
 		row.focus();
-		setCursorPath(row.dataset.path ?? null);
+		setCursorPath(row.dataset.cursorId ?? row.dataset.path ?? null);
 	}, []);
 
 	/**
@@ -187,8 +187,10 @@ export const FileTree = ({
 					return;
 				}
 				const slash = path?.lastIndexOf("/") ?? -1;
-				if (!path || slash <= 0) return;
-				const parentPath = path.slice(0, slash);
+				const parentPath =
+					current.dataset.parentPath ??
+					(slash > 0 ? path?.slice(0, slash) : undefined);
+				if (!parentPath) return;
 				const parent = items.find((item) => item.dataset.path === parentPath);
 				if (!parent) return;
 				event.preventDefault();
@@ -212,7 +214,11 @@ export const FileTree = ({
 				}
 				const next = items[index + 1];
 				if (!next || !path) return;
-				if (!next.dataset.path?.startsWith(`${path}/`)) return;
+				const isChild =
+					next.dataset.parentPath !== undefined
+						? next.dataset.parentPath === path
+						: next.dataset.path?.startsWith(`${path}/`);
+				if (!isChild) return;
 				event.preventDefault();
 				focusRow(next);
 				return;
@@ -392,15 +398,24 @@ const DROP_RING = "ring-1 ring-inset ring-primary bg-accent";
  * folder button only; its children are separate flattened rows. Reads the same
  * FileTreeContext as {@link FileTreeFile}.
  */
+type TreeRowIdentity = {
+	path: string;
+	/** Explicit parent when its displayed path differs from the child's prefix. */
+	parentPath?: string;
+	/** Optional stable cursor identity, separate from selection and navigation. */
+	cursorId?: string;
+};
+
 export const FileTreeFolderRow = ({
 	path,
+	parentPath,
+	cursorId,
 	name,
 	icon,
 	className,
 	style,
 	actions,
-}: {
-	path: string;
+}: TreeRowIdentity & {
 	name: string;
 	/** Overrides the default folder glyph (e.g. the Library icon for `papers/`). */
 	icon?: ReactNode;
@@ -434,18 +449,22 @@ export const FileTreeFolderRow = ({
 	return (
 		<div
 			data-path={path}
-			data-cursor={cursorPath === path ? "true" : undefined}
-			draggable
+			data-parent-path={parentPath}
+			data-cursor-id={cursorId}
+			data-cursor={cursorPath === (cursorId ?? path) ? "true" : undefined}
+			draggable={Boolean(onRowDragStart)}
 			className={cn(
 				"group flex h-7 min-h-7 w-full cursor-pointer items-center gap-1 rounded-md pl-2.5 pr-4 text-left text-sm font-normal",
 				FILE_TREE_ROW_STATE,
-				cursorPath === path && !isSelected && FILE_TREE_ROW_CURSOR_STATE,
+				cursorPath === (cursorId ?? path) &&
+					!isSelected &&
+					FILE_TREE_ROW_CURSOR_STATE,
 				isSelected && FILE_TREE_ROW_SELECTED_STATE,
 				dropTargetPath === path && DROP_RING,
 				className,
 			)}
 			style={style}
-			onFocus={() => setCursorPath(path)}
+			onFocus={() => setCursorPath(cursorId ?? path)}
 			onClick={(e) => {
 				// Keep the row focused so Enter can start inline rename right
 				// after a click (WebKit does not focus buttons on click).
@@ -468,8 +487,9 @@ export const FileTreeFolderRow = ({
 					return;
 				}
 				// Switching to another folder keeps its disclosure state as it was;
-				// a second click on the already-selected row toggles it.
-				if (isSelected) togglePath(path);
+				// a second click on the already-selected row toggles it. Trees
+				// without row selection toggle on every click.
+				if (isSelected || !onSelectRow) togglePath(path);
 				onSelectRow?.(path, {
 					meta: false,
 					ctrl: false,
@@ -540,14 +560,16 @@ const FileTreeFileContext = createContext<FileTreeFileContextType>({
 	path: "",
 });
 
-export type FileTreeFileProps = HTMLAttributes<HTMLDivElement> & {
-	path: string;
-	name: string;
-	icon?: ReactNode;
-};
+export type FileTreeFileProps = HTMLAttributes<HTMLDivElement> &
+	TreeRowIdentity & {
+		name: string;
+		icon?: ReactNode;
+	};
 
 export const FileTreeFile = ({
 	path,
+	parentPath,
+	cursorId,
 	name,
 	icon,
 	className,
@@ -641,17 +663,21 @@ export const FileTreeFile = ({
 		<FileTreeFileContext.Provider value={fileContextValue}>
 			<div
 				data-path={path}
-				data-cursor={cursorPath === path ? "true" : undefined}
-				draggable
+				data-parent-path={parentPath}
+				data-cursor-id={cursorId}
+				data-cursor={cursorPath === (cursorId ?? path) ? "true" : undefined}
+				draggable={Boolean(onRowDragStart)}
 				className={cn(
 					"group flex h-7 min-h-7 w-full cursor-pointer items-center gap-1 rounded-md pl-2.5 pr-4 text-sm font-normal",
 					FILE_TREE_ROW_STATE,
-					cursorPath === path && !isSelected && FILE_TREE_ROW_CURSOR_STATE,
+					cursorPath === (cursorId ?? path) &&
+						!isSelected &&
+						FILE_TREE_ROW_CURSOR_STATE,
 					isSelected && FILE_TREE_ROW_SELECTED_STATE,
 					dropTargetPath === path && DROP_RING,
 					className,
 				)}
-				onFocus={() => setCursorPath(path)}
+				onFocus={() => setCursorPath(cursorId ?? path)}
 				onClick={handleClick}
 				onDoubleClick={handleDoubleClick}
 				onContextMenu={handleContextMenu}

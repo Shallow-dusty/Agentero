@@ -36,6 +36,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { PaneHeader } from "@/components/shell/pane-header";
 import { sidebarTabContextMenuItems } from "@/components/shell/sidebar-tab-menu";
+import { VaultFilePicker } from "@/components/sidebar/file-tree/vault-file-picker";
 import { Button } from "@/components/ui/button";
 import { Command, CommandItem, CommandList } from "@/components/ui/command";
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group";
@@ -80,8 +81,11 @@ import {
 } from "@/lib/shell/sidebar-tabs";
 import { setAgentPanelMounted } from "@/lib/shell/ui-store";
 import { TAG_COLOR_IDS, tagSwatchStyle } from "@/lib/ui/tag-colors";
-import { pickVaultPreviewFile } from "@/lib/vault/pick";
-import { getVaultPath, vaultLoadGeneration } from "@/lib/vault/store";
+import {
+	getVaultPath,
+	loadDirChildren,
+	vaultLoadGeneration,
+} from "@/lib/vault/store";
 import {
 	sidebarBrowserUrl,
 	supportsSidebarBrowser,
@@ -100,8 +104,10 @@ import { installDockviewDragSelectionGuard } from "@/lib/workspace/dockview-drag
 import { agenteroDockTheme } from "@/lib/workspace/dockview-theme";
 import { openSidebarCitation } from "@/lib/workspace/sidebar-citations";
 import {
+	buildSidebarFileTree,
 	collectSidebarSearchFiles,
 	isGeneratedTranslationPdf,
+	isKnownSidebarFile,
 	rankSidebarSearchFiles,
 	readSidebarFile,
 	restoreSidebarFile,
@@ -449,6 +455,7 @@ function SidebarLauncher({
 	const { t } = useTranslation("app");
 	const [busy, setBusy] = useState(false);
 	const [query, setQuery] = useState("");
+	const [treeOpen, setTreeOpen] = useState(false);
 	const vaultPath = useVaultStore((store) => store.vaultPath);
 	const tree = useVaultStore((store) => store.tree);
 	const papers = useLibraryStore((store) => store.paperMetaByRelPath);
@@ -477,8 +484,11 @@ function SidebarLauncher({
 		[tree, vaultPath, papers],
 	);
 	const search = query.trim();
-	const knownFile = files.some((file) => file.vaultRelPath === search);
-	const webAddress = knownFile ? null : sidebarBrowserUrl(search);
+	const address = sidebarBrowserUrl(search);
+	const webAddress =
+		address && vaultPath && isKnownSidebarFile(vaultPath, search, files, tree)
+			? null
+			: address;
 	const fileSearch = webAddress ? "" : search;
 	const [wikiResult, setWikiResult] = useState<{
 		vault: string;
@@ -511,9 +521,30 @@ function SidebarLauncher({
 	const matches = useMemo(
 		() =>
 			vaultPath
-				? rankSidebarSearchFiles(vaultPath, fileSearch, files, wikiHits ?? [])
+				? rankSidebarSearchFiles(
+						vaultPath,
+						fileSearch,
+						files,
+						wikiHits ?? [],
+						tree,
+					)
 				: [],
-		[vaultPath, fileSearch, files, wikiHits],
+		[vaultPath, fileSearch, files, wikiHits, tree],
+	);
+	const treeSearch = treeOpen ? fileSearch : "";
+	const treeNodes = useMemo(
+		() =>
+			treeOpen && vaultPath
+				? buildSidebarFileTree(
+						tree,
+						vaultPath,
+						files,
+						treeSearch,
+						matches,
+						wikiHits,
+					)
+				: [],
+		[treeOpen, tree, vaultPath, files, treeSearch, matches, wikiHits],
 	);
 	const openBrowser = (url: string | null) => {
 		if (url && !supportsSidebarBrowser()) openExternalUrl(url);
@@ -523,7 +554,7 @@ function SidebarLauncher({
 				{ replace: api.id },
 			);
 	};
-	const openFile = async (filePath?: string, openNotes = false) => {
+	const openFile = async (path: string, openNotes = false) => {
 		const vault = getVaultPath();
 		if (!vault) return;
 		const generation = vaultLoadGeneration();
@@ -533,8 +564,7 @@ function SidebarLauncher({
 			api.isVisible;
 		setBusy(true);
 		try {
-			const path = filePath ?? (await pickVaultPreviewFile(vault));
-			if (!path || !canOpen()) return;
+			if (!canOpen()) return;
 			const target = sidebarLauncherFileTarget(vault, path);
 			if (!target) throw new Error(t("sidebarTabs.unsupportedFile"));
 			const file = await readSidebarFile(vault, target, {
@@ -584,7 +614,7 @@ function SidebarLauncher({
 						/>
 					</InputGroup>
 					<CommandList
-						hidden={!search}
+						hidden={!search || (treeOpen && !webAddress)}
 						aria-busy={Boolean(fileSearch && !wikiHits)}
 						className="absolute inset-x-0 top-full mt-2 max-h-[min(13rem,32dvh)] rounded-xl border border-border/60 bg-popover p-1 shadow-md"
 					>
@@ -603,7 +633,7 @@ function SidebarLauncher({
 									</span>
 								</span>
 							</CommandItem>
-						) : matches.length ? (
+						) : treeOpen ? null : matches.length ? (
 							matches.map(({ vaultRelPath: path, label }) => {
 								const Icon = contextPathIcon(path);
 								return (
@@ -690,8 +720,8 @@ function SidebarLauncher({
 							type="button"
 							variant="secondary"
 							className={cardClass}
-							disabled={busy}
-							onClick={() => void openFile()}
+							aria-expanded={treeOpen}
+							onClick={() => setTreeOpen((open) => !open)}
 						>
 							<span className={cardIconClass}>
 								<FolderOpen className="size-4" aria-hidden />
@@ -715,6 +745,26 @@ function SidebarLauncher({
 							</span>
 						</Button>
 					</div>
+					{treeOpen && vaultPath && (
+						<div className="agentero-scroll max-h-[min(24rem,48dvh)] overflow-y-auto rounded-xl p-1 ring-1 ring-foreground/[0.06] ring-inset">
+							<VaultFilePicker
+								nodes={treeNodes}
+								query={treeSearch}
+								disabled={busy}
+								onOpenFile={(path) => void openFile(path)}
+								onLoadDir={(dirPath) => void loadDirChildren(dirPath)}
+							/>
+							{!treeNodes.length && (
+								<p className="px-3 py-2 text-muted-foreground text-xs">
+									{t(
+										treeSearch
+											? "sidebarTabs.noMatchingFiles"
+											: "sidebarTabs.noVaultFiles",
+									)}
+								</p>
+							)}
+						</div>
+					)}
 				</div>
 			</div>
 		</div>

@@ -53,6 +53,18 @@ export function isGeneratedTranslationPdf(vaultRelPath: string): boolean {
 	return GENERATED_TRANSLATION_PDF.test(vaultRelPath);
 }
 
+function isWindowsRoot(root: string): boolean {
+	return (
+		/^[a-z]:(?:\/|$)/i.test(root) || /^\/\/[^/]+\/[^/]+(?:\/|$)/.test(root)
+	);
+}
+
+// A conservative Windows alias hint, never an identity: Unicode case mapping
+// and normalization can equate names the vault actually lists separately.
+function windowsAlias(name: string): string {
+	return name.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+}
+
 export function sidebarVaultRelative(
 	vault: string,
 	path: string,
@@ -65,10 +77,10 @@ export function sidebarVaultRelative(
 		relative.startsWith("remote:")
 	) {
 		const prefix = `${root}/`;
-		const windows = /^[a-z]:\//i.test(root) || root.startsWith("//");
 		if (
-			!(windows
-				? relative.toLowerCase().startsWith(prefix.toLowerCase())
+			!(isWindowsRoot(root)
+				? windowsAlias(relative.slice(0, prefix.length)) ===
+					windowsAlias(prefix)
 				: relative.startsWith(prefix))
 		)
 			return null;
@@ -122,7 +134,11 @@ export function sidebarPaperForPdf(
 		: null;
 }
 
-type SidebarFileResult = SidebarFileTarget & { label: string };
+export type SidebarFileResult = SidebarFileTarget & {
+	label: string;
+	/** Ambiguous index spellings, even when other results fall below the rank limit. */
+	blockedAliases?: ReadonlySet<number>;
+};
 
 export function sidebarPaperTitle(
 	vaultRelPath: string,
@@ -165,17 +181,327 @@ export function collectSidebarSearchFiles(
 	return files;
 }
 
+export type SidebarTreeNode = {
+	/** Index-only entry, with no exact record in the vault directory tree. */
+	indexed?: boolean;
+	/** Unique Windows alias hint among siblings (including filtered-out entries). */
+	alias?: string;
+} & (
+	| {
+			kind: "directory";
+			path: string;
+			absPath: string;
+			name: string;
+			/** Lazy folder whose children are not listed yet. */
+			pending: boolean;
+			children: SidebarTreeNode[];
+	  }
+	| { kind: "file"; path: string; file: SidebarFileResult }
+);
+
+type SidebarDirectory = Extract<SidebarTreeNode, { kind: "directory" }>;
+
+/** Keep exact spellings in each bucket, scoped to the exact parent directory. */
+class SidebarWindowsPaths {
+	private names = new Map<string, Set<string>>();
+
+	private key(parent: string, name: string) {
+		return `${parent}/${windowsAlias(name)}`;
+	}
+
+	add(parent: string, name: string) {
+		const key = this.key(parent, name);
+		const names = this.names.get(key);
+		if (names) names.add(name);
+		else this.names.set(key, new Set([name]));
+	}
+
+	unique(parent: string, name: string) {
+		const names = this.names.get(this.key(parent, name));
+		return names?.size === 1 ? names.values().next().value : undefined;
+	}
+
+	ambiguous(parent: string, name: string) {
+		return (this.names.get(this.key(parent, name))?.size ?? 0) > 1;
+	}
+
+	match(parent: string, name: string) {
+		return this.names.get(this.key(parent, name))?.has(name)
+			? name
+			: this.unique(parent, name);
+	}
+
+	addPath(path: string) {
+		for (; path; path = dirnameOf(path)) {
+			this.add(dirnameOf(path), basenameOf(path));
+		}
+	}
+
+	ambiguities(path: string) {
+		const blocked = new Set<number>();
+		let parent = "";
+		for (const [index, segment] of path.split("/").entries()) {
+			if (this.ambiguous(parent, segment)) blocked.add(index);
+			parent = parent ? `${parent}/${segment}` : segment;
+		}
+		return blocked;
+	}
+
+	resolve(path: string, blocked?: ReadonlySet<number>) {
+		let parent = "";
+		for (const [index, segment] of path.split("/").entries()) {
+			const name = blocked?.has(index) ? segment : this.match(parent, segment);
+			if (!name) return undefined;
+			parent = parent ? `${parent}/${name}` : name;
+		}
+		return parent;
+	}
+}
+
+function sidebarWindowsPaths(
+	vault: string,
+	tree: readonly FileNode[],
+	files: readonly SidebarFileResult[],
+) {
+	if (!isWindowsRoot(normalizePath(vault))) return undefined;
+	const paths = new SidebarWindowsPaths();
+	const visit = (nodes: readonly FileNode[]) => {
+		for (const node of nodes) {
+			const path = sidebarVaultRelative(vault, node.path);
+			if (path) paths.add(dirnameOf(path), basenameOf(path));
+			if (node.children) visit(node.children);
+		}
+	};
+	visit(tree);
+	// Some callers only hold the flattened file list.
+	for (const file of files) paths.addPath(file.vaultRelPath);
+	return paths;
+}
+
+function resolveSidebarFile(
+	file: SidebarFileResult,
+	byPath: ReadonlyMap<string, SidebarFileResult>,
+	paths?: SidebarWindowsPaths,
+) {
+	const path = file.vaultRelPath;
+	const exact = byPath.get(path);
+	if (exact) return exact;
+	const alias = paths?.resolve(path, file.blockedAliases);
+	return (alias ? byPath.get(alias) : undefined) ?? file;
+}
+
+/** A known file takes precedence over bare-address heuristics in the launcher. */
+export function isKnownSidebarFile(
+	vault: string,
+	input: string,
+	files: readonly SidebarFileResult[],
+	tree: readonly FileNode[],
+): boolean {
+	const target = sidebarLauncherFileTarget(vault, input);
+	if (!target) return false;
+	const path = target.vaultRelPath;
+	if (files.some((file) => file.vaultRelPath === path)) return true;
+	const alias = sidebarWindowsPaths(vault, tree, files)?.resolve(path);
+	return (
+		alias !== undefined && files.some((file) => file.vaultRelPath === alias)
+	);
+}
+
+function sidebarIndexFiles(
+	vault: string,
+	wikiHits: readonly WikiSearchCandidate[],
+) {
+	return wikiHits.flatMap((hit) => {
+		if (hit.kind !== "file") return [];
+		const target = sidebarLauncherFileTarget(vault, hit.path);
+		return target ? [{ ...target, label: hit.label }] : [];
+	});
+}
+
+function withIndexAmbiguities(
+	files: readonly SidebarFileResult[],
+	index?: SidebarWindowsPaths,
+	loaded?: ReadonlyMap<string, SidebarFileResult>,
+): readonly SidebarFileResult[] {
+	if (!index) return files;
+	for (const file of files) {
+		if (loaded?.get(file.vaultRelPath) !== file)
+			index.addPath(file.vaultRelPath);
+	}
+	return files.map((file) => {
+		if (loaded?.get(file.vaultRelPath) === file) return file;
+		const blocked = index.ambiguities(file.vaultRelPath);
+		for (const segment of file.blockedAliases ?? []) blocked.add(segment);
+		return blocked.size ? { ...file, blockedAliases: blocked } : file;
+	});
+}
+
+/**
+ * The vault tree reduced to the files the launcher can open. Loaded folders
+ * without such files are dropped; lazy folders stay so they can be expanded.
+ * With a query, only matching files and their folders remain; `searchHits`
+ * (the launcher's ranked results, which also cover the wiki index) are added
+ * with their folders even when those folders are not loaded yet.
+ */
+export function buildSidebarFileTree(
+	tree: FileNode[],
+	vault: string,
+	files: readonly SidebarFileResult[],
+	query = "",
+	searchHits: readonly SidebarFileResult[] = [],
+	wikiHits: readonly WikiSearchCandidate[] = [],
+): SidebarTreeNode[] {
+	const search = query.trim();
+	const paths = search ? sidebarWindowsPaths(vault, tree, files) : undefined;
+	const index = paths && new SidebarWindowsPaths();
+	if (index) {
+		for (const file of sidebarIndexFiles(vault, wikiHits))
+			index.addPath(file.vaultRelPath);
+	}
+	const byPath = new Map(files.map((file) => [file.vaultRelPath, file]));
+	const directories = new Map<string, SidebarDirectory>();
+	const listedFilePaths = new Set<string>();
+	const visit = (nodes: FileNode[]): SidebarTreeNode[] => {
+		const out: SidebarTreeNode[] = [];
+		for (const node of nodes) {
+			const path = sidebarVaultRelative(vault, node.path);
+			if (!path) continue;
+			if (node.kind === "file") {
+				if (search) listedFilePaths.add(path);
+				const file = byPath.get(path);
+				if (
+					file &&
+					(!search ||
+						fuzzyScore(search, file.label) > 0 ||
+						fuzzyScore(search, path) > 0)
+				)
+					out.push({ kind: "file", path, file });
+				continue;
+			}
+			const dir = {
+				kind: "directory" as const,
+				path,
+				absPath: node.path,
+				name: node.name,
+				pending: Boolean(node.childrenPending),
+				children: visit(node.children ?? []),
+			};
+			if (search) directories.set(path, dir);
+			if (dir.children.length || (dir.pending && !search)) out.push(dir);
+		}
+		return out;
+	};
+	const nodes = visit(tree);
+	if (!search) return nodes;
+	const listed = new Set<string>();
+	const collect = (items: SidebarTreeNode[]) => {
+		for (const item of items) {
+			if (item.kind === "file") listed.add(item.path);
+			else collect(item.children);
+		}
+	};
+	collect(nodes);
+	const ambiguousRows = new Set<SidebarTreeNode>();
+	hits: for (const hit of withIndexAmbiguities(searchHits, index, byPath)) {
+		const file = resolveSidebarFile(hit, byPath, paths);
+		if (listed.has(file.vaultRelPath)) continue;
+		const segments = file.vaultRelPath.split("/");
+		if (directories.has(file.vaultRelPath)) continue;
+		const ancestors: SidebarDirectory[] = [];
+		let parent = "";
+		for (const [index, segment] of segments.slice(0, -1).entries()) {
+			const exact = parent ? `${parent}/${segment}` : segment;
+			const blocked = file.blockedAliases?.has(index);
+			const name = (!blocked && paths?.match(parent, segment)) || segment;
+			const alias = parent ? `${parent}/${name}` : name;
+			const loaded = directories.get(alias);
+			const path = loaded?.path ?? exact;
+			// A stale hit cannot invent a folder where the listing has a file.
+			if (listedFilePaths.has(path)) continue hits;
+			const dir = loaded ?? {
+				kind: "directory" as const,
+				path,
+				absPath: joinVaultPath(vault, path),
+				name: segment,
+				pending: false,
+				children: [],
+				indexed: true,
+			};
+			ancestors.push(dir);
+			parent = path;
+		}
+		listed.add(file.vaultRelPath);
+		let level = nodes;
+		for (const [index, ancestor] of ancestors.entries()) {
+			const existing = level.find(
+				(item): item is SidebarDirectory =>
+					item.kind === "directory" && item.path === ancestor.path,
+			);
+			const dir = existing ?? ancestor;
+			if (!existing) level.push(dir);
+			if (dir.indexed && file.blockedAliases?.has(index))
+				ambiguousRows.add(dir);
+			level = dir.children;
+		}
+		const leaf: SidebarTreeNode = {
+			kind: "file",
+			path: file.vaultRelPath,
+			file,
+			indexed: !byPath.has(file.vaultRelPath),
+		};
+		if (file.blockedAliases?.has(segments.length - 1)) ambiguousRows.add(leaf);
+		level.push(leaf);
+	}
+	if (paths && index) {
+		// Check both complete source inventories as well as displayed siblings.
+		// A Wiki collision still matters when neither hit makes the rank cut.
+		const annotate = (
+			items: SidebarTreeNode[],
+			parent: string,
+			indexParent: string | undefined,
+		) => {
+			for (const item of items) paths.add(parent, basenameOf(item.path));
+			for (const item of items) {
+				const name = basenameOf(item.path);
+				if (
+					!ambiguousRows.has(item) &&
+					paths.unique(parent, name) &&
+					(indexParent === undefined || !index.ambiguous(indexParent, name))
+				) {
+					item.alias = windowsAlias(name);
+				}
+				if (item.kind === "directory") {
+					const indexName =
+						indexParent === undefined
+							? undefined
+							: index.match(indexParent, name);
+					const indexPath =
+						indexName &&
+						(indexParent ? `${indexParent}/${indexName}` : indexName);
+					annotate(item.children, item.path, indexPath);
+				}
+			}
+		};
+		annotate(nodes, "", "");
+	}
+	return nodes;
+}
+
 export function rankSidebarSearchFiles(
 	vault: string,
 	query: string,
 	files: readonly SidebarFileResult[],
 	wikiHits: readonly WikiSearchCandidate[],
+	tree: readonly FileNode[] = [],
 ): SidebarFileResult[] {
 	if (!query.trim()) return [];
+	const paths = sidebarWindowsPaths(vault, tree, files);
+	const byPath = new Map(files.map((file) => [file.vaultRelPath, file]));
 	const results = new Map<string, { file: SidebarFileResult; score: number }>();
 	const add = (file: SidebarFileResult, score: number) => {
-		if (score > (results.get(file.vaultRelPath)?.score ?? 0)) {
-			results.set(file.vaultRelPath, { file, score });
+		const key = file.vaultRelPath;
+		if (score > (results.get(key)?.score ?? 0)) {
+			results.set(key, { file, score });
 		}
 	};
 	for (const file of files) {
@@ -187,26 +513,29 @@ export function rankSidebarSearchFiles(
 			),
 		);
 	}
-	for (const hit of wikiHits) {
-		if (hit.kind !== "file") continue;
-		const target = sidebarLauncherFileTarget(vault, hit.path);
-		if (target) {
-			const labelScore = fuzzyScore(query, hit.label);
-			add({ ...target, label: hit.label }, Math.max(1, labelScore));
-		}
+	const indexed = sidebarIndexFiles(vault, wikiHits);
+	for (const file of withIndexAmbiguities(
+		indexed,
+		paths && new SidebarWindowsPaths(),
+	)) {
+		add(
+			resolveSidebarFile(file, byPath, paths),
+			Math.max(1, fuzzyScore(query, file.label)),
+		);
 	}
 	const exact = sidebarLauncherFileTarget(vault, query);
-	if (
-		exact &&
-		(results.has(exact.vaultRelPath) || !results.size || /[/\\]/.test(query))
-	) {
-		add(
-			results.get(exact.vaultRelPath)?.file ?? {
-				...exact,
-				label: basenameOf(exact.vaultRelPath),
-			},
-			Number.POSITIVE_INFINITY,
-		);
+	if (exact) {
+		const file =
+			results.get(exact.vaultRelPath)?.file ??
+			resolveSidebarFile(
+				{ ...exact, label: basenameOf(exact.vaultRelPath) },
+				byPath,
+				paths,
+			);
+		const existing = results.get(file.vaultRelPath)?.file;
+		if (existing || !results.size || /[/\\]/.test(query)) {
+			add(existing ?? file, Number.POSITIVE_INFINITY);
+		}
 	}
 	return [...results.values()]
 		.sort((left, right) => right.score - left.score)
