@@ -1,0 +1,239 @@
+import { logger } from "@/lib/core/logger";
+
+type Stats = { n: number; p50: number; p95: number; max: number; over20: number; over50: number; mean: number };
+function stats(xs: number[]): Stats {
+	const s = [...xs].sort((a, b) => a - b);
+	const q = (p: number) => s[Math.min(s.length - 1, Math.floor(p * s.length))] ?? 0;
+	return {
+		n: s.length,
+		p50: +q(0.5).toFixed(1),
+		p95: +q(0.95).toFixed(1),
+		max: +(s[s.length - 1] ?? 0).toFixed(1),
+		over20: s.filter((x) => x > 20).length,
+		over50: s.filter((x) => x > 50).length,
+		mean: +(s.reduce((a, b) => a + b, 0) / Math.max(1, s.length)).toFixed(2),
+	};
+}
+const raf = () => new Promise<number>((r) => requestAnimationFrame(r));
+
+function domStats() {
+	const all = document.getElementsByTagName("*").length;
+	let cvAuto = 0;
+	for (const el of document.querySelectorAll("*")) {
+		if (getComputedStyle(el).getPropertyValue("content-visibility") === "auto") cvAuto++;
+	}
+	const items = document.querySelectorAll('[data-slot="message-scroller-item"]').length;
+	const agent = document.querySelector('[data-slot="message-scroller-viewport"]');
+	const blocks = agent ? Array.from(agent.querySelectorAll<HTMLElement>('[data-slot="code-block-content"]')) : [];
+	const code = blocks.map((b) => {
+		const cs = getComputedStyle(b);
+		return {
+			wrap: !!b.closest("[data-wrap]") || b.hasAttribute("data-wrap"),
+			overflowX: b.scrollWidth > b.clientWidth + 1,
+			hBar: b.offsetHeight - b.clientHeight - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth),
+			mask: cs.getPropertyValue("mask-image") || cs.getPropertyValue("-webkit-mask-image"),
+			anim: cs.animationName,
+		};
+	});
+	return { all, cvAuto, items, agentNodes: agent ? agent.getElementsByTagName("*").length : 0, code };
+}
+
+const OVERRIDES: Record<string, string> = {
+	cv: '[data-slot="message-scroller-item"],[data-slot="message-scroller-item"] *{content-visibility:visible!important;contain-intrinsic-size:none!important}',
+	cvall: '*{content-visibility:visible!important;contain-intrinsic-size:none!important}',
+	nofade: '[class*="scroll-fade"]{animation:none!important;animation-timeline:auto!important}',
+	idlenofade: '[class*="scroll-fade"]{animation:none!important;animation-timeline:auto!important}',
+	hideagent: '[data-slot="message-scroller-viewport"]{display:none!important}',
+};
+
+
+function disableHas(): () => void {
+	const removed: Array<{ parent: CSSStyleSheet | CSSGroupingRule; text: string; index: number }> = [];
+	const walk = (parent: CSSStyleSheet | CSSGroupingRule) => {
+		const rules = parent.cssRules;
+		for (let i = rules.length - 1; i >= 0; i--) {
+			const r = rules[i];
+			if (r instanceof CSSStyleRule && r.selectorText.includes(":has(")) {
+				removed.push({ parent, text: r.cssText, index: i });
+				parent.deleteRule(i);
+			} else if ("cssRules" in r) {
+				try { walk(r as CSSGroupingRule); } catch { /* */ }
+			}
+		}
+	};
+	for (const sh of Array.from(document.styleSheets)) {
+		try { walk(sh); } catch { /* cross-origin */ }
+	}
+	(window as unknown as { __hasRemoved: number }).__hasRemoved = removed.length;
+	return () => {
+		for (const r of removed.reverse()) {
+			try { r.parent.insertRule(r.text, r.index); } catch { /* */ }
+		}
+	};
+}
+
+function inflate(times: number): number {
+	const vp = document.querySelector('[data-slot="message-scroller-viewport"]');
+	const items = vp ? Array.from(vp.querySelectorAll('[data-slot="message-scroller-item"]')).filter((el) => !(el as HTMLElement).dataset.probeClone && el.querySelector("pre, [class*=scroll-fade]")) : [];
+	const last = items[items.length - 1];
+	if (!last?.parentElement) return 0;
+	for (let i = 0; i < times; i++) {
+		for (const it of items) {
+			const c = it.cloneNode(true) as HTMLElement;
+			c.dataset.probeClone = "1";
+			last.parentElement.appendChild(c);
+		}
+	}
+	return vp ? vp.getElementsByTagName("*").length : 0;
+}
+(window as unknown as { __inflate: typeof inflate }).__inflate = inflate;
+
+function trackMutations() {
+	const counts = new Map<string, number>();
+	const mo = new MutationObserver((recs) => {
+		for (const r of recs) {
+			const t = r.target as Element;
+			const cls = (t.getAttribute?.("class") ?? "").split(/\s+/).slice(0, 2).join(".");
+			const k = `${r.type}:${r.attributeName ?? ""}:${t.nodeName}.${cls}`.slice(0, 90);
+			counts.set(k, (counts.get(k) ?? 0) + 1);
+		}
+	});
+	mo.observe(document.body, { subtree: true, attributes: true, childList: true, characterData: true });
+	return () => {
+		mo.disconnect();
+		return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+	};
+}
+
+async function scrollRun(frames = 240, step = 40, idle = false) {
+	const el = document.querySelector<HTMLElement>("[data-pdf-viewport]");
+	if (!el) return null;
+	el.scrollTop = 0;
+	await raf();
+	await raf();
+	const deltas: number[] = [];
+	const forced: number[] = [];
+	let last = await raf();
+	for (let i = 0; i < frames; i++) {
+		const dir = i < frames / 2 ? 1 : -1;
+		if (!idle) el.scrollTop += dir * step;
+		const now = await raf();
+		const t0 = performance.now();
+		void getComputedStyle(document.body).color;
+		void document.body.offsetHeight;
+		forced.push(performance.now() - t0);
+		deltas.push(now - last);
+		last = now;
+	}
+	return { frame: stats(deltas), forced: stats(forced) };
+}
+
+async function bench(label: string) {
+	const out: Record<string, unknown> = { label, dom: domStats(), anims: document.getAnimations().length };
+	for (const mode of (window as unknown as {__modes?: string[]}).__modes ?? ["warm", "base", "nofade", "base2", "idle", "idlenofade"]) {
+		const css = OVERRIDES[mode];
+		let tag: HTMLStyleElement | null = null;
+		if (css) {
+			tag = document.createElement("style");
+			tag.textContent = css;
+			document.head.appendChild(tag);
+			await raf();
+			await raf();
+		}
+		const restore = mode === "nohas" ? disableHas() : null;
+		const stopMo = mode === "base" ? trackMutations() : null;
+		const pv = document.querySelector<HTMLElement>("[data-pdf-viewport]");
+		if (mode === "noscrollcls") pv?.classList.remove("agentero-scroll-both");
+		out[mode] = await scrollRun(240, 40, mode === "idle" || mode === "idlenofade");
+		if (mode === "noscrollcls") pv?.classList.add("agentero-scroll-both");
+		if (stopMo) out.mutations = stopMo();
+		restore?.();
+		if (mode === "nohas") out.hasRemoved = (window as unknown as { __hasRemoved: number }).__hasRemoved;
+		tag?.remove();
+		await raf();
+		await raf();
+	}
+	const line = `PROBE1316 ${JSON.stringify(out)}`;
+	logger.info(line);
+	let box = document.getElementById("probe1316");
+	if (!box) {
+		box = document.createElement("pre");
+		box.id = "probe1316";
+		box.style.cssText = "position:fixed;left:4px;bottom:4px;z-index:99999;max-width:60vw;white-space:pre-wrap;font:10px monospace;background:#ffd;color:#000;padding:4px;pointer-events:none";
+		document.body.appendChild(box);
+	}
+	box.textContent = line;
+}
+
+(window as unknown as { __probe1316: typeof bench }).__probe1316 = bench;
+let run = 0;
+window.addEventListener("keydown", (e) => {
+	if (e.ctrlKey && e.altKey && e.code === "KeyP") {
+		e.preventDefault();
+		void bench(`run${++run}`);
+	}
+	if (e.ctrlKey && e.altKey && e.code === "KeyI") {
+		e.preventDefault();
+		logger.info(`PROBE1316 inflate agentNodes=${inflate(20)}`);
+	}
+	if (e.ctrlKey && e.altKey && e.code === "KeyD") {
+		e.preventDefault();
+		void diag();
+	}
+	if (e.ctrlKey && e.altKey && e.code === "KeyC") {
+		e.preventDefault();
+		document.querySelector('[data-slot="message-scroller-viewport"] pre')?.scrollIntoView({ block: "center" });
+	}
+	if (e.ctrlKey && e.altKey && e.code === "KeyB") {
+		e.preventDefault();
+		const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-slot="message-scroller-viewport"] [data-slot="code-block"]'));
+		const target = blocks.filter((b) => b.textContent?.includes("curl")).pop();
+		target?.scrollIntoView({ block: "center" });
+	}
+	if (e.ctrlKey && e.altKey && e.code === "KeyW") {
+		e.preventDefault();
+		const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-slot="message-scroller-viewport"] [data-slot="code-block"]'));
+		const src = blocks.filter((b) => b.textContent?.includes("curl")).pop();
+		if (src?.parentElement && !document.querySelector("[data-probe-wrap]")) {
+			const c = src.cloneNode(true) as HTMLElement;
+			c.dataset.probeWrap = "1";
+			c.querySelector('[data-slot="code-block-content"]')?.setAttribute("data-wrap", "true");
+			src.parentElement.insertBefore(c, src.nextSibling);
+		}
+	}
+	if (e.ctrlKey && e.altKey && e.code === "KeyO") {
+		e.preventDefault();
+		document.getElementById("probe1316")?.remove();
+	}
+});
+
+async function diag() {
+	const anims = document.getAnimations().map((a) => {
+		const eff = a.effect as KeyframeEffect | null;
+		const t = eff?.target as Element | null;
+		const name = (a as CSSAnimation).animationName ?? (a as CSSTransition).transitionProperty ?? a.id;
+		const inAgent = !!t?.closest('[data-slot="message-scroller-viewport"]');
+		return `${a.constructor.name}:${name}:${a.playState}:${t?.nodeName}.${(t?.getAttribute("class") ?? "").slice(0, 80)}:agent=${inAgent}`;
+	});
+	const orig = window.requestAnimationFrame;
+	const stacks = new Map<string, number>();
+	window.requestAnimationFrame = (cb) => {
+		const st = (new Error().stack ?? "").split("\n").slice(1, 4).map((l) => l.replace(/https?:\/\/localhost:1420/g, "").replace(/\?[^:]*/g, "").trim()).join(" < ");
+		stacks.set(st, (stacks.get(st) ?? 0) + 1);
+		return orig.call(window, cb);
+	};
+	await new Promise((r) => setTimeout(r, 2000));
+	window.requestAnimationFrame = orig;
+	const ro = [...stacks.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+	const line = `PROBE1316 DIAG ${JSON.stringify({ anims, raf2s: ro })}`;
+	logger.info(line);
+	console.log(line);
+	let box = document.getElementById("probe1316");
+	if (!box) {
+		box = document.createElement("pre");
+		box.id = "probe1316";
+		box.style.cssText = "position:fixed;left:4px;bottom:4px;z-index:99999;max-width:60vw;white-space:pre-wrap;font:10px monospace;background:#ffd;color:#000;padding:4px;pointer-events:none";
+		document.body.appendChild(box);
+	}
+	box.textContent = line;
+}
