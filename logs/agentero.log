@@ -1,0 +1,85 @@
+[2026-12-07][09:39:41][DEBUG][tauri_runtime_wry] web content process terminated
+[2026-12-07][09:39:42][DEBUG][agentero::agent] ACP process-tree wrapper unavailable; agents start unguarded
+[2026-12-07][09:39:42][INFO][agentero::layout::model_assets] startup layout model download job=4489262b-707f-419c-a1c4-73fb3faa917c
+[2026-12-07][09:39:42][INFO][agentero::layout::model_assets] downloading layout model from modelscope (https://www.modelscope.cn/models/greatv/oar-ocr/resolve/master/pp-doclayoutv3.onnx)
+[2026-12-07][09:39:42][INFO][agentero::op] op start app_ready debug=true
+[2026-12-07][09:39:42][INFO][agentero::op] op end finder_service_install ok=true path=/Users/devin/Library/Services/Open with Agentero.workflow bundle=/Users/devin/repos/Agentero/target/debug/agentero
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start frontend_boot
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=entry ms=6321
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=settings ms=6351
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=theme ms=6352
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=i18n ms=6352
+[2026-12-07][09:39:49][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] logger: attachConsole ready
+[2026-12-07][09:39:50][INFO][agentero::layout::model_assets] layout model ready path=/Users/devin/.cache/agentero/models/pp-doclayoutv3.onnx source=modelscope size=129955811
+[2026-12-07][09:39:53][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=app-module ms=9800
+[2026-12-07][09:39:53][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end frontend_boot ok=true duration_ms=9801 window=main
+[2026-12-07][09:39:53][DEBUG][agentero::connector] set_vault handle=(none)
+[2026-12-07][09:39:53][INFO][agentero::op] op start fs_watch_stop
+[2026-12-07][09:39:53][INFO][agentero::op] op end fs_watch_stop ok=true duration_ms=0
+[2026-12-07][09:39:53][INFO][agentero::op] op start connector_set_enabled enabled=false
+[2026-12-07][09:39:53][INFO][agentero::op] op start mcp_set_enabled enabled=false
+[2026-12-07][09:39:53][INFO][agentero::op] op end mcp_set_enabled ok=true duration_ms=0 enabled=false listening=false port=8765
+[2026-12-07][09:39:53][INFO][agentero::op] op end connector_set_enabled ok=true duration_ms=0 enabled=false listening=false port=23119
+[2026-12-07][09:43:32][INFO][agentero::op] op start graph_rebuild
+[2026-12-07][09:43:32][INFO][agentero::op] op end graph_rebuild ok=true duration_ms=37
+[2026-12-07][09:43:32][DEBUG][agentero::connector] set_vault handle=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start fs_watch_start path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_allow_fs_scope path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=0 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_hold path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_hold ok=true duration_ms=1 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start paper_list
+[2026-12-07][09:43:32][INFO][agentero::op] op end paper_list ok=true duration_ms=3 count=1
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=4 vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::cli] vault mailboxes now ["/Users/devin/Documents/repro-1351-vault"]
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_ensure path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start ensureVault path=/Users/devin/Documents/repro-1351-vault locale=en
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_ensure ok=true duration_ms=38 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end ensureVault ok=true duration_ms=51 path=/Users/devin/Documents/repro-1351-vault locale=en
+[2026-12-07][09:43:33][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:43:33][INFO][agentero::op] op end graph_apply ok=true duration_ms=5
+[2026-12-07][09:44:00][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:00][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf: system CJK font fallback ready path=/System/Library/Fonts/Supplemental/Arial Unicode.ttf bytes=23278008
+[2026-12-07][09:44:01][INFO][agentero::op] op start paper_list
+[2026-12-07][09:44:01][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
+[2026-12-07][09:44:01][INFO][agentero::op] op start paper_refs_list path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op end paper_refs_list ok=true duration_ms=0 path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op start paper_refs_list path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op end paper_refs_list ok=true duration_ms=0 path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] citation dest map: cache hit key=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need/Attention-Is-All-You-Need.pdf:24714
+[2026-12-07][09:44:01][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] citation dest map: built key=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need/Attention-Is-All-You-Need.pdf:24714 source=viewer-bytes cites=0 crossrefs=0 crossrefKinds=0 duration_ms=53
+[2026-12-07][09:44:02][INFO][agentero::op] op start paper_ensure
+[2026-12-07][09:44:02][INFO][agentero::op] op end paper_ensure ok=true duration_ms=0 count=0
+[2026-12-07][09:44:02][INFO][agentero::op] op start paper_list
+[2026-12-07][09:44:02][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
+[2026-12-07][09:44:02][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:44:02][INFO][agentero::op] op end graph_apply ok=true duration_ms=3
+[2026-12-07][09:44:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.layout.complete documentId=headless-layout-78e72449-025e-482e-a30d-6c732470718d duration_ms=4927
+[2026-12-07][09:44:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.layout.complete documentId=view-42273fd2-179a-47bd-b09a-64d80c1b647a::r1 duration_ms=4
+[2026-12-07][09:44:07][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:07][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:17][INFO][agentero::op] op start paper_ensure
+[2026-12-07][09:44:17][INFO][agentero::op] op end paper_ensure ok=true duration_ms=0 fallback=rescan count=0
+[2026-12-07][09:44:17][INFO][agentero::op] op end paper_rescan ok=true duration_ms=0 fallback=ensure count=0
+[2026-12-07][09:44:17][INFO][agentero::op] op start paper_list
+[2026-12-07][09:44:17][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
+[2026-12-07][09:44:17][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:44:17][INFO][agentero::op] op end graph_apply ok=true duration_ms=0
+[2026-12-07][09:44:18][WARN][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf: read local bytes failed path=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need error=failed to read file as text at path: /Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need with error: Is a directory (os error 21)
+[2026-12-07][09:44:21][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.background.engine released
+[2026-12-07][09:44:23][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op enqueue local_activity kind=paperRead task_id=task-mxdk87w5-waduei title=AI paper reading concurrency=unlimited
+[2026-12-07][09:44:23][INFO][agentero::op] op start agent_run_once agent_id=default prompt_len=518 images=0
+[2026-12-07][09:44:23][ERROR][agentero::op] op end agent_run_once ok=false duration_ms=0 agent_id=default prompt_len=518 images=0 error_code=message error=No agent configured. Add one in Settings → Agent.
+[2026-12-07][09:45:48][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:45:48][INFO][agentero::op] op end graph_apply ok=true duration_ms=3
+[2026-12-07][09:46:14][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:46:14][INFO][agentero::op] op end graph_apply ok=true duration_ms=2
+[2026-12-07][09:48:44][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:48:44][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=7 vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:48:44][INFO][agentero::op] op start paper_list
+[2026-12-07][09:48:44][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1

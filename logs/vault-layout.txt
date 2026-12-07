@@ -1,0 +1,30 @@
+# after Scenario C (ideas.md renamed to methods.md)
+papers
+papers/Attention-Is-All-You-Need
+papers/Attention-Is-All-You-Need/Attention-Is-All-You-Need.pdf
+papers/Attention-Is-All-You-Need/NOTES.md
+papers/Attention-Is-All-You-Need/PAPER.md
+papers/Attention-Is-All-You-Need/metadata.json
+papers/Attention-Is-All-You-Need/methods.md
+papers/Attention-Is-All-You-Need/source
+papers/Attention-Is-All-You-Need/source/.paper-md-revision
+papers/Attention-Is-All-You-Need/source/agentero-cite.json
+papers/Attention-Is-All-You-Need/source/layout-index.json
+papers/Attention-Is-All-You-Need/source/layout.json
+
+# metadata.json
+{
+  "path": "papers/Attention-Is-All-You-Need",
+  "id": "Attention-Is-All-You-Need",
+  "type": "pdf",
+  "title": "Attention Is All You Need",
+  "authors": [],
+  "tags": [],
+  "body_source": "ocr",
+  "body_quality": "low",
+  "meta_source": "local",
+  "status": "completed",
+  "is_read": false,
+  "added_at": "2026-12-07T17:19:57.908Z",
+  "updated_at": "2026-12-07T17:44:00.718Z"
+}

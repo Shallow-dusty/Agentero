@@ -1,0 +1,1022 @@
+Already up to date
+Done in 196ms using pnpm v11.5.3
+$ tauri dev
+     Running BeforeDevCommand (`pnpm cli:bundle && pnpm dictionary:stage && pnpm pdfium:stage && pnpm adapters:stage && pnpm dev`)
+$ node scripts/prepare-bundled-cli.mjs
+[prepare-bundled-cli] cargo build -p agentero-cli
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.4
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling bytes v1.12.1
+   Compiling once_cell v1.21.4
+   Compiling libm v0.2.16
+   Compiling version_check v0.9.5
+   Compiling serde v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling itoa v1.0.18
+   Compiling proc-macro2 v1.0.107
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.10
+   Compiling pin-project-lite v0.2.17
+   Compiling num-traits v0.2.19
+   Compiling pkg-config v0.3.33
+   Compiling core-foundation-sys v0.8.7
+   Compiling percent-encoding v2.3.2
+   Compiling http v1.5.0
+   Compiling fs_extra v1.3.0
+   Compiling futures-core v0.3.33
+   Compiling dunce v1.0.5
+   Compiling stable_deref_trait v1.2.1
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling aws-lc-rs v1.18.0
+   Compiling crc32fast v1.5.0
+   Compiling adler2 v2.0.1
+   Compiling zeroize v1.9.0
+   Compiling futures-sink v0.3.33
+   Compiling siphasher v1.0.3
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling hashbrown v0.17.1
+   Compiling rustls-pki-types v1.15.1
+   Compiling httparse v1.10.1
+   Compiling bytemuck v1.25.2
+   Compiling untrusted v0.9.0
+   Compiling jobserver v0.1.35
+   Compiling mio v1.2.2
+   Compiling socket2 v0.6.5
+   Compiling getrandom v0.2.17
+   Compiling cc v1.4.2
+   Compiling base64 v0.22.1
+   Compiling utf8_iter v1.0.4
+   Compiling zlib-rs v0.6.8
+   Compiling zerocopy v0.8.56
+   Compiling errno v0.3.14
+   Compiling typenum v1.20.1
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling num-integer v0.1.46
+   Compiling phf_shared v0.13.1
+   Compiling futures-task v0.3.33
+   Compiling futures-channel v0.3.33
+   Compiling log v0.4.33
+   Compiling phf_generator v0.13.1
+   Compiling http-body v1.1.0
+   Compiling cmake v0.1.58
+   Compiling rustls v0.23.46
+   Compiling signal-hook-registry v1.4.8
+   Compiling subtle v2.6.1
+   Compiling parking_lot_core v0.9.12
+   Compiling tower-service v0.3.3
+   Compiling num-complex v0.4.6
+   Compiling ahash v0.8.12
+   Compiling tracing-core v0.1.36
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.2
+   Compiling new_debug_unreachable v1.0.6
+   Compiling getrandom v0.3.4
+   Compiling simd-adler32 v0.3.10
+   Compiling miniz_oxide v0.8.9
+   Compiling phf_codegen v0.13.1
+   Compiling aws-lc-sys v0.44.0
+   Compiling ring v0.17.14
+   Compiling parking_lot v0.12.5
+   Compiling iana-time-zone v0.1.65
+   Compiling generic-array v0.14.7
+   Compiling atomic-waker v1.1.2
+   Compiling try-lock v0.2.5
+   Compiling tokio v1.54.1
+   Compiling want v0.3.1
+   Compiling webpki-roots v1.0.11
+   Compiling sync_wrapper v1.0.2
+   Compiling tower-layer v0.3.3
+   Compiling arrayvec v0.7.8
+   Compiling string_cache_codegen v0.6.1
+   Compiling num-bigint v0.5.1
+   Compiling synstructure v0.13.2
+   Compiling synstructure v0.14.0
+   Compiling precomputed-hash v0.1.1
+   Compiling ipnet v2.12.1
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.4
+   Compiling web_atoms v0.2.5
+   Compiling http-body-util v0.1.4
+   Compiling filetime v0.2.29
+   Compiling security-framework-sys v2.17.0
+   Compiling core-foundation v0.10.1
+   Compiling crossbeam-utils v0.8.22
+   Compiling thiserror v2.0.20
+   Compiling zerofrom-derive v0.1.7
+   Compiling zerocopy-derive v0.8.56
+   Compiling futures-macro v0.3.33
+   Compiling phf_macros v0.13.1
+   Compiling serde_derive v1.0.229
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling futures-util v0.3.33
+   Compiling zerofrom v0.1.8
+   Compiling flate2 v1.1.9
+   Compiling phf v0.13.1
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling xattr v1.6.1
+   Compiling thiserror-impl v2.0.20
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.5
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling security-framework v3.7.0
+   Compiling indexmap v2.14.0
+   Compiling ureq-proto v0.6.0
+   Compiling num-bigint v0.4.8
+   Compiling chrono v0.4.45
+   Compiling icu_provider v2.4.0
+   Compiling string_cache v0.9.0
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.11
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling system-configuration-sys v0.6.0
+   Compiling mime v0.3.17
+   Compiling utf8-zero v0.8.1
+   Compiling crossbeam-epoch v0.9.20
+   Compiling num-rational v0.4.2
+   Compiling half v2.7.1
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling idna_adapter v1.2.2
+   Compiling arrow-buffer v60.2.0
+   Compiling regex-automata v0.4.18
+   Compiling serde_json v1.0.151
+   Compiling tokio-util v0.7.19
+   Compiling tar v0.4.46
+   Compiling idna v1.1.0
+   Compiling equator-macro v0.4.2
+   Compiling crypto-common v0.1.7
+   Compiling arrow-data v60.2.0
+   Compiling tracing v0.1.44
+   Compiling tendril v0.5.1
+   Compiling hybrid-array v0.4.14
+   Compiling cfg_aliases v0.2.2
+   Compiling crossbeam-deque v0.8.7
+   Compiling h2 v0.4.20
+   Compiling nix v0.31.3
+   Compiling equator v0.4.2
+   Compiling tracing-attributes v0.1.31
+   Compiling core-foundation v0.9.4
+   Compiling form_urlencoded v1.2.2
+   Compiling nom v8.0.0
+   Compiling encoding_rs v0.8.35
+   Compiling either v1.17.0
+   Compiling arrow-array v60.2.0
+   Compiling anyhow v1.0.104
+   Compiling rayon-core v1.13.0
+   Compiling paste v1.0.15
+   Compiling tinyvec_macros v0.1.1
+   Compiling bumpalo v3.20.3
+   Compiling vcpkg v0.2.15
+   Compiling tinyvec v1.12.0
+   Compiling regex v1.13.1
+   Compiling system-configuration v0.7.0
+   Compiling aligned-vec v0.6.4
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling block-padding v0.3.3
+   Compiling unicase v2.9.0
+   Compiling quick-error v2.0.1
+   Compiling hyper v1.11.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling weezl v0.1.12
+   Compiling httpdate v1.0.3
+   Compiling const-oid v0.10.2
+   Compiling ref-cast v1.0.26
+   Compiling ryu v1.0.23
+   Compiling digest v0.11.3
+   Compiling url v2.5.8
+   Compiling inout v0.1.4
+   Compiling arrow-cmp v60.2.0
+   Compiling v_frame v0.3.9
+   Compiling tower v0.5.3
+   Compiling ref-cast-impl v1.0.26
+   Compiling hyper-util v0.1.20
+   Compiling fdeflate v0.3.7
+   Compiling core_maths v0.1.1
+   Compiling cpufeatures v0.3.0
+   Compiling as-slice v0.2.1
+   Compiling slotmap v1.1.1
+   Compiling typed-path v0.13.0
+   Compiling float-cmp v0.9.0
+   Compiling bitflags v1.3.2
+   Compiling av-scenechange v0.14.1
+   Compiling built v0.8.1
+   Compiling unicode-properties v0.1.4
+   Compiling utf8parse v0.2.2
+   Compiling arrayref v0.3.9
+   Compiling anstyle-parse v1.0.0
+   Compiling strict-num v0.1.1
+   Compiling sha2 v0.11.0
+   Compiling aligned v0.4.3
+   Compiling ttf-parser v0.24.1
+   Compiling tower-http v0.6.11
+   Compiling arrow-select v60.2.0
+   Compiling rayon v1.12.0
+   Compiling rav1e v0.8.1
+   Compiling cipher v0.4.4
+   Compiling mime_guess v2.0.5
+   Compiling zopfli v0.8.3
+   Compiling profiling-procmacros v1.0.18
+   Compiling arg_enum_proc_macro v0.3.4
+   Compiling block-buffer v0.10.4
+   Compiling no_std_io2 v0.9.4
+   Compiling pulp v0.22.3
+   Compiling colorchoice v1.0.5
+   Compiling color_quant v1.1.0
+   Compiling dtoa v1.0.11
+   Compiling y4m v0.8.0
+   Compiling unicode-bidi v0.3.18
+   Compiling num-conv v0.2.2
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle v1.0.14
+   Compiling anstyle-query v1.1.5
+   Compiling byteorder-lite v0.1.0
+   Compiling pastey v0.1.1
+   Compiling bit-vec v0.8.0
+   Compiling time-core v0.1.9
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling anstream v1.0.0
+   Compiling dtoa-short v0.3.5
+   Compiling digest v0.10.7
+   Compiling bit-set v0.8.0
+   Compiling bitstream-io v4.10.0
+   Compiling time-macros v0.2.32
+   Compiling zip v9.1.3
+   Compiling profiling v1.0.18
+   Compiling tiny-skia-path v0.11.4
+   Compiling av1-grain v0.2.5
+   Compiling itertools v0.14.0
+   Compiling markup5ever v0.38.0
+   Compiling uuid v1.24.0
+   Compiling cssparser-macros v0.7.0
+   Compiling num-derive v0.4.2
+   Compiling derive_more-impl v2.1.1
+   Compiling chacha20 v0.10.2
+   Compiling kurbo v0.11.3
+   Compiling selectors v0.38.0
+   Compiling rgb v0.8.53
+   Compiling memmap2 v0.9.11
+   Compiling cpufeatures v0.2.17
+   Compiling simd_helpers v0.1.0
+   Compiling cookie v0.18.3
+   Compiling maybe-rayon v0.1.1
+   Compiling imgref v1.12.2
+   Compiling noop_proc_macro v0.3.0
+   Compiling unicode-ccc v0.3.0
+   Compiling zune-core v0.5.3
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling powerfmt v0.2.0
+   Compiling unicode-script v0.5.8
+   Compiling base64 v0.23.1
+   Compiling deranged v0.5.8
+   Compiling unicode-bidi-mirroring v0.3.0
+   Compiling reborrow v0.5.5
+   Compiling derive_more v2.1.1
+   Compiling zune-jpeg v0.5.15
+   Compiling loop9 v0.1.5
+   Compiling rustybuzz v0.18.0
+   Compiling comfy-table v8.0.1
+   Compiling arrow-ord v60.2.0
+   Compiling fontdb v0.22.0
+   Compiling cssparser v0.37.0
+   Compiling time v0.3.55
+   Compiling svgtypes v0.15.3
+   Compiling rand v0.10.2
+   Compiling png v0.17.16
+   Compiling serde_urlencoded v0.7.1
+   Compiling libsqlite3-sys v0.30.1
+   Compiling unicode-normalization v0.1.25
+   Compiling markup5ever v0.39.0
+   Compiling avif-serialize v0.8.9
+   Compiling serde_derive_internals v0.30.0
+   Compiling zune-inflate v0.2.54
+   Compiling blake3 v1.8.6
+   Compiling num-iter v0.1.46
+   Compiling atoi v3.1.1
+   Compiling servo_arc v0.4.3
+   Compiling matrixmultiply v0.3.11
+   Compiling libloading v0.8.9
+   Compiling fax v0.2.7
+   Compiling clap_lex v1.1.0
+   Compiling xmlwriter v0.1.0
+   Compiling imagesize v0.13.0
+   Compiling litrs v1.0.0
+   Compiling psl-types v2.0.11
+   Compiling bit_field v0.10.3
+   Compiling pico-args v0.5.0
+   Compiling strsim v0.11.1
+   Compiling signal-hook v0.3.18
+   Compiling roxmltree v0.20.0
+   Compiling rustc-hash v2.1.3
+   Compiling unicode-vo v0.1.0
+   Compiling dyn-clone v1.0.20
+   Compiling data-url v0.3.2
+   Compiling lebe v0.5.3
+   Compiling zune-core v0.4.12
+   Compiling pxfm v0.1.30
+   Compiling usvg v0.44.0
+   Compiling zune-jpeg v0.4.21
+   Compiling document-features v0.2.12
+   Compiling clap_builder v4.6.6
+   Compiling exr v1.74.2
+   Compiling publicsuffix v2.3.0
+   Compiling tiff v0.11.3
+   Compiling ravif v0.13.0
+   Compiling schemars_derive v1.2.2
+   Compiling fluent-uri v0.3.2
+   Compiling arrow-cast v60.2.0
+   Compiling num v0.4.3
+   Compiling moxcms v0.8.1
+   Compiling stringprep v0.1.5
+   Compiling html5ever v0.39.0
+   Compiling tiny-skia v0.11.4
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling arrow-string v60.2.0
+   Compiling aes v0.8.4
+   Compiling sha2 v0.10.9
+   Compiling xml5ever v0.38.0
+   Compiling html5ever v0.38.0
+   Compiling md-5 v0.10.6
+   Compiling image-webp v0.1.3
+   Compiling image-webp v0.2.4
+   Compiling gif v0.13.3
+   Compiling gif v0.14.2
+   Compiling cbc v0.1.2
+   Compiling ecb v0.1.2
+   Compiling clap_derive v4.6.4
+   Compiling strum_macros v0.27.2
+   Compiling png v0.18.1
+   Compiling arrow-arith v60.2.0
+   Compiling arrow-row v60.2.0
+   Compiling hashbrown v0.14.5
+   Compiling qoi v0.4.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling pulldown-cmark v0.13.6
+   Compiling foldhash v0.2.0
+   Compiling fastrand v2.5.0
+   Compiling rangemap v1.7.1
+   Compiling fallible-iterator v0.3.0
+   Compiling option-ext v0.2.0
+   Compiling constant_time_eq v0.4.2
+   Compiling Inflector v0.11.4
+   Compiling uuid-simd v0.8.0
+   Compiling dirs-sys v0.5.0
+   Compiling tempfile v3.27.0
+   Compiling dom_query v0.28.0
+   Compiling strum v0.27.2
+   Compiling specta-macros v2.0.0-rc.25
+   Compiling lopdf v0.42.0
+   Compiling arrow v60.2.0
+   Compiling fraction v0.15.4
+   Compiling image v0.25.10
+   Compiling clap v4.6.6
+   Compiling hashlink v0.9.1
+   Compiling resvg v0.44.0
+   Compiling markup5ever_rcdom v0.38.0+unofficial
+   Compiling schemars v1.2.2
+   Compiling referencing v0.33.0
+   Compiling cookie_store v0.22.1
+   Compiling fancy-regex v0.16.2
+   Compiling quick-xml v0.41.0
+   Compiling futures-executor v0.3.33
+   Compiling email_address v0.2.10
+   Compiling mediatype v0.21.0
+   Compiling async-trait v0.1.92
+   Compiling rmp v0.8.15
+   Compiling ordered-float v5.3.0
+   Compiling mio v0.8.11
+   Compiling web-time v1.1.0
+   Compiling env_home v0.1.0
+   Compiling html-escape v0.2.15
+   Compiling file-format v0.29.0
+   Compiling same-file v1.0.6
+   Compiling flagset v0.4.7
+   Compiling gjson v0.8.1
+   Compiling pulldown-cmark-escape v0.11.0
+   Compiling walkdir v2.5.0
+   Compiling signal-hook-mio v0.2.5
+   Compiling jsonschema v0.33.0
+   Compiling which v7.0.3
+   Compiling dom_smoothie v0.18.0
+   Compiling feed-rs v2.4.0
+   Compiling futures v0.3.33
+   Compiling specta v2.0.0-rc.25
+   Compiling htmd v0.5.5
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling rusqlite v0.32.1
+   Compiling dirs v6.0.0
+   Compiling tokio-stream v0.1.19
+   Compiling axum-core v0.5.6
+   Compiling sse-stream v0.2.5
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.3
+   Compiling fs2 v0.4.3
+   Compiling thread_local v1.1.10
+   Compiling byteorder v1.5.0
+   Compiling urlencoding v2.1.3
+   Compiling hex v0.4.3
+   Compiling pastey v0.2.3
+   Compiling matchit v0.8.4
+   Compiling winnow v0.5.40
+   Compiling fxhash v0.2.1
+   Compiling fuzzy-matcher v0.3.7
+   Compiling apple-native-keyring-store v1.0.2
+   Compiling crossterm v0.25.0
+   Compiling axum v0.8.9
+   Compiling newline-converter v0.3.0
+   Compiling rmcp v3.10.0
+   Compiling env_filter v2.0.0
+   Compiling unicode-width v0.1.14
+   Compiling keyring v4.2.0
+   Compiling env_logger v0.11.11
+   Compiling inquire v0.7.5
+   Compiling toml_edit v0.20.2
+   Compiling toml v0.8.2
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling rustls-webpki v0.103.16
+   Compiling tokio-rustls v0.26.4
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling ureq v3.3.0
+   Compiling hyper-rustls v0.27.9
+   Compiling reqwest v0.13.4
+   Compiling reqwest v0.12.28
+   Compiling liteparse-pdfium-sys v1.15.0
+   Compiling libduckdb-sys v1.20001.0
+   Compiling liteparse-pdfium v1.15.0
+   Compiling tesseract-rs v0.4.2 (https://github.com/poco-ai/tesseract-rs?rev=68f4c23633ad372742ca67581c98728583c23a40#68f4c236)
+   Compiling liteparse v2.21.3
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling duckdb v1.20001.0
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling agentero-core v0.19.5 (/Users/devin/repos/Agentero/crates/agentero-core)
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling agentero-mcp v0.19.5 (/Users/devin/repos/Agentero/crates/agentero-mcp)
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+   Compiling agentero-cli v0.19.5 (/Users/devin/repos/Agentero/cli)
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 42s
+[prepare-bundled-cli] /Users/devin/repos/Agentero/target/debug/agentero-cli → /Users/devin/repos/Agentero/src-tauri/sidecars/agentero-cli-aarch64-apple-darwin
+$ node scripts/prepare-dictionary.mjs
+[dictionary] verified 770611 ECDICT entries + 149 AI terms (75.4 MB)
+$ node scripts/prepare-pdfium.mjs
+[prepare-pdfium] /Users/devin/.cache/agentero-pdfium/lib/libpdfium.dylib → /Users/devin/repos/Agentero/src-tauri/pdfium/libpdfium.dylib (6711520 bytes)
+$ node scripts/prepare-adapters.mjs
+[prepare-adapters] /Users/devin/repos/Agentero/src-tauri/adapters/manifest.json is current (pinned versions staged); use --force to restage
+$ vite
+        Warn Waiting for your frontend dev server to start on http://localhost:1420/...
+
+  VITE v7.3.7  ready in 353 ms
+
+  ➜  Local:   http://localhost:1420/
+  ➜  Network: http://172.16.5.2:1420/
+     Running DevCommand (`cargo  run --no-default-features --features desktop --color always --`)
+        Info Watching /Users/devin/repos/Agentero/src-tauri for changes...
+        Info Watching /Users/devin/repos/Agentero/crates/agentero-core for changes...
+        Info Watching /Users/devin/repos/Agentero/crates/agentero-mcp for changes...
+   Compiling proc-macro2 v1.0.107
+   Compiling serde_core v1.0.229
+   Compiling bitflags v2.13.1
+   Compiling fnv v1.0.7
+   Compiling smallvec v1.15.2
+   Compiling serde v1.0.229
+   Compiling ident_case v1.0.1
+   Compiling log v0.4.33
+   Compiling litemap v0.8.2
+   Compiling serde_json v1.0.151
+    Building [>                         ] 67/971: proc-macro2(build.rs), serd…   Compiling writeable v0.6.4
+    Building [>                         ] 68/971: proc-macro2(build.rs), serd…   Compiling convert_case v0.10.0
+    Building [=>                        ] 87/971: proc-macro2(build.rs), serd…   Compiling unicode-xid v0.2.6
+    Building [=>                        ] 88/971: proc-macro2(build.rs), unic…    Building [=>                        ] 89/971: proc-macro2(build.rs), unic…   Compiling typeid v1.0.3
+   Compiling glob v0.3.4
+    Building [=>                       ] 102/971: unicode-xid, glob, serde(bu…   Compiling winnow v1.0.4
+   Compiling toml_writer v1.1.2+spec-1.1.0
+    Building [=>                       ] 108/971: unicode-xid, glob, serde(bu…   Compiling erased-serde v0.4.10
+    Building [=>                       ] 109/971: unicode-xid, glob, serde(bu…    Building [=>                       ] 110/971: unicode-xid, serde_core, gl…    Building [=>                       ] 111/971: unicode-xid, serde_core, gl…   Compiling scopeguard v1.2.0
+    Building [==>                      ] 117/971: serde_core, glob, toml_writ…   Compiling parking_lot_core v0.9.12
+   Compiling alloc-no-stdlib v3.0.0
+    Building [==>                      ] 120/971: serde_core, glob, parking_l…   Compiling lock_api v0.4.14
+    Building [==>                      ] 121/971: lock_api, serde_core, glob,…   Compiling indexmap v1.9.3
+    Building [==>                      ] 125/971: lock_api, serde_core, glob,…    Building [==>                      ] 126/971: lock_api, serde_core, glob,…   Compiling alloc-stdlib v0.3.0
+    Building [==>                      ] 127/971: lock_api, serde_core, glob,…   Compiling camino v1.2.5
+    Building [==>                      ] 128/971: lock_api, serde_core, glob,…    Building [==>                      ] 129/971: erased-serde(build), lock_a…    Building [==>                      ] 130/971: erased-serde(build), lock_a…    Building [==>                      ] 131/971: erased-serde(build), lock_a…    Building [==>                      ] 132/971: erased-serde(build), lock_a…   Compiling ctor v1.0.13
+    Building [==>                      ] 133/971: lock_api, serde_core, proc-…   Compiling regex-automata v0.4.18
+    Building [==>                      ] 134/971: serde_core, proc-macro2, gl…   Compiling toml_parser v1.1.3+spec-1.1.0
+    Building [==>                      ] 135/971: serde_core, proc-macro2, gl…   Compiling parking_lot v0.12.5
+    Building [==>                      ] 136/971: serde_core, proc-macro2, gl…   Compiling brotli-decompressor v6.2.0
+    Building [==>                      ] 137/971: serde_core, proc-macro2, gl…    Building [==>                      ] 138/971: serde_core, proc-macro2, gl…   Compiling hashbrown v0.12.3
+    Building [==>                      ] 139/971: serde_core, proc-macro2, gl…   Compiling heck v0.5.0
+    Building [==>                      ] 140/971: heck, serde_core, proc-macr…   Compiling schemars v0.8.22
+    Building [==>                      ] 141/971: heck, serde_core, proc-macr…   Compiling time v0.3.55
+    Building [==>                      ] 142/971: heck, serde_core, proc-macr…    Building [==>                      ] 143/971: heck, serde_core, proc-macr…   Compiling string_cache v0.9.0
+    Building [==>                      ] 144/971: heck, serde_core, proc-macr…   Compiling quick-xml v0.41.0
+    Building [==>                      ] 145/971: heck, serde_core, proc-macr…    Building [==>                      ] 146/971: heck, serde_core, proc-macr…    Building [==>                      ] 147/971: heck, serde_core, proc-macr…   Compiling tauri-utils v2.10.2
+    Building [==>                      ] 148/971: serde_core, proc-macro2, to…   Compiling quote v1.0.47
+    Building [==>                      ] 149/971: serde_core, proc-macro2, to…   Compiling base64 v0.21.7
+    Building [==>                      ] 150/971: serde_core, proc-macro2, to…    Building [==>                      ] 151/971: serde_json(build.rs), serde…   Compiling getrandom v0.3.4
+    Building [===>                     ] 161/971: serde_json(build.rs), serde…    Building [===>                     ] 162/971: serde_json(build.rs), tauri…   Compiling slab v0.4.12
+    Building [===>                     ] 167/971: serde_json(build.rs), serde…   Compiling syn v3.0.3
+    Building [===>                     ] 168/971: serde_json(build.rs), serde…   Compiling syn v2.0.119
+    Building [===>                     ] 169/971: serde_json(build.rs), serde…   Compiling string_cache_codegen v0.6.1
+    Building [===>                     ] 170/971: serde_core, toml_parser, sy…    Building [===>                     ] 171/971: serde_core, syn, serde_json…   Compiling utf16_iter v1.0.5
+    Building [===>                     ] 175/971: serde_core, syn, serde_json…   Compiling objc2-encode v4.1.0
+    Building [===>                     ] 176/971: serde_core, objc2-encode, s…    Building [===>                     ] 177/971: serde_core, objc2-encode, s…    Building [===>                     ] 178/971: serde_core, objc2-encode, s…   Compiling brotli v9.1.1
+    Building [===>                     ] 179/971: serde_core, objc2-encode, s…   Compiling web_atoms v0.2.5
+    Building [===>                     ] 180/971: serde_core, objc2-encode, s…   Compiling write16 v1.0.0
+    Building [===>                     ] 181/971: serde_core, objc2-encode, s…   Compiling objc2-exception-helper v0.1.1
+   Compiling objc2 v0.6.4
+   Compiling rustls v0.23.46
+    Building [====>                    ] 198/971: serde_core, objc2-exception…   Compiling generic-array v0.14.7
+    Building [====>                    ] 203/971: serde_core, objc2-exception…   Compiling dirs v7.0.0
+    Building [====>                    ] 206/971: dirs, serde_core, objc2-exc…   Compiling semver v1.0.28
+    Building [====>                    ] 207/971: dirs, serde_core, objc2-exc…    Building [====>                    ] 208/971: serde_core, objc2-exception…   Compiling serde_spanned v1.1.1
+    Building [====>                    ] 209/971: objc2-exception-helper(buil…   Compiling toml_datetime v1.1.1+spec-1.1.0
+    Building [====>                    ] 210/971: objc2-exception-helper(buil…    Building [====>                    ] 211/971: objc2-exception-helper(buil…   Compiling uuid v1.24.0
+    Building [====>                    ] 212/971: serde_spanned, syn, brotli,…   Compiling rustc_version v0.4.1
+    Building [====>                    ] 213/971: syn, brotli, uuid, serde_js…    Building [====>                    ] 214/971: syn, brotli, uuid, serde_js…   Compiling toml v1.1.4+spec-1.1.0
+    Building [====>                    ] 215/971: syn, brotli, uuid, toml, se…   Compiling regex v1.13.1
+    Building [====>                    ] 216/971: syn, brotli, uuid, toml, se…    Building [====>                    ] 217/971: erased-serde, syn, brotli, …   Compiling cfb v0.14.0
+    Building [====>                    ] 218/971: erased-serde, syn, brotli, …    Building [====>                    ] 219/971: erased-serde, syn, brotli, …    Building [====>                    ] 220/971: erased-serde, generic-array…    Building [====>                    ] 221/971: erased-serde, syn, brotli, …   Compiling num_threads v0.1.7
+    Building [====>                    ] 231/971: erased-serde, num_threads, …   Compiling static_vcruntime v3.0.0
+    Building [====>                    ] 232/971: erased-serde, num_threads, …   Compiling serde-untagged v0.1.9
+    Building [====>                    ] 233/971: erased-serde, syn, brotli, …    Building [=====>                   ] 234/971: erased-serde, syn, brotli, …    Building [=====>                   ] 237/971: syn, brotli, time, toml, uu…   Compiling rand_core v0.6.4
+    Building [=====>                   ] 238/971: syn, brotli, time, toml, uu…   Compiling embed-resource v3.0.11
+    Building [=====>                   ] 239/971: embed-resource, syn, brotli…   Compiling futures-io v0.3.33
+    Building [=====>                   ] 243/971: embed-resource, syn, brotli…   Compiling infer v0.22.0
+    Building [=====>                   ] 244/971: embed-resource, syn, brotli…    Building [=====>                   ] 245/971: embed-resource, syn, brotli…    Building [=====>                   ] 246/971: embed-resource, syn, brotli…    Building [=====>                   ] 248/971: embed-resource, syn, brotli…   Compiling tauri-winres v0.3.6
+    Building [=====>                   ] 249/971: embed-resource, syn, brotli…    Building [=====>                   ] 250/971: embed-resource, objc2, syn,…   Compiling crypto-common v0.1.7
+    Building [=====>                   ] 251/971: embed-resource, objc2, syn,…    Building [=====>                   ] 252/971: embed-resource, objc2, syn,…    Building [=====>                   ] 253/971: objc2, parking_lot_core, sy…   Compiling system-configuration-sys v0.6.0
+    Building [=====>                   ] 257/971: objc2, parking_lot_core, sy…    Building [=====>                   ] 266/971: objc2, parking_lot_core, sy…    Building [=====>                   ] 268/971: objc2, parking_lot_core, sy…    Building [=====>                   ] 269/971: parking_lot, objc2, parking…    Building [=====>                   ] 270/971: parking_lot, objc2, parking…   Compiling specta v2.0.0-rc.25
+    Building [======>                  ] 272/971: parking_lot, objc2, specta(…   Compiling core-foundation v0.9.4
+    Building [======>                  ] 274/971: parking_lot, objc2, specta(…   Compiling rustix v1.1.4
+    Building [======>                  ] 276/971: parking_lot, objc2, specta(…    Building [======>                  ] 277/971: parking_lot, objc2, specta(…    Building [======>                  ] 280/971: parking_lot, generic-array,…    Building [======>                  ] 281/971: parking_lot, generic-array,…   Compiling crossbeam-channel v0.5.16
+    Building [======>                  ] 282/971: parking_lot, generic-array,…   Compiling raw-window-handle v0.6.2
+    Building [======>                  ] 284/971: generic-array, objc2, syn, …   Compiling png v0.18.1
+    Building [======>                  ] 287/971: generic-array, objc2, syn, …    Building [======>                  ] 288/971: generic-array, objc2, syn, …    Building [======>                  ] 289/971: generic-array, objc2, syn, …   Compiling synstructure v0.13.2
+    Building [======>                  ] 290/971: generic-array, objc2, syn, …   Compiling synstructure v0.14.0
+    Building [======>                  ] 291/971: generic-array, synstructure…   Compiling darling_core v0.23.0
+    Building [======>                  ] 292/971: generic-array, synstructure…   Compiling serde_derive_internals v0.29.1
+    Building [======>                  ] 293/971: synstructure, objc2, syn, t…    Building [======>                  ] 294/971: synstructure, objc2, rustix…   Compiling block2 v0.6.2
+    Building [======>                  ] 295/971: synstructure, objc2, rustix…   Compiling objc2-core-foundation v0.3.2
+    Building [======>                  ] 296/971: synstructure, objc2, syn, t…   Compiling cookie v0.18.3
+    Building [======>                  ] 297/971: objc2, cookie, syn, time, o…    Building [======>                  ] 298/971: cookie, syn, time, objc2, d…    Building [======>                  ] 301/971: cookie, syn, time, objc2, d…   Compiling objc2-foundation v0.3.2
+    Building [======>                  ] 302/971: objc2-foundation, cookie, s…   Compiling block-buffer v0.10.4
+    Building [======>                  ] 303/971: objc2-foundation, cookie, s…    Building [======>                  ] 304/971: objc2-foundation, cookie, s…    Building [======>                  ] 305/971: objc2-foundation, erased-se…    Building [======>                  ] 306/971: objc2-foundation, erased-se…    Building [======>                  ] 308/971: objc2-foundation, erased-se…    Building [======>                  ] 309/971: erased-serde, cookie, syn, …   Compiling zerofrom-derive v0.1.7
+    Building [======>                  ] 310/971: erased-serde, cookie, syn, …   Compiling phf_macros v0.13.1
+    Building [=======>                 ] 311/971: erased-serde, cookie, syn, …   Compiling derive_more-impl v2.1.1
+    Building [=======>                 ] 312/971: erased-serde, cookie, syn, …   Compiling serde_derive v1.0.229
+    Building [=======>                 ] 313/971: serde_derive, erased-serde,…   Compiling yoke-derive v0.8.4
+    Building [=======>                 ] 314/971: serde_derive, erased-serde,…   Compiling zerovec-derive v0.11.7
+    Building [=======>                 ] 315/971: serde_derive, cookie, phf_m…   Compiling displaydoc v0.2.7
+    Building [=======>                 ] 316/971: serde_derive, displaydoc, p…   Compiling thiserror-impl v2.0.20
+    Building [=======>                 ] 317/971: serde_derive, displaydoc, p…   Compiling cssparser-macros v0.7.0
+    Building [=======>                 ] 318/971: serde_derive, displaydoc, p…   Compiling phf v0.13.1
+    Building [=======>                 ] 319/971: serde_derive, displaydoc, p…    Building [=======>                 ] 320/971: serde_derive, displaydoc, d…   Compiling schemars_derive v0.8.22
+    Building [=======>                 ] 321/971: schemars_derive, serde_deri…   Compiling cssparser v0.37.0
+    Building [=======>                 ] 322/971: schemars_derive, serde_deri…   Compiling zerofrom v0.1.8
+    Building [=======>                 ] 323/971: schemars_derive, serde_deri…    Building [=======>                 ] 324/971: schemars_derive, serde_deri…   Compiling tokio-macros v2.7.2
+    Building [=======>                 ] 325/971: schemars_derive, serde_deri…   Compiling yoke v0.8.4
+    Building [=======>                 ] 326/971: schemars_derive, serde_deri…    Building [=======>                 ] 327/971: schemars_derive, serde_deri…   Compiling darling_macro v0.23.0
+    Building [=======>                 ] 328/971: schemars_derive, serde_deri…   Compiling thiserror v2.0.20
+    Building [=======>                 ] 329/971: schemars_derive, serde_deri…   Compiling zerovec v0.11.9
+    Building [=======>                 ] 330/971: schemars_derive, serde_deri…   Compiling zerotrie v0.2.5
+    Building [=======>                 ] 331/971: schemars_derive, serde_deri…    Building [=======>                 ] 332/971: schemars_derive, serde_deri…   Compiling markup5ever v0.39.0
+    Building [=======>                 ] 333/971: schemars_derive, serde_deri…   Compiling darling v0.23.0
+    Building [=======>                 ] 334/971: schemars_derive, serde_deri…    Building [=======>                 ] 335/971: schemars_derive, serde_deri…   Compiling serde_with_macros v3.21.0
+    Building [=======>                 ] 336/971: schemars_derive, serde_deri…   Compiling html5ever v0.39.0
+    Building [=======>                 ] 337/971: schemars_derive, serde_deri…   Compiling tokio v1.54.1
+    Building [=======>                 ] 338/971: schemars_derive, serde_deri…   Compiling zerocopy-derive v0.8.56
+    Building [=======>                 ] 339/971: schemars_derive, serde_deri…   Compiling tinystr v0.8.5
+    Building [=======>                 ] 340/971: serde_derive, zerotrie, tok…   Compiling potential_utf v0.1.5
+    Building [=======>                 ] 341/971: serde_derive, zerotrie, tok…    Building [=======>                 ] 342/971: serde_derive, zerotrie, tok…   Compiling derive_more v2.1.1
+    Building [=======>                 ] 343/971: derive_more, serde_derive, …   Compiling icu_collections v2.4.0
+    Building [=======>                 ] 344/971: derive_more, serde_derive, …   Compiling icu_locale_core v2.4.0
+    Building [=======>                 ] 345/971: serde_derive, zerotrie, tok…   Compiling selectors v0.38.0
+    Building [=======>                 ] 346/971: serde_derive, zerotrie, sel…   Compiling futures-macro v0.3.33
+    Building [=======>                 ] 347/971: serde_derive, selectors, to…    Building [=======>                 ] 348/971: serde_derive, selectors, to…   Compiling serde_with v3.21.0
+    Building [=======>                 ] 349/971: serde_derive, selectors, to…    Building [========>                ] 350/971: serde_derive, selectors, to…   Compiling specta-macros v2.0.0-rc.25
+    Building [========>                ] 351/971: serde_derive, selectors, to…    Building [========>                ] 352/971: serde_derive, selectors, to…    Building [========>                ] 353/971: selectors, tokio, serde_wit…    Building [========>                ] 354/971: selectors, tokio, serde_wit…    Building [========>                ] 355/971: selectors, tokio, serde_wit…   Compiling icu_provider v2.4.0
+    Building [========>                ] 356/971: selectors, tokio, serde_wit…   Compiling dom_query v0.28.0
+    Building [========>                ] 357/971: dom_query, selectors, tokio…   Compiling chrono v0.4.45
+    Building [========>                ] 358/971: dom_query, selectors, tokio…    Building [========>                ] 359/971: dom_query, tokio, serde_wit…   Compiling swift-rs v1.0.9
+    Building [========>                ] 360/971: dom_query, tokio, serde_wit…   Compiling icu_properties v2.4.0
+    Building [========>                ] 361/971: dom_query, tokio, serde_wit…   Compiling icu_normalizer v2.4.0
+    Building [========>                ] 362/971: dom_query, tokio, serde_wit…   Compiling cargo-platform v0.1.9
+    Building [========>                ] 363/971: dom_query, tokio, serde_wit…   Compiling jsonptr v0.7.1
+    Building [========>                ] 364/971: dom_query, tokio, serde_wit…    Building [========>                ] 365/971: dom_query, tokio, serde_wit…   Compiling cargo_metadata v0.19.2
+    Building [========>                ] 366/971: dom_query, tokio, serde_wit…    Building [========>                ] 367/971: dom_query, tokio, serde_wit…   Compiling plist v1.10.0
+    Building [========>                ] 368/971: dom_query, plist, tokio, se…    Building [========>                ] 369/971: dom_query, plist, tokio, ic…   Compiling json-patch v4.2.0
+    Building [========>                ] 370/971: dom_query, plist, tokio, ca…   Compiling zerocopy v0.8.56
+    Building [========>                ] 371/971: dom_query, plist, tokio, ze…   Compiling cargo_toml v1.0.1
+    Building [========>                ] 372/971: dom_query, plist, tokio, ze…   Compiling futures-util v0.3.33
+    Building [========>                ] 373/971: plist, tokio, zerocopy, car…    Building [========>                ] 374/971: plist, tokio, zerocopy, icu…   Compiling idna_adapter v1.2.2
+    Building [========>                ] 375/971: plist, tokio, zerocopy, icu…    Building [========>                ] 376/971: icu_properties, plist, toki…   Compiling idna v1.1.0
+    Building [========>                ] 377/971: icu_properties, plist, toki…   Compiling tracing-attributes v0.1.31
+    Building [========>                ] 378/971: icu_properties, plist, toki…    Building [========>                ] 379/971: icu_properties, specta, tok…   Compiling dpi v0.1.2
+    Building [========>                ] 380/971: icu_properties, specta, tok…   Compiling url v2.5.8
+    Building [========>                ] 381/971: icu_properties, specta, tok…    Building [========>                ] 382/971: icu_properties, specta, tok…    Building [========>                ] 383/971: icu_properties, specta, tok…   Compiling foreign-types-macros v0.2.4
+    Building [========>                ] 384/971: icu_properties, specta, tok…    Building [========>                ] 385/971: icu_properties, specta, tok…    Building [========>                ] 386/971: icu_properties, specta, tok…   Compiling urlpattern v0.6.0
+    Building [========>                ] 387/971: icu_properties, urlpattern,…    Building [========>                ] 388/971: urlpattern, specta, tokio, …   Compiling tracing v0.1.44
+    Building [=========>               ] 389/971: urlpattern, specta, tokio, …   Compiling tokio-util v0.7.19
+    Building [=========>               ] 390/971: urlpattern, specta, tokio-u…    Building [=========>               ] 391/971: urlpattern, specta, tokio-u…    Building [=========>               ] 392/971: urlpattern, tokio-util, tok…   Compiling foreign-types-shared v0.3.1
+    Building [=========>               ] 393/971: urlpattern, tokio-util, tok…    Building [=========>               ] 394/971: urlpattern, tokio-util, tok…   Compiling foreign-types v0.5.0
+    Building [=========>               ] 395/971: urlpattern, tokio-util, tok…    Building [=========>               ] 396/971: urlpattern, tokio-util, tok…    Building [=========>               ] 397/971: urlpattern, tokio-util, tok…    Building [=========>               ] 398/971: infer, tokio-util, tokio, z…    Building [=========>               ] 399/971: infer, tokio-util, tokio, z…    Building [=========>               ] 400/971: infer, tokio-util, tokio, z…    Building [=========>               ] 401/971: infer, serde-untagged, toki…    Building [=========>               ] 402/971: infer, serde-untagged, toki…   Compiling wry v0.57.2
+    Building [=========>               ] 403/971: infer, tokio, zerocopy, jso…   Compiling digest v0.10.7
+    Building [=========>               ] 404/971: infer, tokio, zerocopy, dig…   Compiling dispatch2 v0.3.1
+    Building [=========>               ] 405/971: infer, tokio, zerocopy, dig…    Building [=========>               ] 406/971: infer, tokio, zerocopy, dig…    Building [=========>               ] 407/971: tokio, zerocopy, digest, pn…   Compiling core-graphics-types v0.2.0
+    Building [=========>               ] 408/971: tokio, zerocopy, digest, pn…   Compiling tauri-runtime v2.12.2
+    Building [=========>               ] 414/971: tokio, zerocopy, png, tauri…   Compiling core-graphics v0.25.0
+    Building [=========>               ] 416/971: tokio, zerocopy, png, tauri…   Compiling half v2.7.1
+    Building [=========>               ] 417/971: tokio, zerocopy, png, tauri…   Compiling ahash v0.8.12
+    Building [=========>               ] 418/971: tokio, zerocopy, png, ahash…    Building [=========>               ] 419/971: tokio, zerocopy, png, ahash…    Building [=========>               ] 420/971: wry(build), tokio, zerocopy…   Compiling sha2 v0.10.9
+    Building [=========>               ] 423/971: wry(build), digest, tokio, …   Compiling tauri-runtime-wry v2.12.3
+    Building [=========>               ] 426/971: digest, tokio, tauri-runtim…   Compiling muda v0.20.0
+    Building [==========>              ] 428/971: digest, tokio, tauri-runtim…    Building [==========>              ] 430/971: tokio, tauri-runtime-wry(bu…   Compiling keyboard-types v0.8.3
+   Compiling serialize-to-javascript-impl v0.1.2
+    Building [==========>              ] 433/971: keyboard-types, tokio, png,…    Building [==========>              ] 435/971: keyboard-types, muda(build)…    Building [==========>              ] 436/971: keyboard-types, tokio, png,…   Compiling ico v0.6.0
+    Building [==========>              ] 437/971: keyboard-types, tokio, ico,…   Compiling arrow-buffer v60.2.0
+    Building [==========>              ] 438/971: keyboard-types, tokio, ico,…   Compiling block-padding v0.3.3
+    Building [==========>              ] 439/971: keyboard-types, tokio, ico,…    Building [==========>              ] 440/971: keyboard-types, ico, png, w…   Compiling arrow-schema v60.2.0
+    Building [==========>              ] 441/971: keyboard-types, ico, png, w…   Compiling inout v0.1.4
+    Building [==========>              ] 444/971: keyboard-types, ico, web_at…   Compiling serialize-to-javascript v0.1.2
+    Building [==========>              ] 445/971: keyboard-types, serialize-t…   Compiling h2 v0.4.20
+    Building [==========>              ] 447/971: keyboard-types, serialize-t…    Building [==========>              ] 448/971: keyboard-types, serialize-t…    Building [==========>              ] 449/971: keyboard-types, serialize-t…   Compiling serde_repr v0.1.21
+    Building [==========>              ] 450/971: keyboard-types, web_atoms(b…   Compiling xattr v1.6.1
+    Building [==========>              ] 451/971: web_atoms(build), xattr, ta…    Building [==========>              ] 456/971: futures-io, web_atoms(build…   Compiling embed_plist v1.2.2
+    Building [==========>              ] 462/971: futures-io, web_atoms(build…   Compiling ureq v3.3.0
+    Building [==========>              ] 464/971: ureq, web_atoms(build), xat…    Building [==========>              ] 465/971: ureq, xattr, embed_plist, t…   Compiling tar v0.4.46
+    Building [==========>              ] 466/971: ureq, xattr, embed_plist, t…    Building [===========>             ] 469/971: ureq, xattr, tauri-utils, w…   Compiling arrow-data v60.2.0
+    Building [===========>             ] 470/971: ureq, arrow-data, tauri-uti…   Compiling cipher v0.4.4
+    Building [===========>             ] 472/971: ureq, arrow-data, tauri-uti…   Compiling equator-macro v0.4.2
+    Building [===========>             ] 475/971: ureq, equator-macro, arrow-…   Compiling system-configuration v0.7.0
+    Building [===========>             ] 476/971: ureq, equator-macro, arrow-…   Compiling compression-core v0.4.32
+    Building [===========>             ] 479/971: ureq, equator-macro, arrow-…    Building [===========>             ] 480/971: ureq, equator-macro, arrow-…   Compiling arrow-array v60.2.0
+    Building [===========>             ] 481/971: ureq, equator-macro, arrow-…   Compiling compression-codecs v0.4.38
+    Building [===========>             ] 482/971: ureq, equator-macro, arrow-…   Compiling equator v0.4.2
+    Building [===========>             ] 483/971: ureq, arrow-data, arrow-arr…   Compiling tower v0.5.3
+    Building [===========>             ] 488/971: ureq, arrow-data, arrow-arr…   Compiling security-framework v3.7.0
+    Building [===========>             ] 489/971: security-framework, arrow-d…   Compiling aligned-vec v0.6.4
+    Building [===========>             ] 496/971: security-framework, arrow-d…   Compiling async-compression v0.4.43
+    Building [===========>             ] 499/971: security-framework, arrow-d…   Compiling serde_urlencoded v0.7.1
+    Building [===========>             ] 500/971: security-framework, serde_u…   Compiling hyper v1.11.0
+    Building [===========>             ] 501/971: security-framework, serde_u…    Building [===========>             ] 502/971: security-framework, serde_u…   Compiling parking v2.2.1
+    Building [============>            ] 508/971: parking, security-framework…   Compiling nix v0.31.3
+    Building [============>            ] 514/971: security-framework, arrow-a…   Compiling tower-http v0.6.11
+    Building [============>            ] 515/971: security-framework, arrow-a…   Compiling tokio-rustls v0.26.4
+    Building [============>            ] 517/971: security-framework, arrow-a…   Compiling v_frame v0.3.9
+    Building [============>            ] 518/971: security-framework, arrow-a…   Compiling tempfile v3.27.0
+    Building [============>            ] 519/971: tempfile, security-framewor…    Building [============>            ] 520/971: tempfile, security-framewor…   Compiling ssh_format_error v0.1.0
+    Building [============>            ] 521/971: tempfile, security-framewor…   Compiling ref-cast-impl v1.0.26
+    Building [============>            ] 522/971: tempfile, security-framewor…    Building [============>            ] 523/971: tempfile, ref-cast-impl, ar…   Compiling rustls-platform-verifier v0.7.0
+    Building [============>            ] 538/971: rustls-platform-verifier, t…   Compiling hyper-util v0.1.20
+    Building [============>            ] 539/971: rustls-platform-verifier, r…    Building [============>            ] 540/971: ref-cast-impl, arrow-array,…   Compiling zopfli v0.8.3
+    Building [=============>           ] 544/971: ref-cast-impl, zopfli, arro…    Building [=============>           ] 545/971: zopfli, arrow-array, tauri-…   Compiling arrow-cmp v60.2.0
+    Building [=============>           ] 546/971: zopfli, arrow-array, tauri-…    Building [=============>           ] 547/971: zopfli, arrow-array, rustls…   Compiling ref-cast v1.0.26
+    Building [=============>           ] 548/971: arrow-array, rustls-platfor…   Compiling tauri-plugin v2.7.2
+    Building [=============>           ] 549/971: tauri-plugin, arrow-array, …   Compiling tauri-build v2.7.4
+    Building [=============>           ] 550/971: tauri-plugin, arrow-array, …   Compiling tauri-codegen v2.7.4
+    Building [=============>           ] 551/971: tauri-plugin, arrow-array, …   Compiling arrow-select v60.2.0
+    Building [=============>           ] 552/971: tauri-plugin, arrow-select,…    Building [=============>           ] 553/971: arrow-select, arrow-array, …   Compiling hyper-rustls v0.27.9
+    Building [=============>           ] 554/971: arrow-select, arrow-array, …    Building [=============>           ] 556/971: arrow-select, arrow-array, …   Compiling profiling-procmacros v1.0.18
+    Building [=============>           ] 557/971: arrow-select, arrow-array, …   Compiling arg_enum_proc_macro v0.3.4
+    Building [=============>           ] 558/971: arrow-select, arrow-array, …   Compiling objc2-quartz-core v0.3.2
+    Building [=============>           ] 559/971: arrow-select, arrow-array, …    Building [=============>           ] 560/971: nix(build.rs), arrow-select…   Compiling rustversion v1.0.23
+    Building [=============>           ] 567/971: nix(build.rs), arrow-select…   Compiling av-scenechange v0.14.1
+    Building [=============>           ] 575/971: nix(build.rs), arrow-select…   Compiling objc2-app-kit v0.3.2
+    Building [=============>           ] 576/971: arrow-select, arrow-array, …    Building [=============>           ] 577/971: arrow-select, hyper-rustls,…    Building [=============>           ] 578/971: arrow-select, hyper-rustls,…    Building [=============>           ] 579/971: arrow-select, hyper-rustls,…   Compiling profiling v1.0.18
+    Building [==============>          ] 583/971: arrow-select, hyper-rustls,…   Compiling reqwest v0.13.4
+    Building [==============>          ] 584/971: arrow-select, hyper-rustls,…   Compiling zip v9.1.3
+    Building [==============>          ] 585/971: arrow-select, zip, hyper-ru…   Compiling ssh_format v0.14.1
+    Building [==============>          ] 590/971: ssh_format, arrow-select, z…    Building [==============>          ] 591/971: ssh_format, arrow-select, z…   Compiling av1-grain v0.2.5
+    Building [==============>          ] 592/971: ssh_format, arrow-select, z…   Compiling liteparse-pdfium-sys v1.15.0
+    Building [==============>          ] 593/971: liteparse-pdfium-sys(build.…   Compiling markup5ever v0.38.0
+    Building [==============>          ] 594/971: liteparse-pdfium-sys(build.…   Compiling ttf-parser v0.25.1
+    Building [==============>          ] 597/971: liteparse-pdfium-sys(build.…    Building [==============>          ] 598/971: liteparse-pdfium-sys(build.…   Compiling kurbo v0.11.3
+    Building [==============>          ] 599/971: liteparse-pdfium-sys(build.…   Compiling typed-builder-macro v0.23.2
+    Building [==============>          ] 600/971: liteparse-pdfium-sys(build.…   Compiling num-derive v0.4.2
+    Building [==============>          ] 601/971: arrow-select, zip, kurbo, r…   Compiling darling_core v0.20.11
+    Building [==============>          ] 602/971: arrow-select, zip, kurbo, r…   Compiling simd_helpers v0.1.0
+    Building [==============>          ] 604/971: simd_helpers, arrow-select,…   Compiling jiff-core v0.1.0
+    Building [==============>          ] 610/971: simd_helpers, arrow-select,…   Compiling thin-vec v0.2.19
+    Building [==============>          ] 614/971: simd_helpers, arrow-select,…   Compiling icu_locale_fallback_data v2.4.0
+    Building [==============>          ] 616/971: simd_helpers, arrow-select,…   Compiling rustybuzz v0.18.0
+    Building [==============>          ] 621/971: arrow-select, rustybuzz, ji…   Compiling vec-strings v0.4.8
+    Building [===============>         ] 622/971: arrow-select, rustybuzz, ji…    Building [===============>         ] 623/971: arrow-select, rustybuzz, ji…   Compiling rav1e v0.8.1
+    Building [===============>         ] 625/971: arrow-select, rustybuzz, ji…   Compiling typed-builder v0.23.2
+    Building [===============>         ] 627/971: arrow-select, rustybuzz, ji…   Compiling clap_builder v4.6.6
+    Building [===============>         ] 629/971: arrow-select, clap_builder,…   Compiling tesseract-rs v0.4.2 (https://github.com/poco-ai/tesseract-rs?rev=68f4c23633ad372742ca67581c98728583c23a40#68f4c236)
+    Building [===============>         ] 630/971: arrow-select, clap_builder,…   Compiling jiff v0.2.35
+    Building [===============>         ] 631/971: arrow-select, clap_builder,…   Compiling svgtypes v0.15.3
+    Building [===============>         ] 633/971: arrow-select, clap_builder,…   Compiling tauri v2.12.5
+    Building [===============>         ] 634/971: tauri(build.rs), arrow-sele…   Compiling tauri-macros v2.7.4
+    Building [===============>         ] 635/971: tauri(build.rs), arrow-sele…   Compiling darling_macro v0.20.11
+    Building [===============>         ] 636/971: tauri(build.rs), arrow-sele…   Compiling tauri-plugin-fs v2.5.1
+    Building [===============>         ] 637/971: tauri(build.rs), tauri-plug…   Compiling arrow-ord v60.2.0
+    Building [===============>         ] 638/971: tauri(build.rs), tauri-plug…    Building [===============>         ] 639/971: tauri(build.rs), tauri-plug…    Building [===============>         ] 642/971: tauri(build.rs), tauri-plug…    Building [===============>         ] 643/971: tauri(build.rs), tauri-plug…   Compiling fontdb v0.22.0
+    Building [===============>         ] 644/971: tauri(build.rs), tauri-plug…   Compiling openssh-mux-client-error v0.1.1
+    Building [===============>         ] 645/971: tauri(build.rs), openssh-mu…    Building [===============>         ] 646/971: openssh-mux-client-error, a…   Compiling libduckdb-sys v1.20001.0
+    Building [===============>         ] 647/971: arrow-select, clap_builder,…   Compiling futures-lite v2.6.1
+    Building [===============>         ] 648/971: futures-lite, arrow-select,…   Compiling aes v0.8.4
+    Building [===============>         ] 650/971: futures-lite, arrow-select,…   Compiling objc2-web-kit v0.3.2
+    Building [===============>         ] 651/971: futures-lite, arrow-select,…   Compiling tao v0.37.2
+    Building [===============>         ] 652/971: futures-lite, arrow-select,…   Compiling window-vibrancy v0.8.1
+    Building [===============>         ] 653/971: futures-lite, arrow-select,…    Building [===============>         ] 654/971: futures-lite, arrow-select,…   Compiling ecb v0.1.2
+    Building [===============>         ] 655/971: arrow-select, clap_builder,…   Compiling cbc v0.1.2
+    Building [===============>         ] 656/971: cbc, arrow-select, clap_bui…    Building [===============>         ] 657/971: cbc, arrow-select, clap_bui…   Compiling md-5 v0.10.6
+    Building [===============>         ] 658/971: cbc, arrow-select, clap_bui…   Compiling sendfd v0.4.4
+    Building [===============>         ] 660/971: arrow-select, clap_builder,…   Compiling tokio-io-utility v0.7.6
+    Building [================>        ] 661/971: arrow-select, objc2-web-kit…    Building [================>        ] 662/971: arrow-select, objc2-web-kit…    Building [================>        ] 663/971: arrow-select, objc2-web-kit…   Compiling non-zero-byte-slice v0.1.0
+    Building [================>        ] 664/971: arrow-select, objc2-web-kit…    Building [================>        ] 665/971: arrow-select, objc2-web-kit…   Compiling clap_derive v4.6.4
+    Building [================>        ] 666/971: arrow-select, wry, muda, cs…   Compiling pin-project-internal v1.1.13
+    Building [================>        ] 667/971: pin-project-internal, arrow…   Compiling darling_core v0.24.1
+    Building [================>        ] 668/971: pin-project-internal, arrow…   Compiling serde_derive_internals v0.30.0
+    Building [================>        ] 669/971: pin-project-internal, arrow…   Compiling simplecss v0.2.2
+    Building [================>        ] 671/971: pin-project-internal, arrow…    Building [================>        ] 672/971: pin-project-internal, arrow…   Compiling zstd-sys v2.1.2+zstd.1.5.7
+    Building [================>        ] 673/971: pin-project-internal, arrow…   Compiling async-io v2.6.0
+    Building [================>        ] 678/971: pin-project-internal, async…   Compiling tiff v0.11.3
+    Building [================>        ] 696/971: async-io(build.rs), arrow-s…    Building [================>        ] 697/971: arrow-select, zstd-sys(buil…   Compiling fluent-uri v0.3.2
+    Building [================>        ] 698/971: arrow-select, zstd-sys(buil…   Compiling usvg v0.44.0
+    Building [================>        ] 699/971: arrow-select, zstd-sys(buil…    Building [=================>       ] 700/971: tauri, arrow-select, zstd-s…    Building [=================>       ] 701/971: tauri, arrow-select, wry, f…   Compiling clap v4.6.6
+    Building [=================>       ] 702/971: tauri, arrow-select, wry, f…   Compiling exr v1.74.2
+    Building [=================>       ] 703/971: tauri, arrow-select, exr, w…   Compiling lopdf v0.42.0
+    Building [=================>       ] 705/971: tauri, arrow-select, exr, w…   Compiling publicsuffix v2.3.0
+    Building [=================>       ] 709/971: tauri, arrow-select, exr, w…    Building [=================>       ] 710/971: tauri, arrow-select, exr, w…   Compiling pin-project v1.1.13
+    Building [=================>       ] 711/971: tauri, pin-project, arrow-s…   Compiling arrow-cast v60.2.0
+    Building [=================>       ] 714/971: tauri, pin-project, arrow-s…   Compiling schemars_derive v1.2.2
+    Building [=================>       ] 715/971: tauri, arrow-select, exr, a…    Building [=================>       ] 716/971: tauri, arrow-select, exr, a…   Compiling darling_macro v0.24.1
+    Building [=================>       ] 717/971: tauri, arrow-select, exr, a…   Compiling openssh-mux-client v0.17.9
+    Building [=================>       ] 719/971: tauri, arrow-select, exr, a…    Building [=================>       ] 720/971: tauri, arrow-select, exr, a…   Compiling ravif v0.13.0
+    Building [=================>       ] 721/971: tauri, arrow-select, exr, a…    Building [=================>       ] 722/971: tauri, libduckdb-sys(build)…    Building [=================>       ] 723/971: tauri, libduckdb-sys(build)…   Compiling arc-swap v1.9.2
+    Building [=================>       ] 725/971: tauri, libduckdb-sys(build)…    Building [=================>       ] 726/971: tauri, libduckdb-sys(build)…   Compiling darling v0.20.11
+    Building [=================>       ] 727/971: tauri, libduckdb-sys(build)…   Compiling tauri-plugin-deep-link v2.4.9
+    Building [=================>       ] 728/971: tauri, libduckdb-sys(build)…   Compiling openssh-sftp-protocol-error v0.1.1
+    Building [=================>       ] 729/971: tauri, libduckdb-sys(build)…    Building [=================>       ] 730/971: tauri, libduckdb-sys(build)…   Compiling tiny-skia v0.11.4
+    Building [=================>       ] 731/971: tauri, libduckdb-sys(build)…   Compiling arrow-string v60.2.0
+    Building [=================>       ] 732/971: tauri, libduckdb-sys(build)…   Compiling html5ever v0.38.0
+    Building [=================>       ] 733/971: tauri, libduckdb-sys(build)…   Compiling xml5ever v0.38.0
+    Building [=================>       ] 734/971: tauri, libduckdb-sys(build)…   Compiling arrow-row v60.2.0
+    Building [==================>      ] 739/971: tauri, libduckdb-sys(build)…   Compiling arrow-arith v60.2.0
+    Building [==================>      ] 740/971: tauri, libduckdb-sys(build)…   Compiling event-listener v5.4.2
+    Building [==================>      ] 741/971: tauri, libduckdb-sys(build)…   Compiling hashbrown v0.14.5
+    Building [==================>      ] 742/971: tauri, libduckdb-sys(build)…   Compiling ppv-lite86 v0.2.21
+    Building [==================>      ] 743/971: tauri, libduckdb-sys(build)…   Compiling futures-executor v0.3.33
+    Building [==================>      ] 744/971: tauri, libduckdb-sys(build)…   Compiling polling v3.11.0
+    Building [==================>      ] 745/971: tauri, libduckdb-sys(build)…    Building [==================>      ] 746/971: tauri, libduckdb-sys(build)…   Compiling strum_macros v0.27.2
+    Building [==================>      ] 747/971: tauri, libduckdb-sys(build)…   Compiling curve25519-dalek v4.1.3
+    Building [==================>      ] 749/971: tauri, libduckdb-sys(build)…   Compiling rand_core v0.9.5
+    Building [==================>      ] 750/971: tauri, libduckdb-sys(build)…   Compiling concurrent-queue v2.5.0
+    Building [==================>      ] 751/971: tauri, libduckdb-sys(build)…   Compiling serde_path_to_error v0.1.20
+    Building [==================>      ] 752/971: tauri, libduckdb-sys(build)…   Compiling icu_collator_data v2.4.0
+    Building [==================>      ] 753/971: tauri, libduckdb-sys(build)…   Compiling awaitable-error v0.1.0
+   Compiling shell-escape v0.1.5
+   Compiling icu_locale_data v2.4.0
+   Compiling uuid-simd v0.8.0
+    Building [==================>      ] 768/971: tauri, libduckdb-sys(build)…    Building [==================>      ] 771/971: tauri, libduckdb-sys(build)…   Compiling openssh v0.11.6
+    Building [==================>      ] 772/971: tauri, libduckdb-sys(build)…   Compiling rand_chacha v0.9.0
+    Building [==================>      ] 773/971: tauri, libduckdb-sys(build)…    Building [==================>      ] 774/971: icu_locale_data(build), tau…    Building [==================>      ] 775/971: tauri, libduckdb-sys(build)…   Compiling image v0.25.10
+    Building [==================>      ] 776/971: libduckdb-sys(build), strum…    Building [===================>     ] 777/971: libduckdb-sys(build), tar, …   Compiling strum v0.27.2
+    Building [===================>     ] 778/971: libduckdb-sys(build), tar, …   Compiling arrow v60.2.0
+    Building [===================>     ] 779/971: libduckdb-sys(build), tar, …   Compiling futures v0.3.33
+    Building [===================>     ] 780/971: libduckdb-sys(build), tar, …   Compiling hashlink v0.9.1
+    Building [===================>     ] 781/971: libduckdb-sys(build), tar, …   Compiling markup5ever_rcdom v0.38.0+unofficial
+    Building [===================>     ] 782/971: libduckdb-sys(build), tar, …   Compiling event-listener-strategy v0.5.4
+    Building [===================>     ] 783/971: libduckdb-sys(build), tar, …   Compiling resvg v0.44.0
+    Building [===================>     ] 784/971: libduckdb-sys(build), tar, …    Building [===================>     ] 785/971: tauri-plugin-deep-link(buil…   Compiling icu_locale_fallback v2.4.0
+    Building [===================>     ] 786/971: tauri-plugin-deep-link(buil…   Compiling derive_builder_core v0.20.2
+    Building [===================>     ] 787/971: tauri-plugin-deep-link(buil…    Building [===================>     ] 788/971: tauri-plugin-deep-link(buil…   Compiling triomphe v0.1.16
+    Building [===================>     ] 789/971: tauri-plugin-deep-link(buil…    Building [===================>     ] 790/971: libduckdb-sys(build), tesse…   Compiling schemars v1.2.2
+    Building [===================>     ] 792/971: libduckdb-sys(build), tesse…   Compiling darling v0.24.1
+    Building [===================>     ] 793/971: libduckdb-sys(build), tesse…   Compiling liteparse-pdfium v1.15.0
+    Building [===================>     ] 794/971: libduckdb-sys(build), tesse…   Compiling cookie_store v0.22.1
+    Building [===================>     ] 795/971: libduckdb-sys(build), arrow…   Compiling referencing v0.33.0
+    Building [===================>     ] 796/971: referencing, libduckdb-sys(…   Compiling tauri-plugin-process v2.3.1
+    Building [===================>     ] 798/971: referencing, libduckdb-sys(…   Compiling tauri-plugin-updater v2.14.1
+    Building [===================>     ] 799/971: referencing, libduckdb-sys(…   Compiling tauri-plugin-opener v2.5.4
+    Building [===================>     ] 800/971: referencing, libduckdb-sys(…   Compiling tauri-plugin-window-state v2.4.1
+    Building [===================>     ] 801/971: referencing, libduckdb-sys(…   Compiling tauri-plugin-better-auth v0.1.2
+    Building [===================>     ] 802/971: referencing, libduckdb-sys(…   Compiling tauri-plugin-dialog v2.7.2
+    Building [===================>     ] 803/971: referencing, libduckdb-sys(…   Compiling tauri-plugin-log v2.9.0
+    Building [===================>     ] 804/971: referencing, libduckdb-sys(…    Building [===================>     ] 805/971: referencing, libduckdb-sys(…   Compiling sha1 v0.10.7
+    Building [===================>     ] 806/971: libduckdb-sys(build), tauri…   Compiling email_address v0.2.10
+    Building [===================>     ] 807/971: email_address, libduckdb-sy…   Compiling mediatype v0.21.0
+    Building [===================>     ] 808/971: email_address, libduckdb-sy…   Compiling num-derive v0.5.1
+    Building [===================>     ] 809/971: email_address, libduckdb-sy…   Compiling async-trait v0.1.92
+    Building [===================>     ] 810/971: email_address, libduckdb-sy…   Compiling strum_macros v0.28.0
+    Building [===================>     ] 811/971: email_address, libduckdb-sy…   Compiling universal-hash v0.5.1
+    Building [===================>     ] 812/971: email_address, libduckdb-sy…   Compiling nix v0.29.0
+    Building [===================>     ] 813/971: email_address, libduckdb-sy…   Compiling keyring-core v1.0.1
+    Building [===================>     ] 815/971: email_address, libduckdb-sy…   Compiling rfd v0.16.0
+    Building [====================>    ] 819/971: email_address, libduckdb-sy…   Compiling opaque-debug v0.3.1
+    Building [====================>    ] 823/971: libduckdb-sys(build), async…   Compiling ciborium-io v0.2.2
+    Building [====================>    ] 830/971: libduckdb-sys(build), async…   Compiling zstd-safe v8.2.0
+    Building [====================>    ] 834/971: libduckdb-sys(build), async…   Compiling dom_smoothie v0.18.0
+    Building [====================>    ] 835/971: libduckdb-sys(build), async…    Building [====================>    ] 836/971: libduckdb-sys(build), async…   Compiling feed-rs v2.4.0
+    Building [====================>    ] 837/971: libduckdb-sys(build), async…   Compiling ciborium-ll v0.2.2
+    Building [====================>    ] 838/971: libduckdb-sys(build), async…   Compiling jsonschema v0.33.0
+    Building [====================>    ] 839/971: libduckdb-sys(build), async…   Compiling which v7.0.3
+    Building [====================>    ] 840/971: which, libduckdb-sys(build)…   Compiling pulldown-cmark v0.13.6
+    Building [====================>    ] 843/971: which, libduckdb-sys(build)…   Compiling apple-native-keyring-store v1.0.2
+    Building [====================>    ] 844/971: which, libduckdb-sys(build)…   Compiling poly1305 v0.8.0
+    Building [====================>    ] 845/971: libduckdb-sys(build), async…    Building [====================>    ] 846/971: libduckdb-sys(build), async…   Compiling openssh-sftp-protocol v0.24.2
+    Building [====================>    ] 847/971: libduckdb-sys(build), async…    Building [====================>    ] 848/971: tauri-plugin-log(build), li…    Building [====================>    ] 849/971: libduckdb-sys(build), async…    Building [====================>    ] 850/971: libduckdb-sys(build), async…    Building [====================>    ] 851/971: libduckdb-sys(build), tauri…    Building [====================>    ] 852/971: libduckdb-sys(build), tauri…   Compiling reqwest v0.12.28
+    Building [====================>    ] 854/971: libduckdb-sys(build), pulld…    Building [=====================>   ] 855/971: libduckdb-sys(build), pulld…   Compiling derive_builder_macro v0.20.2
+    Building [=====================>   ] 856/971: libduckdb-sys(build), pulld…   Compiling rmcp-macros v3.10.0
+    Building [=====================>   ] 857/971: libduckdb-sys(build), pulld…   Compiling rusqlite v0.32.1
+    Building [=====================>   ] 858/971: libduckdb-sys(build), pulld…   Compiling concurrent_arena v0.1.11
+    Building [=====================>   ] 859/971: concurrent_arena, libduckdb…   Compiling async-lock v3.4.2
+    Building [=====================>   ] 860/971: concurrent_arena, libduckdb…   Compiling htmd v0.5.5
+    Building [=====================>   ] 861/971: libduckdb-sys(build), pulld…   Compiling strum v0.28.0
+    Building [=====================>   ] 862/971: libduckdb-sys(build), strum…   Compiling openssh-sftp-error v0.5.1
+    Building [=====================>   ] 863/971: libduckdb-sys(build), pulld…   Compiling async-signal v0.2.14
+    Building [=====================>   ] 864/971: libduckdb-sys(build), pulld…   Compiling rand v0.9.5
+    Building [=====================>   ] 865/971: libduckdb-sys(build), pulld…    Building [=====================>   ] 866/971: libduckdb-sys(build), pulld…    Building [=====================>   ] 867/971: libduckdb-sys(build), reqwe…   Compiling awaitable v0.4.0
+    Building [=====================>   ] 868/971: libduckdb-sys(build), reqwe…    Building [=====================>   ] 869/971: libduckdb-sys(build), reqwe…    Building [=====================>   ] 870/971: libduckdb-sys(build), reqwe…    Building [=====================>   ] 871/971: libduckdb-sys(build), reqwe…   Compiling objc2-osa-kit v0.3.2
+    Building [=====================>   ] 872/971: libduckdb-sys(build), reqwe…   Compiling salsa20 v0.10.2
+    Building [=====================>   ] 873/971: libduckdb-sys(build), salsa…   Compiling sse-stream v0.2.5
+    Building [=====================>   ] 874/971: libduckdb-sys(build), salsa…   Compiling tokio-stream v0.1.19
+    Building [=====================>   ] 875/971: libduckdb-sys(build), reqwe…   Compiling unic-langid-impl v0.9.6
+    Building [=====================>   ] 876/971: libduckdb-sys(build), unic-…   Compiling liteparse v2.21.3
+    Building [=====================>   ] 877/971: libduckdb-sys(build), unic-…   Compiling quick-xml v0.38.4
+    Building [=====================>   ] 878/971: libduckdb-sys(build), unic-…   Compiling derive_destructure2 v0.1.3
+    Building [=====================>   ] 879/971: libduckdb-sys(build), unic-…   Compiling aead v0.5.2
+    Building [=====================>   ] 881/971: libduckdb-sys(build), unic-…   Compiling open v5.4.1
+    Building [=====================>   ] 883/971: libduckdb-sys(build), reqwe…   Compiling fsevent-sys v4.1.0
+    Building [=====================>   ] 884/971: libduckdb-sys(build), fseve…   Compiling data-encoding v2.11.1
+   Compiling unscanny v0.1.0
+    Building [=====================>   ] 890/971: libduckdb-sys(build), fseve…   Compiling fixedbitset v0.5.7
+    Building [=====================>   ] 891/971: libduckdb-sys(build), fseve…   Compiling signature v2.2.0
+    Building [=====================>   ] 892/971: signature, libduckdb-sys(bu…   Compiling unsafe-libyaml v0.2.11
+    Building [=====================>   ] 893/971: signature, libduckdb-sys(bu…   Compiling utf-8 v0.7.6
+    Building [======================>  ] 894/971: signature, libduckdb-sys(bu…   Compiling ed25519 v2.2.3
+    Building [======================>  ] 895/971: signature, libduckdb-sys(bu…   Compiling openssh-sftp-client-lowlevel v0.7.2
+    Building [======================>  ] 896/971: libduckdb-sys(build), ed255…   Compiling notify v6.1.1
+    Building [======================>  ] 897/971: libduckdb-sys(build), ed255…   Compiling tungstenite v0.26.2
+    Building [======================>  ] 898/971: libduckdb-sys(build), data-…   Compiling futures-concurrency v7.7.1
+    Building [======================>  ] 899/971: libduckdb-sys(build), data-…   Compiling serde_yaml v0.9.34+deprecated
+    Building [======================>  ] 900/971: libduckdb-sys(build), data-…   Compiling axum v0.8.9
+    Building [======================>  ] 901/971: libduckdb-sys(build), reqwe…   Compiling rmcp v3.10.0
+    Building [======================>  ] 902/971: libduckdb-sys(build), reqwe…   Compiling citationberg v0.7.0
+    Building [======================>  ] 903/971: citationberg, libduckdb-sys…   Compiling crypto_secretbox v0.1.1
+    Building [======================>  ] 904/971: citationberg, libduckdb-sys…   Compiling unic-langid v0.9.6
+    Building [======================>  ] 905/971: citationberg, libduckdb-sys…   Compiling osakit v0.3.1
+    Building [======================>  ] 906/971: citationberg, libduckdb-sys…   Compiling icu_locale v2.4.0
+    Building [======================>  ] 907/971: citationberg, libduckdb-sys…    Building [======================>  ] 908/971: citationberg, libduckdb-sys…   Compiling icu_collator v2.4.0
+    Building [======================>  ] 909/971: citationberg, libduckdb-sys…   Compiling async-process v2.5.0
+    Building [======================>  ] 910/971: citationberg, libduckdb-sys…   Compiling agent-client-protocol-schema v1.19.0
+    Building [======================>  ] 911/971: citationberg, libduckdb-sys…   Compiling derive_builder v0.20.2
+   Compiling keyring v4.2.0
+    Building [======================>  ] 913/971: citationberg, libduckdb-sys…   Compiling ciborium v0.2.2
+    Building [======================>  ] 914/971: citationberg, ciborium, lib…    Building [======================>  ] 915/971: citationberg, ciborium, lib…    Building [======================>  ] 916/971: citationberg, libduckdb-sys…    Building [======================>  ] 917/971: citationberg, libduckdb-sys…    Building [======================>  ] 918/971: citationberg, libduckdb-sys…   Compiling os_info v3.15.0
+    Building [======================>  ] 919/971: citationberg, libduckdb-sys…   Compiling agentero v0.19.5 (/Users/devin/repos/Agentero/src-tauri)
+    Building [======================>  ] 920/971: citationberg, libduckdb-sys…   Compiling specta-serde v0.0.12
+    Building [======================>  ] 921/971: citationberg, libduckdb-sys…   Compiling specta-typescript v0.0.12
+    Building [======================>  ] 922/971: citationberg, libduckdb-sys…   Compiling specta-util v0.0.12
+    Building [======================>  ] 923/971: citationberg, libduckdb-sys…   Compiling rtex-dl v0.0.6 (https://github.com/HenryXiaoYang/realtime-tex?tag=v0.0.6#98b40be2)
+    Building [======================>  ] 924/971: citationberg, libduckdb-sys…   Compiling tauri-specta-macros v2.0.0-rc.25
+    Building [======================>  ] 925/971: citationberg, tauri-specta-…   Compiling agent-client-protocol-derive v5.4.0
+    Building [======================>  ] 926/971: citationberg, tauri-specta-…   Compiling webpki-roots v0.26.11
+    Building [======================>  ] 927/971: citationberg, tauri-specta-…   Compiling fern v0.7.1
+    Building [======================>  ] 928/971: citationberg, tauri-specta-…   Compiling shell-words v1.1.1
+    Building [======================>  ] 929/971: citationberg, libduckdb-sys…   Compiling file-id v0.2.3
+    Building [======================>  ] 930/971: citationberg, libduckdb-sys…   Compiling minisign-verify v0.3.0
+    Building [======================>  ] 931/971: citationberg, libduckdb-sys…   Compiling roman-numerals-rs v3.1.0
+    Building [======================>  ] 932/971: citationberg, libduckdb-sys…   Compiling notify-debouncer-full v0.3.2
+    Building [=======================> ] 933/971: citationberg, libduckdb-sys…    Building [=======================> ] 934/971: citationberg, libduckdb-sys…   Compiling hayagriva v0.10.1
+    Building [=======================> ] 935/971: citationberg, libduckdb-sys…    Building [=======================> ] 936/971: citationberg, agentero(buil…   Compiling rtex-core v0.0.6 (https://github.com/HenryXiaoYang/realtime-tex?tag=v0.0.6#98b40be2)
+    Building [=======================> ] 937/971: citationberg, agentero(buil…   Compiling tauri-specta v2.0.0-rc.25
+    Building [=======================> ] 938/971: citationberg, agentero(buil…    Building [=======================> ] 939/971: citationberg, agentero(buil…   Compiling tokio-tungstenite v0.26.2
+    Building [=======================> ] 940/971: citationberg, agentero(buil…    Building [=======================> ] 941/971: citationberg, agentero(buil…   Compiling posthog-rs v0.23.2
+    Building [=======================> ] 942/971: citationberg, agentero(buil…   Compiling tauri-plugin-single-instance v2.4.3
+    Building [=======================> ] 943/971: citationberg, agentero(buil…    Building [=======================> ] 944/971: citationberg, agentero(buil…   Compiling zstd v0.14.3
+    Building [=======================> ] 945/971: citationberg, agentero(buil…   Compiling crypto_box v0.9.1
+    Building [=======================> ] 946/971: citationberg, agentero(buil…   Compiling openssh-sftp-client v0.15.7
+    Building [=======================> ] 947/971: citationberg, agentero(buil…   Compiling ed25519-dalek v2.2.0
+    Building [=======================> ] 948/971: citationberg, agentero(buil…   Compiling agent-client-protocol v5.4.0
+    Building [=======================> ] 949/971: citationberg, agentero(buil…    Building [=======================> ] 950/971: citationberg, agentero(buil…    Building [=======================> ] 951/971: citationberg, agentero(buil…    Building [=======================> ] 952/971: citationberg, agentero(buil…   Compiling fontdb v0.23.0
+    Building [=======================> ] 953/971: citationberg, agentero(buil…    Building [=======================> ] 954/971: agentero(build), libduckdb-…    Building [=======================> ] 955/971: agentero(build), libduckdb-…    Building [=======================> ] 956/971: agentero(build), libduckdb-…    Building [=======================> ] 957/971: agentero(build), libduckdb-…    Building [=======================> ] 958/971: agentero(build), libduckdb-…    Building [=======================> ] 959/971: agentero(build), libduckdb-…    Building [=======================> ] 960/971: agentero(build), libduckdb-…    Building [=======================> ] 961/971: agentero(build), libduckdb-…    Building [=======================> ] 962/971: agentero(build), libduckdb-…    Building [=======================> ] 963/971: agentero(build), libduckdb-…    Building [=======================> ] 964/971: libduckdb-sys(build)            Building [=======================> ] 965/971: libduckdb-sys                  Compiling duckdb v1.20001.0
+    Building [=======================> ] 965/971: libduckdb-sys, duckdb          Compiling agentero-core v0.19.5 (/Users/devin/repos/Agentero/crates/agentero-core)
+    Building [=======================> ] 965/971: agentero-core, libduckdb-sy…    Building [=======================> ] 966/971: agentero-core, libduckdb-sys    Building [=======================> ] 967/971: agentero-core                  Compiling agentero-mcp v0.19.5 (/Users/devin/repos/Agentero/crates/agentero-mcp)
+    Building [=======================> ] 967/971: agentero-core, agentero-mcp     Building [=======================> ] 968/971: agentero-core                   Building [=======================> ] 969/971: agentero                        Building [=======================> ] 970/971: agentero(bin)               warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+    Building [=======================> ] 970/971: agentero(bin)               warning: `agentero` (bin "agentero") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3m 45s
+     Running `/Users/devin/repos/Agentero/target/debug/agentero`
+[2026-12-07][09:39:41][DEBUG][tauri_runtime_wry] web content process terminated
+[2026-12-07][09:39:42][DEBUG][agentero::agent] ACP process-tree wrapper unavailable; agents start unguarded
+[2026-12-07][09:39:42][INFO][agentero::layout::model_assets] startup layout model download job=4489262b-707f-419c-a1c4-73fb3faa917c
+[2026-12-07][09:39:42][INFO][agentero::layout::model_assets] downloading layout model from modelscope (https://www.modelscope.cn/models/greatv/oar-ocr/resolve/master/pp-doclayoutv3.onnx)
+[2026-12-07][09:39:42][INFO][agentero::op] op start app_ready debug=true
+[2026-12-07][09:39:42][INFO][agentero::op] op end finder_service_install ok=true path=/Users/devin/Library/Services/Open with Agentero.workflow bundle=/Users/devin/repos/Agentero/target/debug/agentero
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start frontend_boot
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=entry ms=6321
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=settings ms=6351
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=theme ms=6352
+[2026-12-07][09:39:49][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=i18n ms=6352
+[2026-12-07][09:39:49][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] logger: attachConsole ready
+[2026-12-07][09:39:50][INFO][agentero::layout::model_assets] layout model ready path=/Users/devin/.cache/agentero/models/pp-doclayoutv3.onnx source=modelscope size=129955811
+[2026-12-07][09:39:53][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=app-module ms=9800
+[2026-12-07][09:39:53][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end frontend_boot ok=true duration_ms=9801 window=main
+[2026-12-07][09:39:53][DEBUG][agentero::connector] set_vault handle=(none)
+[2026-12-07][09:39:53][INFO][agentero::op] op start fs_watch_stop
+[2026-12-07][09:39:53][INFO][agentero::op] op end fs_watch_stop ok=true duration_ms=0
+[2026-12-07][09:39:53][INFO][agentero::op] op start connector_set_enabled enabled=false
+[2026-12-07][09:39:53][INFO][agentero::op] op start mcp_set_enabled enabled=false
+[2026-12-07][09:39:53][INFO][agentero::op] op end mcp_set_enabled ok=true duration_ms=0 enabled=false listening=false port=8765
+[2026-12-07][09:39:53][INFO][agentero::op] op end connector_set_enabled ok=true duration_ms=0 enabled=false listening=false port=23119
+[2026-12-07][09:43:32][INFO][agentero::op] op start graph_rebuild
+[2026-12-07][09:43:32][INFO][agentero::op] op end graph_rebuild ok=true duration_ms=37
+[2026-12-07][09:43:32][DEBUG][agentero::connector] set_vault handle=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start fs_watch_start path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_allow_fs_scope path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=0 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_hold path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_hold ok=true duration_ms=1 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op start paper_list
+[2026-12-07][09:43:32][INFO][agentero::op] op end paper_list ok=true duration_ms=3 count=1
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=4 vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][agentero::cli] vault mailboxes now ["/Users/devin/Documents/repro-1351-vault"]
+[2026-12-07][09:43:32][INFO][agentero::op] op start vault_ensure path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start ensureVault path=/Users/devin/Documents/repro-1351-vault locale=en
+[2026-12-07][09:43:32][INFO][agentero::op] op end vault_ensure ok=true duration_ms=38 path=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:43:32][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end ensureVault ok=true duration_ms=51 path=/Users/devin/Documents/repro-1351-vault locale=en
+[2026-12-07][09:43:33][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:43:33][INFO][agentero::op] op end graph_apply ok=true duration_ms=5
+/System/Library/CoreServices/Finder.app/Contents/Resources/Finder.icns
+  /private/var/folders/jj/fwmm45ns4dz80954vdr61l2w0000gn/T/.tmpWs7Sza/icon.png
+/System/Applications/Utilities/Terminal.app/Contents/Resources/Terminal.icns
+  /private/var/folders/jj/fwmm45ns4dz80954vdr61l2w0000gn/T/.tmpMVGgUN/icon.png
+[2026-12-07][09:44:00][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:00][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf: system CJK font fallback ready path=/System/Library/Fonts/Supplemental/Arial Unicode.ttf bytes=23278008
+[2026-12-07][09:44:01][INFO][agentero::op] op start paper_list
+[2026-12-07][09:44:01][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
+[2026-12-07][09:44:01][INFO][agentero::op] op start paper_refs_list path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op end paper_refs_list ok=true duration_ms=0 path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op start paper_refs_list path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op end paper_refs_list ok=true duration_ms=0 path=papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:01][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] citation dest map: cache hit key=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need/Attention-Is-All-You-Need.pdf:24714
+[2026-12-07][09:44:01][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] citation dest map: built key=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need/Attention-Is-All-You-Need.pdf:24714 source=viewer-bytes cites=0 crossrefs=0 crossrefKinds=0 duration_ms=53
+[2026-12-07][09:44:02][INFO][agentero::op] op start paper_ensure
+[2026-12-07][09:44:02][INFO][agentero::op] op end paper_ensure ok=true duration_ms=0 count=0
+[2026-12-07][09:44:02][INFO][agentero::op] op start paper_list
+[2026-12-07][09:44:02][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
+[2026-12-07][09:44:02][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:44:02][INFO][agentero::op] op end graph_apply ok=true duration_ms=3
+[2026-12-07][09:44:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.layout.complete documentId=headless-layout-78e72449-025e-482e-a30d-6c732470718d duration_ms=4927
+[2026-12-07][09:44:06][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.layout.complete documentId=view-42273fd2-179a-47bd-b09a-64d80c1b647a::r1 duration_ms=4
+[2026-12-07][09:44:07][INFO][agentero::op] op start vault_tree_children dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:07][INFO][agentero::op] op end vault_tree_children ok=true duration_ms=0 dir=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need
+[2026-12-07][09:44:17][INFO][agentero::op] op start paper_ensure
+[2026-12-07][09:44:17][INFO][agentero::op] op end paper_ensure ok=true duration_ms=0 fallback=rescan count=0
+[2026-12-07][09:44:17][INFO][agentero::op] op end paper_rescan ok=true duration_ms=0 fallback=ensure count=0
+[2026-12-07][09:44:17][INFO][agentero::op] op start paper_list
+[2026-12-07][09:44:17][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
+[2026-12-07][09:44:17][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:44:17][INFO][agentero::op] op end graph_apply ok=true duration_ms=0
+[2026-12-07][09:44:18][WARN][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf: read local bytes failed path=/Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need error=failed to read file as text at path: /Users/devin/Documents/repro-1351-vault/papers/Attention-Is-All-You-Need with error: Is a directory (os error 21)
+[2026-12-07][09:44:21][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] pdf.background.engine released
+[2026-12-07][09:44:23][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op enqueue local_activity kind=paperRead task_id=task-mxdk87w5-waduei title=AI paper reading concurrency=unlimited
+[2026-12-07][09:44:23][INFO][agentero::op] op start agent_run_once agent_id=default prompt_len=518 images=0
+[2026-12-07][09:44:23][ERROR][agentero::op] op end agent_run_once ok=false duration_ms=0 agent_id=default prompt_len=518 images=0 error_code=message error=No agent configured. Add one in Settings → Agent.
+[2026-12-07][09:45:48][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:45:48][INFO][agentero::op] op end graph_apply ok=true duration_ms=3
+[2026-12-07][09:46:14][INFO][agentero::op] op start graph_apply
+[2026-12-07][09:46:14][INFO][agentero::op] op end graph_apply ok=true duration_ms=2
+[2026-12-07][09:48:44][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:48:44][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=7 vault=/Users/devin/Documents/repro-1351-vault
+[2026-12-07][09:48:44][INFO][agentero::op] op start paper_list
+[2026-12-07][09:48:44][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=1
