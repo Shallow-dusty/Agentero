@@ -1,0 +1,11 @@
+== bindings + events contract @ 512611471ef0f5f8510ea9cd18fa96d608c95064
+running 1 test
+test app::bindings_test::export_typescript_bindings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 785 filtered out; finished in 0.25s
+
+test app::events_contract::connector_error_mirror_matches_inline_json_shape ... ok
+test app::events_contract::scanned_emit_event_names_match_registered_contract ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.45s
+

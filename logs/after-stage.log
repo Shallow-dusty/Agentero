@@ -1,0 +1,291 @@
+? Verifying lockfile against supply-chain policies (1228 entries)...
+
+   ╭───────────────────────────────────────────────╮
+   │                                               │
+   │      Update available! 11.5.3 → 12.29.0.      │
+   │     Changelog: https://pnpm.io/v/12.29.0      │
+   │   To update, run: corepack use pnpm@12.29.0   │
+   │                                               │
+   ╰───────────────────────────────────────────────╯
+
+✓ Lockfile passes supply-chain policies (1228 entries in 2.5s)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +153 -55
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++----------------------
+Progress: resolved 153, reused 114, downloaded 39, added 70, done
+
+dependencies:
+- @platejs/markdown 53.2.2
++ @platejs/markdown 53.5.3
++ @tauri-apps/plugin-notification 2.8.1
++ @xterm/addon-fit 0.11.0
++ @xterm/addon-web-links 0.12.0
++ @xterm/addon-webgl 0.19.0
++ @xterm/xterm 6.0.0
+- dompurify 3.4.17
++ dompurify 3.5.1
++ harfbuzzjs 1.6.1
++ mdast-util-math 3.0.0
++ mdast-util-mdx-jsx 3.2.2
++ parse5 7.3.0
+- platejs 53.3.14
++ platejs 53.5.8
++ unified 11.0.5
+
+devDependencies:
++ @types/mdast 4.0.4
++ mdast-util-from-markdown 2.0.3
++ mdast-util-to-markdown 2.2.6
+
+. prepare$ husky
+. prepare: Done
+Done in 4.8s using pnpm v11.5.3
+$ node scripts/prepare-bundled-cli.mjs
+[prepare-bundled-cli] cargo build -p agentero-cli
+   Compiling proc-macro2 v1.0.107
+   Compiling bitflags v2.13.1
+   Compiling smallvec v1.15.2
+   Compiling log v0.4.33
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.2
+   Compiling futures-io v0.3.33
+   Compiling getrandom v0.3.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling rustls v0.23.46
+   Compiling simd-adler32 v0.3.10
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling generic-array v0.14.7
+   Compiling parking_lot_core v0.9.12
+   Compiling miniz_oxide v0.8.9
+   Compiling slab v0.4.12
+   Compiling rustix v1.1.4
+   Compiling arrow-schema v60.2.0
+   Compiling serde_json v1.0.151
+   Compiling security-framework v3.7.0
+   Compiling system-configuration-sys v0.6.0
+   Compiling futures-util v0.3.33
+   Compiling parking_lot v0.12.5
+   Compiling fnv v1.0.7
+   Compiling flate2 v1.1.9
+   Compiling crypto-common v0.1.7
+   Compiling h2 v0.4.20
+   Compiling core-foundation v0.9.4
+   Compiling serde_core v1.0.229
+   Compiling nix v0.31.3
+   Compiling xattr v1.6.1
+   Compiling system-configuration v0.7.0
+   Compiling block-padding v0.3.3
+   Compiling tar v0.4.46
+   Compiling quote v1.0.47
+   Compiling inout v0.1.4
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling string_cache_codegen v0.6.1
+   Compiling serde v1.0.229
+   Compiling heck v0.5.0
+   Compiling tower v0.5.3
+   Compiling web_atoms v0.2.5
+   Compiling cipher v0.4.4
+   Compiling zopfli v0.8.3
+   Compiling block-buffer v0.10.4
+   Compiling ureq v3.3.0
+   Compiling tokio-rustls v0.26.4
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling zip v9.1.3
+   Compiling digest v0.10.7
+   Compiling simd_helpers v0.1.0
+   Compiling uuid v1.24.0
+   Compiling kurbo v0.11.3
+   Compiling glob v0.3.4
+   Compiling hyper v1.11.0
+   Compiling semver v1.0.28
+   Compiling time v0.3.55
+   Compiling rustybuzz v0.18.0
+   Compiling synstructure v0.13.2
+   Compiling rustc_version v0.4.1
+   Compiling synstructure v0.14.0
+   Compiling liteparse-pdfium-sys v1.15.0
+   Compiling svgtypes v0.15.3
+   Compiling serde_derive_internals v0.30.0
+   Compiling fontdb v0.22.0
+   Compiling simplecss v0.2.2
+   Compiling hyper-util v0.1.20
+   Compiling zerofrom-derive v0.1.7
+   Compiling zerocopy-derive v0.8.56
+   Compiling phf_macros v0.13.1
+   Compiling futures-macro v0.3.33
+   Compiling serde_derive v1.0.229
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling phf v0.13.1
+   Compiling zerofrom v0.1.8
+   Compiling thiserror-impl v2.0.20
+   Compiling tokio v1.54.1
+   Compiling yoke v0.8.4
+   Compiling equator-macro v0.4.2
+   Compiling tracing-attributes v0.1.31
+   Compiling ref-cast-impl v1.0.26
+   Compiling hyper-rustls v0.27.9
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling zerocopy v0.8.56
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.5
+   Compiling icu_locale_core v2.4.0
+   Compiling equator v0.4.2
+   Compiling thiserror v2.0.20
+   Compiling ref-cast v1.0.26
+   Compiling icu_collections v2.4.0
+   Compiling tracing v0.1.44
+   Compiling arg_enum_proc_macro v0.3.4
+   Compiling profiling-procmacros v1.0.18
+   Compiling aligned-vec v0.6.4
+   Compiling cssparser-macros v0.7.0
+   Compiling v_frame v0.3.9
+   Compiling profiling v1.0.18
+   Compiling num-derive v0.4.2
+   Compiling derive_more-impl v2.1.1
+   Compiling cssparser v0.37.0
+   Compiling av1-grain v0.2.5
+   Compiling av-scenechange v0.14.1
+   Compiling chrono v0.4.45
+   Compiling string_cache v0.9.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling derive_more v2.1.1
+   Compiling libduckdb-sys v1.20001.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling markup5ever v0.38.0
+   Compiling markup5ever v0.39.0
+   Compiling rav1e v0.8.1
+   Compiling half v2.7.1
+   Compiling ahash v0.8.12
+   Compiling html5ever v0.38.0
+   Compiling xml5ever v0.38.0
+   Compiling html5ever v0.39.0
+   Compiling selectors v0.38.0
+   Compiling fluent-uri v0.3.2
+   Compiling hashbrown v0.14.5
+   Compiling arrow-buffer v60.2.0
+   Compiling idna_adapter v1.2.2
+   Compiling exr v1.74.2
+   Compiling idna v1.1.0
+   Compiling tiff v0.11.3
+   Compiling usvg v0.44.0
+   Compiling url v2.5.8
+   Compiling publicsuffix v2.3.0
+   Compiling tokio-util v0.7.19
+   Compiling arrow-data v60.2.0
+   Compiling tower-http v0.6.11
+   Compiling cookie v0.18.3
+   Compiling clap_derive v4.6.4
+   Compiling reqwest v0.13.4
+   Compiling schemars_derive v1.2.2
+   Compiling strum_macros v0.27.2
+   Compiling arrow-array v60.2.0
+   Compiling tiny-skia v0.11.4
+   Compiling specta v2.0.0-rc.25
+   Compiling ravif v0.13.0
+   Compiling sha2 v0.10.9
+   Compiling aes v0.8.4
+   Compiling md-5 v0.10.6
+   Compiling cbc v0.1.2
+   Compiling ecb v0.1.2
+   Compiling png v0.18.1
+   Compiling ttf-parser v0.25.1
+   Compiling uuid-simd v0.8.0
+   Compiling dom_query v0.28.0
+   Compiling tempfile v3.27.0
+   Compiling specta-macros v2.0.0-rc.25
+   Compiling strum v0.27.2
+   Compiling resvg v0.44.0
+   Compiling schemars v1.2.2
+   Compiling image v0.25.10
+   Compiling clap v4.6.6
+   Compiling cookie_store v0.22.1
+   Compiling arrow-cmp v60.2.0
+   Compiling tesseract-rs v0.4.2 (https://github.com/poco-ai/tesseract-rs?rev=68f4c23633ad372742ca67581c98728583c23a40#68f4c236)
+   Compiling arrow-row v60.2.0
+   Compiling arrow-select v60.2.0
+   Compiling arrow-arith v60.2.0
+   Compiling lopdf v0.42.0
+   Compiling liteparse-pdfium v1.15.0
+   Compiling hashlink v0.9.1
+   Compiling markup5ever_rcdom v0.38.0+unofficial
+   Compiling referencing v0.33.0
+   Compiling email_address v0.2.10
+   Compiling mediatype v0.21.0
+   Compiling futures-executor v0.3.33
+   Compiling async-trait v0.1.92
+   Compiling mio v0.8.11
+   Compiling arrow-ord v60.2.0
+   Compiling arrow-string v60.2.0
+   Compiling rmcp v3.10.0
+   Compiling dom_smoothie v0.18.0
+   Compiling jsonschema v0.33.0
+   Compiling which v7.0.3
+   Compiling pulldown-cmark v0.13.6
+   Compiling signal-hook-mio v0.2.5
+   Compiling arrow-cast v60.2.0
+   Compiling feed-rs v2.4.0
+   Compiling liteparse v2.21.3
+   Compiling futures v0.3.33
+   Compiling rusqlite v0.32.1
+   Compiling htmd v0.5.5
+   Compiling reqwest v0.12.28
+   Compiling tokio-stream v0.1.19
+   Compiling arrow v60.2.0
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.3
+   Compiling sse-stream v0.2.5
+   Compiling keyring-core v1.0.1
+   Compiling jiff-core v0.1.0
+   Compiling axum v0.8.9
+   Compiling apple-native-keyring-store v1.0.2
+   Compiling toml_edit v0.20.2
+   Compiling crossterm v0.25.0
+   Compiling jiff v0.2.35
+   Compiling env_filter v2.0.0
+   Compiling inquire v0.7.5
+   Compiling keyring v4.2.0
+   Compiling toml v0.8.2
+   Compiling env_logger v0.11.11
+   Compiling duckdb v1.20001.0
+   Compiling agentero-core v0.20.3 (/Users/devin/repos/Agentero/crates/agentero-core)
+warning: variable does not need to be mutable
+   --> crates/agentero-core/src/paths.rs:136:9
+    |
+136 |     let mut key = if stripped.is_empty() && trimmed.starts_with('/') {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling agentero-mcp v0.20.3 (/Users/devin/repos/Agentero/crates/agentero-mcp)
+warning: `agentero-core` (lib) generated 1 warning (run `cargo fix --lib -p agentero-core` to apply 1 suggestion)
+   Compiling agentero-cli v0.20.3 (/Users/devin/repos/Agentero/cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 44s
+[prepare-bundled-cli] /Users/devin/repos/Agentero/target/debug/agentero-cli → /Users/devin/repos/Agentero/src-tauri/sidecars/agentero-cli-aarch64-apple-darwin
+Already up to date
+Done in 210ms using pnpm v11.5.3
+$ node scripts/prepare-dictionary.mjs
+[dictionary] verified 770611 ECDICT entries + 149 AI terms (75.4 MB)
+Already up to date
+Done in 210ms using pnpm v11.5.3
+$ node scripts/prepare-pdfium.mjs
+[prepare-pdfium] /Users/devin/.cache/agentero-pdfium/lib/libpdfium.dylib → /Users/devin/repos/Agentero/src-tauri/pdfium/libpdfium.dylib (6711520 bytes)
+Already up to date
+Done in 291ms using pnpm v11.5.3
+$ node scripts/prepare-adapters.mjs
+[prepare-adapters] npm ci (one tree so shared deps dedupe) in /var/folders/jj/fwmm45ns4dz80954vdr61l2w0000gn/T/agentero-adapters-NpwDag
+
+added 123 packages in 2s
+[prepare-adapters] @agentclientprotocol/claude-agent-acp@0.108.0 staged (entry node_modules/@agentclientprotocol/claude-agent-acp/dist/index.js)
+[prepare-adapters] @agentclientprotocol/codex-acp@2.7.0 staged (entry node_modules/@agentclientprotocol/codex-acp/dist/index.js)
+[prepare-adapters] manifest → /Users/devin/repos/Agentero/src-tauri/adapters/manifest.json (total 63.9MB)

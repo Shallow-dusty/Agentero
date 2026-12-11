@@ -1,0 +1,45 @@
+== before build @ 486d2e14ed87fdf10e3544b34e25fbf41cc44878
+warning: variable does not need to be mutable
+   --> crates/agentero-core/src/paths.rs:136:9
+    |
+136 |     let mut key = if stripped.is_empty() && trimmed.starts_with('/') {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `agentero-core` (lib) generated 1 warning (run `cargo fix --lib -p agentero-core` to apply 1 suggestion)
+   Compiling agentero v0.20.3 (/Users/devin/repos/Agentero/src-tauri)
+error: failed to build archive at `/Users/devin/repos/Agentero/target/debug/build/agentero/c51fd93baabb2c22/out/libagentero_lib.rlib`: No space left on device (os error 28)
+
+error: could not compile `agentero` (lib) due to 1 previous error
+
+real	0m59.580s
+user	0m53.158s
+sys	0m6.636s
+EXIT=101
+== before build retry @ 486d2e14ed87fdf10e3544b34e25fbf41cc44878 (after freeing disk)
+warning: variable does not need to be mutable
+   --> crates/agentero-core/src/paths.rs:136:9
+    |
+136 |     let mut key = if stripped.is_empty() && trimmed.starts_with('/') {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `agentero-core` (lib) generated 1 warning (run `cargo fix --lib -p agentero-core` to apply 1 suggestion)
+   Compiling agentero v0.20.3 (/Users/devin/repos/Agentero/src-tauri)
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `agentero` (bin "agentero") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 47.47s
+
+real	0m47.533s
+user	0m58.718s
+sys	0m6.695s
+EXIT=0

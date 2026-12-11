@@ -1,0 +1,126 @@
+[2026-12-11][15:37:40][DEBUG][tauri_runtime_wry] web content process terminated
+[2026-12-11][15:37:40][DEBUG][agentero::agent] ACP process-tree wrapper unavailable; agents start unguarded
+[2026-12-11][15:37:40][INFO][agentero::layout::model_assets] layout model already present, skip startup download
+[2026-12-11][15:37:40][INFO][agentero::op] op start app_ready debug=true
+[2026-12-11][15:37:44][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start frontend_boot
+[2026-12-11][15:37:44][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=entry ms=1408
+[2026-12-11][15:37:44][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=settings ms=1427
+[2026-12-11][15:37:44][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=theme ms=1428
+[2026-12-11][15:37:44][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=i18n ms=1428
+[2026-12-11][15:37:44][DEBUG][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] logger: attachConsole ready
+[2026-12-11][15:37:47][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] boot stage=app-module ms=4151
+[2026-12-11][15:37:47][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end frontend_boot ok=true duration_ms=4152 window=main
+[2026-12-11][15:37:47][INFO][agentero::op] op start vault_allow_fs_scope path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op end vault_allow_fs_scope ok=true duration_ms=0 path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][DEBUG][agentero::connector] set_vault handle=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op start fs_watch_start path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op end fs_watch_start ok=true duration_ms=0 path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op start mcp_set_enabled enabled=false
+[2026-12-11][15:37:47][INFO][agentero::op] op start connector_set_enabled enabled=false
+[2026-12-11][15:37:47][INFO][agentero::op] op end mcp_set_enabled ok=true duration_ms=0 enabled=false listening=false port=8765
+[2026-12-11][15:37:47][INFO][agentero::op] op end connector_set_enabled ok=true duration_ms=0 enabled=false listening=false port=23119
+[2026-12-11][15:37:47][INFO][agentero::op] op start vault_hold path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op end vault_hold ok=true duration_ms=12 path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op start paper_list
+[2026-12-11][15:37:47][INFO][agentero::op] op end paper_list ok=true duration_ms=0 count=0
+[2026-12-11][15:37:47][INFO][agentero::op] op start vault_tree_build vault=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op start vault_review_init vault=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op start vault_ensure path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op start ensureVault path=/Users/devin/acp1368/vault locale=en
+[2026-12-11][15:37:47][INFO][agentero::op] op end vault_review_init ok=true duration_ms=5 vault=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op end vault_tree_build ok=true duration_ms=12 vault=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][agentero::op] op end vault_ensure ok=true duration_ms=26 path=/Users/devin/acp1368/vault
+[2026-12-11][15:37:47][INFO][webview:write@http://localhost:1420/src/lib/core/logger.ts:38:16] op end ensureVault ok=true duration_ms=31 path=/Users/devin/acp1368/vault locale=en
+[2026-12-11][15:37:47][INFO][agentero::cli] vault mailboxes now ["/Users/devin/acp1368/vault"]
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: initialize
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: response(id="e193445c-c74b-4796-beb6-bce23dde878c")
+[2026-12-11][15:37:48][INFO][agentero::op] op start agent_list_sessions agent_id=acp-plan-stub
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: initialize
+[2026-12-11][15:37:48][DEBUG][agentero::agent] agent=acp-plan-stub query connection ready cwd=/Users/devin/acp1368/vault list=true load=true delete=false
+[2026-12-11][15:37:48][INFO][agentero_lib::features::agent::acp::client] acp session/load agent=acp-plan-stub session=stub-9699573c-71be-4672-959d-0ee267717d88 started budget_s=60
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: session/load
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: error(id="dadd343a-3ebd-41f7-9e1c-04b43c64fd85")
+[2026-12-11][15:37:48][WARN][agentero_lib::features::agent::acp::client] acp session/load agent=acp-plan-stub session=stub-9699573c-71be-4672-959d-0ee267717d88: Internal error: "session/load: Error: ENOENT: no such file or directory, open '/Users/devin/acp1368/stub-state/stub-9699573c-71be-4672-959d-0ee267717d88.json'"
+[2026-12-11][15:37:48][INFO][agentero_lib::features::agent::acp::client] acp session/load agent=acp-plan-stub session=stub-9699573c-71be-4672-959d-0ee267717d88 outcome=failed elapsed_ms=17
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: response(id="faf4e438-6c27-4a3f-9277-9e80de29db00")
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: session/list
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: response(id="89fa6ea4-c748-4fb3-847c-c7d32c97c729")
+[2026-12-11][15:37:48][INFO][agentero::op] op end agent_list_sessions ok=true duration_ms=51 agent_id=acp-plan-stub agent_id=acp-plan-stub supported=true sessions=0 truncated=false
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: initialize
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: response(id="fc526b1d-b726-4e44-9112-31d85b28058f")
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: session/new
+[2026-12-11][15:37:48][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: response(id="485513f1-65d0-4bbb-a00a-ec759117a11a")
+[2026-12-11][15:37:48][DEBUG][agentero::agent] agent=acp-plan-stub warm slot published session=stub-b215ebf8-ebd6-412a-8f8c-86899e5fa3e8
+[2026-12-11][15:38:05][INFO][agentero_lib::features::agent::acp::client] acp session/load agent=acp-plan-stub session=stub-9699573c-71be-4672-959d-0ee267717d88 started budget_s=60
+[2026-12-11][15:38:05][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: session/load
+[2026-12-11][15:38:05][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: error(id="a3d8496a-bf56-4955-a6db-97b5505acbb9")
+[2026-12-11][15:38:05][WARN][agentero_lib::features::agent::acp::client] acp session/load agent=acp-plan-stub session=stub-9699573c-71be-4672-959d-0ee267717d88: Internal error: "session/load: Error: ENOENT: no such file or directory, open '/Users/devin/acp1368/stub-state/stub-9699573c-71be-4672-959d-0ee267717d88.json'"
+[2026-12-11][15:38:05][INFO][agentero_lib::features::agent::acp::client] acp session/load agent=acp-plan-stub session=stub-9699573c-71be-4672-959d-0ee267717d88 outcome=failed elapsed_ms=2
+[2026-12-11][15:38:26][DEBUG][agentero::agent] agent=acp-plan-stub warm reused pooled slot cwd=/Users/devin/acp1368/vault
+[2026-12-11][15:38:32][INFO][agentero::op] op start agent_run_once agent_id=acp-plan-stub prompt_len=71 images=0
+[2026-12-11][15:38:32][INFO][agentero::op] op end agent_run_once ok=true duration_ms=0 agent_id=acp-plan-stub prompt_len=71 images=0 session_id=c15e62d7-e230-4e8d-9be7-c9343a11a640 agent_id=acp-plan-stub accepted=true
+[2026-12-11][15:38:32][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: session/prompt
+[2026-12-11][15:38:32][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:33][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:33][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:33][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:34][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:34][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:34][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:35][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:35][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:35][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:36][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:36][INFO][agentero::op] op start vault_review_list vault=/Users/devin/acp1368/vault
+[2026-12-11][15:38:36][INFO][agentero::op] op end vault_review_list ok=true duration_ms=2 vault=/Users/devin/acp1368/vault
+[2026-12-11][15:38:36][INFO][agentero::op] op start graph_apply
+[2026-12-11][15:38:36][INFO][agentero::op] op end graph_apply ok=true duration_ms=0 fallback=rebuild
+[2026-12-11][15:38:36][INFO][agentero::op] op start graph_rebuild
+[2026-12-11][15:38:36][INFO][agentero::op] op end graph_rebuild ok=true duration_ms=21
+[2026-12-11][15:38:41][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:41][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:42][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:42][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:42][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:42][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:42][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:42][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:42][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: response(id="661252e9-6d48-48a4-a860-96b82611a240")
+[2026-12-11][15:38:42][INFO][agentero::op] op end agent_run_session session_id=c15e62d7-e230-4e8d-9be7-c9343a11a640 agent_id=acp-plan-stub
+[2026-12-11][15:38:42][INFO][agentero::op] op start vault_review_list vault=/Users/devin/acp1368/vault
+[2026-12-11][15:38:42][INFO][agentero::op] op end vault_review_list ok=true duration_ms=0 vault=/Users/devin/acp1368/vault
+[2026-12-11][15:38:50][INFO][agentero::op] op start agent_run_once agent_id=acp-plan-stub prompt_len=58 images=0
+[2026-12-11][15:38:50][INFO][agentero::op] op end agent_run_once ok=true duration_ms=0 agent_id=acp-plan-stub prompt_len=58 images=0 session_id=9b91f09c-0960-420b-85e2-866c8eb47cf0 agent_id=acp-plan-stub accepted=true
+[2026-12-11][15:38:50][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdin: session/prompt
+[2026-12-11][15:38:50][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:51][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:51][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:51][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:52][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:52][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:52][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:53][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:53][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:53][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:53][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:54][INFO][agentero::op] op start vault_review_list vault=/Users/devin/acp1368/vault
+[2026-12-11][15:38:54][INFO][agentero::op] op end vault_review_list ok=true duration_ms=4 vault=/Users/devin/acp1368/vault
+[2026-12-11][15:38:54][INFO][agentero::op] op start graph_apply
+[2026-12-11][15:38:54][INFO][agentero::op] op end graph_apply ok=true duration_ms=1
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: session/update
+[2026-12-11][15:38:59][DEBUG][agentero::acp::stdio] ACP Plan Stub Stdout: response(id="e2306075-5b69-49b5-ba98-e228ccb97956")
+[2026-12-11][15:38:59][INFO][agentero::op] op end agent_run_session session_id=9b91f09c-0960-420b-85e2-866c8eb47cf0 agent_id=acp-plan-stub
+[2026-12-11][15:39:00][INFO][agentero::op] op start vault_review_list vault=/Users/devin/acp1368/vault
+[2026-12-11][15:39:00][INFO][agentero::op] op end vault_review_list ok=true duration_ms=0 vault=/Users/devin/acp1368/vault
+[2026-12-11][15:39:14][DEBUG][agentero::agent] agent=acp-plan-stub warm slot exiting (activity-source-dropped)
+[2026-12-11][15:39:14][DEBUG][keyring_core] setting the default credential store to Store { vendor: "macOS Keychain Store, https://crates.io/crates/apple-native-keyring-store", id: "Keychain Storage, Crate version 1.0.2, Instantiated at 1797032354.19234", domain: User }
+[2026-12-11][15:39:14][DEBUG][keyring_core] creating entry with service com.poco-ai.agentero, user better-auth:app.agentero.desktop@https://api.agentero.app
+[2026-12-11][15:39:14][DEBUG][keyring_core] create entry wrapping Cred { domain: User, service: "com.poco-ai.agentero", account: "better-auth:app.agentero.desktop@https://api.agentero.app" }
+[2026-12-11][15:39:14][DEBUG][keyring_core] created entry Cred { domain: User, service: "com.poco-ai.agentero", account: "better-auth:app.agentero.desktop@https://api.agentero.app" }
+[2026-12-11][15:39:14][DEBUG][keyring_core] get password from entry Cred { domain: User, service: "com.poco-ai.agentero", account: "better-auth:app.agentero.desktop@https://api.agentero.app" }
